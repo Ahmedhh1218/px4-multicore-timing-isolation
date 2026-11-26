@@ -9,6 +9,7 @@ keywords: [PX4, multicore interference, timing isolation, Raspberry Pi, embedded
 authors:
   - given-names: Ahmed Hisham
     family-names: Hassabou
+    orcid: "https://orcid.org/0009-0004-0420-0752"
     affiliation: "Ain Shams University; Garraio LLC"
   - given-names: Mohammed Ibrahim
     family-names: Awad
