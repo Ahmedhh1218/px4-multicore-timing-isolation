@@ -10,7 +10,7 @@
   ],
   "license": "cc-by-4.0",
   "keywords": ["PX4", "multicore interference", "timing isolation", "Raspberry Pi", "embedded Linux", "flight control software", "memory contention"],
-  "notes": "This work was supported by Garraio LLC.",
+  "notes": "This work was funded by Garraio LLC.",
   "version": "1.0.0",
   "language": "eng"
 }

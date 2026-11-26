@@ -116,4 +116,4 @@ DOI on Zenodo.
 
 ## Funding
 
-This work was supported by Garraio LLC.
+This work was funded by Garraio LLC.
