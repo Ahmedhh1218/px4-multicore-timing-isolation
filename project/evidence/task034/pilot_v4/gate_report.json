@@ -1,0 +1,173 @@
+{
+  "P1_lifecycle": {
+    "required": 12,
+    "slots": 12,
+    "status": "PASS",
+    "valid_runs": 12
+  },
+  "P2_manipulation": {
+    "bw_delivered_GBps": [
+      2.706,
+      2.697,
+      2.803
+    ],
+    "bw_min_GBps": 1.7,
+    "min_cpu_fraction_over_all_load_runs": 0.9935314841642858,
+    "status": "PASS",
+    "victim_probe": {
+      "dram": {
+        "bw_slowdown": 6.706,
+        "cpu_control_slowdown": 1.018
+      },
+      "l2": {
+        "bw_slowdown": 31.674,
+        "cpu_control_slowdown": 0.962
+      }
+    }
+  },
+  "P3a_target_timestamps_monotonic": {
+    "backward_steps": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "status": "PASS"
+  },
+  "P3b_c0_between_run_sd": {
+    "c0_values_ms": [
+      11.407,
+      11.447,
+      11.664
+    ],
+    "limit_ms": 0.5,
+    "sd_ms": 0.13828593565507663,
+    "status": "PASS"
+  },
+  "P3c_positive_control_detectable": {
+    "max_c0_ms": 11.664,
+    "note": "PC3 = supervised 20 ms owned-process pauses",
+    "pc_minus_max_c0_per_block_ms": {
+      "1": 19.772,
+      "2": 19.945,
+      "3": 19.837000000000003
+    },
+    "pc_values_ms": {
+      "1": 31.436,
+      "2": 31.609,
+      "3": 31.501
+    },
+    "positive_control": "PC3",
+    "pulse_record_valid": true,
+    "rule": "every PC3 run must exceed the largest C0 value of the same pilot by >= 1 ms",
+    "status": "PASS",
+    "target_clock_stalls_vs_pulses_by_block": {
+      "1": {
+        "required": 243.0,
+        "seen": true,
+        "target_intervals_ge_15ms": 273
+      },
+      "2": {
+        "required": 243.0,
+        "seen": true,
+        "target_intervals_ge_15ms": 273
+      },
+      "3": {
+        "required": 243.0,
+        "seen": true,
+        "target_intervals_ge_15ms": 273
+      }
+    },
+    "threshold_ms": 1.0,
+    "verified_pulse_counts_by_block": {
+      "1": 270,
+      "2": 270,
+      "3": 270
+    }
+  },
+  "P4_platform": {
+    "caveat": "passes the declared per-run checks; it is not evidence that the earlier abrupt reset is understood or will not recur",
+    "kernels": [
+      "5.15.0-1105-raspi"
+    ],
+    "runs": 12,
+    "runs_clean": 12,
+    "status": "PASS",
+    "teardown": {
+      "cr1": 0,
+      "mb1": 0,
+      "px4": 0
+    }
+  },
+  "overall": {
+    "consequence_as_declared": "stop and report the methodological blocker; do not scale up",
+    "design": "mb-4",
+    "failed_gates": [],
+    "pilot_passes": true
+  },
+  "source": {
+    "accepted_run_identities": [
+      {
+        "manifest_sha256": "6891ed127380f0a497a94396ea748b039f3bee3318f9bfe499d3837e7931c6e2",
+        "run_id": "pilot4-b01-BW-a1-20260921T221513Z"
+      },
+      {
+        "manifest_sha256": "0994786e77873b99412e5162964bb18dbcdbacffc6af44fa500208c6271080ec",
+        "run_id": "pilot4-b01-C0-a1-20260921T223151Z"
+      },
+      {
+        "manifest_sha256": "274ba3607c9de35cbf75e097d7d263038b38083ccd5f37e7ce49055380b96300",
+        "run_id": "pilot4-b01-CPU-a1-20260921T220650Z"
+      },
+      {
+        "manifest_sha256": "ff50010ea9b768fbed1ee5ed74ae48d3f6fe5a82643064e24e91a05433ddb7af",
+        "run_id": "pilot4-b01-PC3-a1-20260921T222334Z"
+      },
+      {
+        "manifest_sha256": "a7dabe7c85295d01fdbfd5779c0141b7a60afcc636037b804f7243fe4c72ad25",
+        "run_id": "pilot4-b02-BW-a1-20260921T223729Z"
+      },
+      {
+        "manifest_sha256": "d9c77480dcf44d6e9c05f35f38779ee20332c39d49c191b22609505f17544bb7",
+        "run_id": "pilot4-b02-C0-a1-20260922T121352Z"
+      },
+      {
+        "manifest_sha256": "85dc9872e21f235f26036e66d63fecb4cdfb8b13904f3e21f9bdad45f6013e8d",
+        "run_id": "pilot4-b02-CPU-a1-20260921T224405Z"
+      },
+      {
+        "manifest_sha256": "26ec06b076690277217cee16077fb8f9437deaf5c9fff0c4f6a1788e340ca51d",
+        "run_id": "pilot4-b02-PC3-a2-20260922T120727Z"
+      },
+      {
+        "manifest_sha256": "3d76444ca73c14d7a1dc1911d641d164955c0404c7d55e826bb402a5943b2451",
+        "run_id": "pilot4-b03-BW-a1-20260922T122016Z"
+      },
+      {
+        "manifest_sha256": "4bba91d995b6b7612f9ae276a23b74ecd88ab3ed9f302478f43374a5ba9fc63e",
+        "run_id": "pilot4-b03-C0-a1-20260922T124028Z"
+      },
+      {
+        "manifest_sha256": "e5986a1a7bf9b2d5ff2ec784b82eed71af69f8eb156e5b9a54bd1033dcf5a9fd",
+        "run_id": "pilot4-b03-CPU-a1-20260922T123400Z"
+      },
+      {
+        "manifest_sha256": "32171d5739a36d91d9ff9d8d4d1e7fcfc78093df9ffb21965d3adef99a1b80fb",
+        "run_id": "pilot4-b03-PC3-a1-20260922T122553Z"
+      }
+    ],
+    "accepted_runs": 12,
+    "calibration_sha256": "2c8dea38f7d439c046f60849e67241197eb60273e5f8401290fbce9f7422fc26",
+    "design_sha256": "c691bdcf88e2496e74d4c655957b7833b29253e97fa952241235e5cbd2a786e2",
+    "raw_log_replay_verified": true,
+    "teardown_sha256": "53817eed306b173ef85cb584bd70530d9b71e3995e1f1ac843c257976ca549f1"
+  }
+}

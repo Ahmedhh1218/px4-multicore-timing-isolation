@@ -1,0 +1,1885 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "common_workload_manifest.schema.json",
+  "title": "Common-workload run manifest (TASK-028/029/034, contracts cw-1.1.0/1.2.0/1.3.0/1.4.0/1.5.0)",
+  "description": "Structural schema only. Claim hygiene, provenance/tier consistency, eligibility for primary comparison and numeric consistency are enforced by common_pil/manifest_rules.py via scripts/validate_common_workload_manifest.py.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "profile",
+    "contract_version",
+    "run_id",
+    "data_provenance",
+    "evidence_tier",
+    "platform",
+    "px4",
+    "workload",
+    "scenario",
+    "plant",
+    "transport",
+    "repetition",
+    "metrics",
+    "gates",
+    "not_measured",
+    "claims_not_made",
+    "comparison_eligibility",
+    "source_artifacts",
+    "notes"
+  ],
+  "properties": {
+    "profile": {
+      "const": "common_workload"
+    },
+    "contract_version": {
+      "enum": [
+        "cw-1.1.0",
+        "cw-1.2.0",
+        "cw-1.3.0",
+        "cw-1.4.0",
+        "cw-1.5.0"
+      ]
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "data_provenance": {
+      "enum": [
+        "measured",
+        "replayed_preserved_evidence",
+        "synthetic_test_fixture"
+      ]
+    },
+    "evidence_tier": {
+      "enum": [
+        "V1",
+        "V3",
+        "V4"
+      ]
+    },
+    "platform": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "os"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "os": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string"
+        }
+      }
+    },
+    "px4": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "base_commit",
+        "common_patch_set",
+        "platform_patch_set",
+        "build_variant",
+        "instrumentation",
+        "lockstep",
+        "compiler_flags_recorded"
+      ],
+      "properties": {
+        "base_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "common_patch_set": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9]{4}$"
+          },
+          "uniqueItems": true
+        },
+        "platform_patch_set": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9]{4}$"
+          },
+          "uniqueItems": true
+        },
+        "build_variant": {
+          "type": "string"
+        },
+        "instrumentation": {
+          "enum": [
+            "none",
+            "diagnostic_hooks_enabled"
+          ]
+        },
+        "lockstep": {
+          "type": "boolean"
+        },
+        "compiler_flags_recorded": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "build_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "build_evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "base_checkout_clean",
+            "patch_membership_verified",
+            "artifact_sha256",
+            "reference"
+          ],
+          "properties": {
+            "base_checkout_clean": {
+              "type": "boolean"
+            },
+            "patch_membership_verified": {
+              "type": "boolean"
+            },
+            "artifact_sha256": {
+              "$ref": "#/definitions/sha256"
+            },
+            "reference": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "workload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "spec_sha256",
+        "front_end",
+        "params"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "spec_sha256": {
+          "$ref": "#/definitions/sha256"
+        },
+        "front_end": {
+          "enum": [
+            "mavlink_receiver_hitl",
+            "simulator_mavlink"
+          ]
+        },
+        "params": {
+          "type": "object"
+        }
+      }
+    },
+    "scenario": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "spec_sha256",
+        "armed",
+        "duration_s",
+        "warmup_s",
+        "measure_s",
+        "window_matches_spec"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "spec_sha256": {
+          "$ref": "#/definitions/sha256"
+        },
+        "armed": {
+          "type": "boolean"
+        },
+        "duration_s": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "warmup_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "measure_s": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "window_matches_spec": {
+          "type": "boolean"
+        }
+      }
+    },
+    "plant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "model",
+        "config_sha256",
+        "implementation_sha256"
+      ],
+      "properties": {
+        "model": {
+          "type": "string"
+        },
+        "config_sha256": {
+          "$ref": "#/definitions/sha256"
+        },
+        "implementation_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "transport": {
+      "type": "object",
+      "required": [
+        "kind",
+        "path_class",
+        "bring_up_only"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "serial",
+            "udp",
+            "tcp_server",
+            "memory"
+          ]
+        },
+        "path_class": {
+          "enum": [
+            "direct_serial",
+            "direct_lan",
+            "ssh_tunnel",
+            "loopback"
+          ]
+        },
+        "bring_up_only": {
+          "type": "boolean"
+        },
+        "network_evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "pi_to_host_reachability_verified",
+            "reference"
+          ],
+          "properties": {
+            "pi_to_host_reachability_verified": {
+              "type": "boolean"
+            },
+            "reference": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "repetition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "index",
+        "of"
+      ],
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "of": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "source_evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "origin_tier",
+        "reference",
+        "raw_sha256"
+      ],
+      "properties": {
+        "origin_tier": {
+          "enum": [
+            "V3",
+            "V4"
+          ]
+        },
+        "reference": {
+          "type": "string",
+          "minLength": 1
+        },
+        "raw_sha256": {
+          "$ref": "#/definitions/sha256"
+        },
+        "slice": {
+          "type": "string"
+        }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "required": [
+        "metrics_version",
+        "log_schema",
+        "window",
+        "plant_validity",
+        "host_observed",
+        "target_reported"
+      ],
+      "properties": {
+        "metrics_version": {
+          "type": "string"
+        },
+        "log_schema": {
+          "enum": [
+            "cw-events-2",
+            "cw-events-3",
+            "legacy-stm32-hil-plant-events"
+          ]
+        },
+        "window": {
+          "type": "object",
+          "required": [
+            "reference",
+            "warmup_s",
+            "measure_s",
+            "effective_start_s",
+            "effective_end_s",
+            "log_duration_s",
+            "truncated"
+          ],
+          "properties": {
+            "truncated": {
+              "type": "boolean"
+            },
+            "warmup_s": {
+              "type": "number",
+              "minimum": 0
+            },
+            "measure_s": {
+              "type": "number",
+              "minimum": 0
+            },
+            "effective_start_s": {
+              "type": "number",
+              "minimum": 0
+            },
+            "effective_end_s": {
+              "type": "number",
+              "minimum": 0
+            },
+            "log_duration_s": {
+              "type": "number",
+              "minimum": 0
+            },
+            "reference": {
+              "const": "first hil_sensor_sent"
+            }
+          }
+        },
+        "plant_validity": {
+          "type": "object",
+          "required": [
+            "hil_sensor_rate_hz",
+            "max_sensor_send_gap_s",
+            "outbound_write_failures",
+            "outbound_write_failure_limit",
+            "actuator_state_samples",
+            "armed_actuator_frames",
+            "input_streams"
+          ],
+          "properties": {
+            "hil_sensor_rate_hz": {
+              "type": "object",
+              "required": [
+                "configured",
+                "measured"
+              ],
+              "properties": {
+                "configured": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "measured": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0
+                }
+              }
+            },
+            "max_sensor_send_gap_s": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "outbound_write_failures": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "outbound_write_failure_limit": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "actuator_state_samples": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "armed_actuator_frames": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "input_streams": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "sensor",
+                "gps",
+                "heartbeat"
+              ],
+              "properties": {
+                "sensor": {
+                  "$ref": "#/definitions/input_stream"
+                },
+                "gps": {
+                  "$ref": "#/definitions/input_stream"
+                },
+                "heartbeat": {
+                  "$ref": "#/definitions/input_stream"
+                }
+              }
+            }
+          }
+        },
+        "host_observed": {
+          "type": "object",
+          "required": [
+            "max_actuator_arrival_gap_s",
+            "max_heartbeat_arrival_gap_s",
+            "observation_resolution_s"
+          ],
+          "properties": {
+            "max_actuator_arrival_gap_s": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "max_heartbeat_arrival_gap_s": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "observation_resolution_s": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        },
+        "target_reported": {
+          "type": "object",
+          "properties": {
+            "estimator_health": {
+              "type": "object",
+              "anyOf": [
+                {
+                  "required": [
+                    "available",
+                    "reason"
+                  ],
+                  "properties": {
+                    "available": {
+                      "const": false
+                    },
+                    "reason": {
+                      "type": "string"
+                    }
+                  }
+                },
+                {
+                  "required": [
+                    "samples",
+                    "healthy_fraction",
+                    "max_sample_gap_s"
+                  ]
+                }
+              ],
+              "properties": {
+                "samples": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "healthy_fraction": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "max_sample_gap_s": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "gates": {
+      "type": "object",
+      "required": [
+        "plant_rate_within_tolerance",
+        "max_sensor_send_gap_ok",
+        "max_actuator_arrival_gap_ok",
+        "max_heartbeat_arrival_gap_ok",
+        "outbound_write_failures_bounded",
+        "unarmed_throughout",
+        "frozen_input_streams_ok",
+        "all_pass"
+      ],
+      "properties": {
+        "plant_rate_within_tolerance": {
+          "type": "boolean"
+        },
+        "max_sensor_send_gap_ok": {
+          "type": "boolean"
+        },
+        "max_actuator_arrival_gap_ok": {
+          "type": "boolean"
+        },
+        "max_heartbeat_arrival_gap_ok": {
+          "type": "boolean"
+        },
+        "outbound_write_failures_bounded": {
+          "type": "boolean"
+        },
+        "unarmed_throughout": {
+          "type": "boolean"
+        },
+        "frozen_input_streams_ok": {
+          "type": "boolean"
+        },
+        "all_pass": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "not_measured": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "metric",
+          "reason"
+        ],
+        "properties": {
+          "metric": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "claims_not_made": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "comparison_eligibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "primary_comparative",
+        "blockers"
+      ],
+      "properties": {
+        "primary_comparative": {
+          "type": "boolean"
+        },
+        "blockers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "source_artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "sha256",
+          "role"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "sha256": {
+            "$ref": "#/definitions/sha256"
+          },
+          "role": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "notes": {
+      "type": "string"
+    },
+    "experiment": {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "mb1"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "$ref": "#/definitions/mb_experiment"
+      },
+      "else": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "matrix_id",
+          "configuration",
+          "demand_level",
+          "role",
+          "co_runner"
+        ],
+        "properties": {
+          "matrix_id": {
+            "type": "string"
+          },
+          "configuration": {
+            "enum": [
+              "A",
+              "B_ref",
+              "B0",
+              "B1",
+              "C"
+            ]
+          },
+          "demand_level": {
+            "enum": [
+              "D4",
+              "D8",
+              null
+            ]
+          },
+          "role": {
+            "enum": [
+              "control",
+              "primary",
+              "supplementary",
+              "diagnostic"
+            ]
+          },
+          "co_runner": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/definitions/co_runner"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "input_stream": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "count",
+        "configured_hz",
+        "declared_hz",
+        "measured_hz",
+        "max_gap_s"
+      ],
+      "properties": {
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "configured_hz": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "declared_hz": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        },
+        "measured_hz": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "max_gap_s": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "distribution": {
+      "type": "object",
+      "required": [
+        "count",
+        "min",
+        "p50",
+        "p95",
+        "p99",
+        "p99_9",
+        "max",
+        "mean",
+        "stdev"
+      ],
+      "properties": {
+        "count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "min": {
+          "type": "number"
+        },
+        "p50": {
+          "type": "number"
+        },
+        "p95": {
+          "type": "number"
+        },
+        "p99": {
+          "type": "number"
+        },
+        "p99_9": {
+          "type": "number"
+        },
+        "max": {
+          "type": "number"
+        },
+        "mean": {
+          "type": "number"
+        },
+        "stdev": {
+          "type": "number"
+        }
+      }
+    },
+    "co_runner": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "spec_version",
+        "spec_sha256",
+        "source_sha256",
+        "binary_sha256",
+        "compiler",
+        "compiler_flags",
+        "demand_level",
+        "workers",
+        "host_platform_id",
+        "colocated_with_flight_stack",
+        "placement",
+        "lifecycle",
+        "platform_health",
+        "correctness",
+        "metrics",
+        "log_sha256",
+        "source_artifacts"
+      ],
+      "properties": {
+        "id": {
+          "const": "CR1"
+        },
+        "spec_version": {
+          "type": "string"
+        },
+        "spec_sha256": {
+          "$ref": "#/definitions/sha256"
+        },
+        "source_sha256": {
+          "$ref": "#/definitions/sha256"
+        },
+        "binary_sha256": {
+          "$ref": "#/definitions/sha256"
+        },
+        "compiler": {
+          "type": "string"
+        },
+        "compiler_flags": {
+          "type": "string"
+        },
+        "demand_level": {
+          "enum": [
+            "D4",
+            "D8"
+          ]
+        },
+        "workers": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16
+        },
+        "host_platform_id": {
+          "const": "raspberry_pi4_linux"
+        },
+        "colocated_with_flight_stack": {
+          "type": "boolean"
+        },
+        "placement": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "registry_sha256",
+            "px4_cpus_expected",
+            "co_runner_cpus_expected",
+            "co_runner_nice_expected",
+            "co_runner_observed",
+            "px4_threads_observed"
+          ],
+          "properties": {
+            "id": {
+              "enum": [
+                "none",
+                "isolated",
+                "solo"
+              ]
+            },
+            "registry_sha256": {
+              "$ref": "#/definitions/sha256"
+            },
+            "px4_cpus_expected": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "co_runner_cpus_expected": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "co_runner_nice_expected": {
+              "type": "integer"
+            },
+            "co_runner_observed": {
+              "type": "object",
+              "required": [
+                "affinity",
+                "policy",
+                "nice",
+                "online_cpus"
+              ],
+              "properties": {
+                "affinity": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "policy": {
+                  "type": "string"
+                },
+                "nice": {
+                  "type": "integer"
+                },
+                "online_cpus": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "px4_threads_observed": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "thread_count",
+                    "groups"
+                  ],
+                  "properties": {
+                    "thread_count": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "groups": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "policy",
+                          "nice",
+                          "cpus_allowed",
+                          "threads"
+                        ],
+                        "properties": {
+                          "policy": {
+                            "type": "integer"
+                          },
+                          "nice": {
+                            "type": "integer"
+                          },
+                          "cpus_allowed": {
+                            "type": "string"
+                          },
+                          "threads": {
+                            "type": "integer",
+                            "minimum": 1
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "lifecycle": {
+          "type": "object",
+          "required": [
+            "selftest_pass",
+            "clean_exit",
+            "returncode",
+            "teardown_error"
+          ],
+          "properties": {
+            "selftest_pass": {
+              "type": "boolean"
+            },
+            "clean_exit": {
+              "type": "boolean"
+            },
+            "returncode": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "teardown_error": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "platform_health": {
+          "type": "object",
+          "required": [
+            "throttled_before",
+            "throttled_after",
+            "temp_c_before",
+            "temp_c_after",
+            "soc_busy_fraction"
+          ],
+          "properties": {
+            "throttled_before": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "throttled_after": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "temp_c_before": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "temp_c_after": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "soc_busy_fraction": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "governor": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "cpu_freq_khz_before": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  }
+                }
+              ]
+            },
+            "cpu_freq_khz_after": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  }
+                }
+              ]
+            },
+            "cpu_freq_khz_samples_during": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "correctness": {
+          "type": "object",
+          "required": [
+            "verified_jobs",
+            "mismatches",
+            "min_verified_jobs",
+            "sampling",
+            "reference_impl_sha256"
+          ],
+          "properties": {
+            "verified_jobs": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "mismatches": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "min_verified_jobs": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "reference_impl_sha256": {
+              "$ref": "#/definitions/sha256"
+            }
+          }
+        },
+        "metrics": {
+          "type": "object",
+          "required": [
+            "metrics_version",
+            "window",
+            "accounting",
+            "per_worker",
+            "response_time_ms",
+            "execution_time_ms",
+            "start_lateness_ms",
+            "cpu_time_ms",
+            "runnable_wait_ms",
+            "delivered_core_demand"
+          ],
+          "properties": {
+            "metrics_version": {
+              "type": "string"
+            },
+            "window": {
+              "type": "object",
+              "required": [
+                "warmup_s",
+                "measure_s",
+                "covered",
+                "log_end_s",
+                "stopped_early"
+              ]
+            },
+            "accounting": {
+              "type": "object",
+              "required": [
+                "released",
+                "completed",
+                "dropped",
+                "deadline_misses",
+                "completion_fraction",
+                "deadline_miss_fraction_of_released"
+              ],
+              "properties": {
+                "released": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "completed": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "dropped": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "deadline_misses": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            },
+            "per_worker": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "worker",
+                  "released",
+                  "completed",
+                  "dropped",
+                  "deadline_misses"
+                ]
+              }
+            },
+            "response_time_ms": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "#/definitions/distribution"
+                }
+              ]
+            },
+            "execution_time_ms": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "#/definitions/distribution"
+                }
+              ]
+            },
+            "start_lateness_ms": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "#/definitions/distribution"
+                }
+              ]
+            },
+            "cpu_time_ms": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "#/definitions/distribution"
+                }
+              ]
+            },
+            "runnable_wait_ms": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "#/definitions/distribution"
+                }
+              ]
+            },
+            "delivered_core_demand": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        },
+        "log_sha256": {
+          "$ref": "#/definitions/sha256"
+        },
+        "source_artifacts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "sha256",
+              "role"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "sha256": {
+                "$ref": "#/definitions/sha256"
+              },
+              "role": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "mb_experiment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "matrix_id",
+        "condition",
+        "role",
+        "block",
+        "run_order",
+        "platform",
+        "co_runner"
+      ],
+      "properties": {
+        "kind": {
+          "const": "mb1"
+        },
+        "matrix_id": {
+          "type": "string"
+        },
+        "condition": {
+          "enum": [
+            "C0",
+            "CPU",
+            "BW",
+            "CPU1",
+            "BW1",
+            "PC",
+            "PC2",
+            "PC3"
+          ]
+        },
+        "role": {
+          "enum": [
+            "pilot",
+            "primary",
+            "secondary",
+            "diagnostic"
+          ]
+        },
+        "block": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "run_order": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "platform": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "placement_id",
+            "registry_sha256",
+            "px4_cpus_expected",
+            "px4_threads_observed",
+            "quiet_gate",
+            "throttled_before",
+            "throttled_after",
+            "temp_c_before",
+            "temp_c_after",
+            "governor",
+            "perf_window"
+          ],
+          "properties": {
+            "placement_id": {
+              "enum": [
+                "alone_iso",
+                "iso",
+                "shared",
+                "contended"
+              ]
+            },
+            "registry_sha256": {
+              "$ref": "#/definitions/sha256"
+            },
+            "px4_cpus_expected": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "px4_threads_observed": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "thread_count",
+                    "groups"
+                  ]
+                }
+              ]
+            },
+            "quiet_gate": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "quiet",
+                    "overall_busy_fraction",
+                    "load1"
+                  ]
+                }
+              ]
+            },
+            "throttled_before": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "throttled_after": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "temp_c_before": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "temp_c_after": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "governor": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "cpu_freq_khz_before": {},
+            "cpu_freq_khz_after": {},
+            "cpu_freq_khz_samples_during": {
+              "type": "array"
+            },
+            "cpu_busy_fraction_per_cpu": {},
+            "loadavg_before": {},
+            "psi_cpu_before": {},
+            "psi_cpu_after": {},
+            "psi_memory_before": {},
+            "psi_memory_after": {},
+            "mem_available_kb_before": {},
+            "mem_available_kb_after": {},
+            "perf_window": {
+              "type": "object",
+              "required": [
+                "reset_offset_s",
+                "dump_offset_s",
+                "counters"
+              ],
+              "properties": {
+                "reset_offset_s": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "dump_offset_s": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "counters": {
+                  "type": "object"
+                }
+              }
+            },
+            "kernel": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "libc": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "uptime_s_before": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "positive_control": {
+              "type": ["object", "null"],
+              "properties": {
+                "kind": {"const": "owned_px4_sigstop_20ms"},
+                "resumed": {"type": "boolean"},
+                "error": {"type": ["string", "null"]},
+                "pulses": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["slot_s", "start_s", "end_s", "exe_verified", "stopped_verified"],
+                    "properties": {
+                      "slot_s": {"type": "integer"},
+                      "start_s": {"type": "number"},
+                      "end_s": {"type": "number"},
+                      "exe_verified": {"type": "boolean"},
+                      "stopped_verified": {"type": "boolean"}
+                    },
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": ["kind", "resumed", "error", "pulses"],
+              "additionalProperties": false
+            },
+            "mavlink": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "mavlink_start_commands",
+                "status_reads",
+                "instances_reported",
+                "channels",
+                "forwarding",
+                "transport",
+                "local_port",
+                "remote_port",
+                "partner_ip",
+                "received_streams"
+              ],
+              "properties": {
+                "mavlink_start_commands": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "status_reads": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "instances_reported": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "channels": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "forwarding": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "transport": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "local_port": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "remote_port": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "partner_ip": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "received_streams": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "sysid",
+                      "compid",
+                      "total",
+                      "lost"
+                    ],
+                    "properties": {
+                      "sysid": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "compid": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "total": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "lost": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "co_runner": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/definitions/mb_co_runner"
+            }
+          ]
+        },
+        "matrix_sha256": {
+          "$ref": "#/definitions/sha256"
+        },
+        "stage": {
+          "type": "string"
+        },
+        "schedule_seed": {
+          "type": "string"
+        }
+      }
+    },
+    "mb_co_runner": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "spec_version",
+        "spec_sha256",
+        "source_sha256",
+        "binary_sha256",
+        "compiler",
+        "compiler_flags",
+        "mode",
+        "threads",
+        "placement",
+        "lifecycle",
+        "correctness",
+        "metrics",
+        "log_sha256",
+        "source_artifacts"
+      ],
+      "properties": {
+        "id": {
+          "const": "MB1"
+        },
+        "spec_version": {
+          "type": "string"
+        },
+        "spec_sha256": {
+          "$ref": "#/definitions/sha256"
+        },
+        "source_sha256": {
+          "$ref": "#/definitions/sha256"
+        },
+        "binary_sha256": {
+          "$ref": "#/definitions/sha256"
+        },
+        "compiler": {
+          "type": "string"
+        },
+        "compiler_flags": {
+          "type": "string"
+        },
+        "mode": {
+          "enum": [
+            "bw",
+            "cpu"
+          ]
+        },
+        "threads": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        },
+        "placement": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "co_runner_cpus_expected",
+            "co_runner_nice_expected",
+            "co_runner_observed"
+          ],
+          "properties": {
+            "co_runner_cpus_expected": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "co_runner_nice_expected": {
+              "type": "integer"
+            },
+            "co_runner_observed": {
+              "type": "object",
+              "required": [
+                "affinity",
+                "policy",
+                "nice",
+                "online_cpus"
+              ],
+              "properties": {
+                "affinity": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "policy": {
+                  "type": "string"
+                },
+                "nice": {
+                  "type": "integer"
+                },
+                "online_cpus": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          }
+        },
+        "lifecycle": {
+          "type": "object",
+          "required": [
+            "selftest_pass",
+            "clean_exit",
+            "returncode",
+            "teardown_error"
+          ],
+          "properties": {
+            "selftest_pass": {
+              "type": "boolean"
+            },
+            "clean_exit": {
+              "type": "boolean"
+            },
+            "returncode": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "teardown_error": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "correctness": {
+          "type": "object",
+          "required": [
+            "threads_checked",
+            "mismatches",
+            "reference_impl_sha256"
+          ],
+          "properties": {
+            "threads_checked": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "mismatches": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "reference_impl_sha256": {
+              "$ref": "#/definitions/sha256"
+            }
+          }
+        },
+        "metrics": {
+          "type": "object",
+          "required": [
+            "metrics_version",
+            "window",
+            "stream_bandwidth_GBps",
+            "cpu_demand",
+            "footprint",
+            "placement_reported_by_process"
+          ],
+          "properties": {
+            "metrics_version": {
+              "type": "string"
+            },
+            "window": {
+              "type": "object",
+              "required": [
+                "warmup_s",
+                "measure_s",
+                "covered",
+                "log_end_s",
+                "stopped_early"
+              ]
+            },
+            "stream_bandwidth_GBps": {
+              "type": "object",
+              "required": [
+                "aggregate_mean",
+                "per_thread",
+                "aggregate_min_1s",
+                "aggregate_p05_1s",
+                "aggregate_cv_1s",
+                "basis"
+              ]
+            },
+            "cpu_demand": {
+              "type": "object",
+              "required": [
+                "per_thread_fraction",
+                "min_fraction",
+                "mean_fraction",
+                "total_cores"
+              ]
+            },
+            "footprint": {
+              "type": "object",
+              "required": [
+                "bytes_per_thread",
+                "threads",
+                "total_bytes",
+                "vm_hwm_kb",
+                "minor_faults_during_run",
+                "major_faults_during_run"
+              ]
+            }
+          }
+        },
+        "log_sha256": {
+          "$ref": "#/definitions/sha256"
+        },
+        "source_artifacts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "sha256",
+              "role"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "sha256": {
+                "$ref": "#/definitions/sha256"
+              },
+              "role": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

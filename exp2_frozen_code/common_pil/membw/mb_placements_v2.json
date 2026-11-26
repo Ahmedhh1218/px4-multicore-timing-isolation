@@ -1,0 +1,12 @@
+{
+  "placement_version": "mbpl-2",
+  "supersedes": "mbpl-1 (mb_placements.json, frozen for pilot v1)",
+  "placements": {
+    "alone_iso": {"applies_to": "C0", "px4_cpus": "0,1", "co_runner_cpus": null, "co_runner_nice": 0, "co_runner_policy": "SCHED_OTHER",
+      "rationale": "No co-runner. PX4 is confined to CPUs 0-1 exactly as in every other condition, so the only thing that changes between C0 and the load conditions is the presence and kind of load."},
+    "iso": {"applies_to": "CPU,BW", "px4_cpus": "0,1", "co_runner_cpus": "2,3", "co_runner_nice": 0, "co_runner_policy": "SCHED_OTHER",
+      "rationale": "PX4 and the co-runner never share a run queue, so scheduler contention is removed by construction; what remains between BW and its compute-matched control is the shared L2, DRAM and interconnect. Nice stays 0 so priority is not a factor. eth0 interrupt affinity cannot be changed without root and is identical for CPU and BW."},
+    "contended": {"applies_to": "PC2", "px4_cpus": "0,1", "co_runner_cpus": "0,1", "co_runner_nice": 0, "co_runner_policy": "SCHED_OTHER",
+      "rationale": "Positive control only. The same compute-matched threads as CPU, but pinned to PX4's own cores, so PX4 shares both run queues with a 100 % duty spinner (classic scheduler interference under CFS at equal nice). Same two-core load envelope as CPU and BW and no all-core load. Chosen by mechanism, before any PC2 run and independent of the BW results."}
+  }
+}

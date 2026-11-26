@@ -1,0 +1,827 @@
+{
+ "kind": "task035_pi_stage",
+ "mode": "armed",
+ "build_profile": "W1H",
+ "binary_sha256": "5ee0e11a4df267aa6d87709e99f63fbaaed2089afdc664ca9b67577af5f0fcf1",
+ "l3_dry_run_elf": false,
+ "params_applied": {
+  "SYS_AUTOSTART": 1001,
+  "SYS_HITL": 1,
+  "EKF2_MULTI_IMU": 1,
+  "EKF2_PREDICT_US": 40000,
+  "IMU_GYRO_RATEMAX": 800,
+  "SENS_IMU_MODE": 0,
+  "THR_MDL_FAC": 1.0,
+  "COM_OBL_RC_ACT": 4.0
+ },
+ "arming_commanded_by_this_process": false,
+ "ready": true,
+ "clean_exit": true,
+ "states": [
+  {
+   "t_unix": 1790676523.9445167,
+   "tag": "booted",
+   "disarmed": true,
+   "arm_state_known": true,
+   "commander_cycles": 38,
+   "commander_alive": null,
+   "failsafe_no": true,
+   "nav_mode": "Hold",
+   "user_nav_mode": "Hold"
+  },
+  {
+   "t_unix": 1790676524.9132233,
+   "tag": "pre_mavlink",
+   "disarmed": true,
+   "arm_state_known": true,
+   "commander_cycles": 134,
+   "commander_alive": true,
+   "failsafe_no": true,
+   "nav_mode": "Hold",
+   "user_nav_mode": "Hold"
+  },
+  {
+   "t_unix": 1790676526.595718,
+   "tag": "running",
+   "disarmed": true,
+   "arm_state_known": true,
+   "commander_cycles": 300,
+   "commander_alive": true,
+   "failsafe_no": true,
+   "nav_mode": "Hold",
+   "user_nav_mode": "Hold"
+  },
+  {
+   "t_unix": 1790676528.1115112,
+   "tag": "running",
+   "disarmed": true,
+   "arm_state_known": true,
+   "commander_cycles": 449,
+   "commander_alive": true,
+   "failsafe_no": true,
+   "nav_mode": "Hold",
+   "user_nav_mode": "Hold"
+  },
+  {
+   "t_unix": 1790676529.6266606,
+   "tag": "running",
+   "disarmed": true,
+   "arm_state_known": true,
+   "commander_cycles": 599,
+   "commander_alive": true,
+   "failsafe_no": true,
+   "nav_mode": "Hold",
+   "user_nav_mode": "Hold"
+  },
+  {
+   "t_unix": 1790676531.1560104,
+   "tag": "running",
+   "disarmed": true,
+   "arm_state_known": true,
+   "commander_cycles": 748,
+   "commander_alive": true,
+   "failsafe_no": true,
+   "nav_mode": "Hold",
+   "user_nav_mode": "Hold"
+  },
+  {
+   "t_unix": 1790676532.6713467,
+   "tag": "running",
+   "disarmed": true,
+   "arm_state_known": true,
+   "commander_cycles": 899,
+   "commander_alive": true,
+   "failsafe_no": true,
+   "nav_mode": "Hold",
+   "user_nav_mode": "Hold"
+  },
+  {
+   "t_unix": 1790676534.1864479,
+   "tag": "running",
+   "disarmed": true,
+   "arm_state_known": true,
+   "commander_cycles": 1048,
+   "commander_alive": true,
+   "failsafe_no": true,
+   "nav_mode": "Hold",
+   "user_nav_mode": "Hold"
+  },
+  {
+   "t_unix": 1790676535.7026732,
+   "tag": "running",
+   "disarmed": true,
+   "arm_state_known": true,
+   "commander_cycles": 1198,
+   "commander_alive": true,
+   "failsafe_no": true,
+   "nav_mode": "Hold",
+   "user_nav_mode": "Hold"
+  },
+  {
+   "t_unix": 1790676537.2745514,
+   "tag": "running",
+   "disarmed": true,
+   "arm_state_known": true,
+   "commander_cycles": 1353,
+   "commander_alive": true,
+   "failsafe_no": true,
+   "nav_mode": "Hold",
+   "user_nav_mode": "Hold"
+  },
+  {
+   "t_unix": 1790676538.7910457,
+   "tag": "running",
+   "disarmed": false,
+   "arm_state_known": true,
+   "commander_cycles": 66,
+   "commander_alive": null,
+   "failsafe_no": true,
+   "nav_mode": "Takeoff",
+   "user_nav_mode": "Takeoff"
+  },
+  {
+   "t_unix": 1790676540.307725,
+   "tag": "running",
+   "disarmed": false,
+   "arm_state_known": true,
+   "commander_cycles": 215,
+   "commander_alive": true,
+   "failsafe_no": true,
+   "nav_mode": "Takeoff",
+   "user_nav_mode": "Takeoff"
+  },
+  {
+   "t_unix": 1790676541.8237534,
+   "tag": "running",
+   "disarmed": false,
+   "arm_state_known": true,
+   "commander_cycles": 365,
+   "commander_alive": true,
+   "failsafe_no": true,
+   "nav_mode": "Takeoff",
+   "user_nav_mode": "Takeoff"
+  },
+  {
+   "t_unix": 1790676543.3405218,
+   "tag": "running",
+   "disarmed": false,
+   "arm_state_known": true,
+   "commander_cycles": 515,
+   "commander_alive": true,
+   "failsafe_no": true,
+   "nav_mode": "Takeoff",
+   "user_nav_mode": "Takeoff"
+  },
+  {
+   "t_unix": 1790676544.858098,
+   "tag": "running",
+   "disarmed": false,
+   "arm_state_known": true,
+   "commander_cycles": 664,
+   "commander_alive": true,
+   "failsafe_no": true,
+   "nav_mode": "Hold",
+   "user_nav_mode": "Hold"
+  },
+  {
+   "t_unix": 1790676546.3753657,
+   "tag": "running",
+   "disarmed": false,
+   "arm_state_known": true,
+   "commander_cycles": 814,
+   "commander_alive": true,
+   "failsafe_no": true,
+   "nav_mode": "Hold",
+   "user_nav_mode": "Hold"
+  },
+  {
+   "t_unix": 1790676547.9469583,
+   "tag": "running",
+   "disarmed": false,
+   "arm_state_known": true,
+   "commander_cycles": 969,
+   "commander_alive": true,
+   "failsafe_no": true,
+   "nav_mode": "Hold",
+   "user_nav_mode": "Hold"
+  },
+  {
+   "t_unix": 1790676549.4641502,
+   "tag": "running",
+   "disarmed": false,
+   "arm_state_known": true,
+   "commander_cycles": 1119,
+   "commander_alive": true,
+   "failsafe_no": true,
+   "nav_mode": "Hold",
+   "user_nav_mode": "Hold"
+  },
+  {
+   "t_unix": 1790676550.9810977,
+   "tag": "running",
+   "disarmed": false,
+   "arm_state_known": true,
+   "commander_cycles": 1268,
+   "commander_alive": true,
+   "failsafe_no": true,
+   "nav_mode": "Hold",
+   "user_nav_mode": "Hold"
+  },
+  {
+   "t_unix": 1790676552.4995458,
+   "tag": "running",
+   "disarmed": false,
+   "arm_state_known": true,
+   "commander_cycles": 1418,
+   "commander_alive": true,
+   "failsafe_no": true,
+   "nav_mode": "Hold",
+   "user_nav_mode": "Hold"
+  },
+  {
+   "t_unix": 1790676554.0160186,
+   "tag": "running",
+   "disarmed": false,
+   "arm_state_known": true,
+   "commander_cycles": 1568,
+   "commander_alive": true,
+   "failsafe_no": true,
+   "nav_mode": "Hold",
+   "user_nav_mode": "Hold"
+  },
+  {
+   "t_unix": 1790676555.534922,
+   "tag": "running",
+   "disarmed": false,
+   "arm_state_known": true,
+   "commander_cycles": 1718,
+   "commander_alive": true,
+   "failsafe_no": true,
+   "nav_mode": "Hold",
+   "user_nav_mode": "Hold"
+  },
+  {
+   "t_unix": 1790676557.0519872,
+   "tag": "running",
+   "disarmed": false,
+   "arm_state_known": true,
+   "commander_cycles": 1868,
+   "commander_alive": true,
+   "failsafe_no": true,
+   "nav_mode": "Hold",
+   "user_nav_mode": "Hold"
+  },
+  {
+   "t_unix": 1790676558.6318667,
+   "tag": "running",
+   "disarmed": false,
+   "arm_state_known": true,
+   "commander_cycles": 2023,
+   "commander_alive": true,
+   "failsafe_no": true,
+   "nav_mode": "Offboard",
+   "user_nav_mode": "Offboard"
+  },
+  {
+   "t_unix": 1790676560.157265,
+   "tag": "running",
+   "disarmed": false,
+   "arm_state_known": true,
+   "commander_cycles": 2173,
+   "commander_alive": true,
+   "failsafe_no": true,
+   "nav_mode": "Offboard",
+   "user_nav_mode": "Offboard"
+  },
+  {
+   "t_unix": 1790676561.673553,
+   "tag": "running",
+   "disarmed": false,
+   "arm_state_known": true,
+   "commander_cycles": 2324,
+   "commander_alive": true,
+   "failsafe_no": true,
+   "nav_mode": "Offboard",
+   "user_nav_mode": "Offboard"
+  },
+  {
+   "t_unix": 1790676563.190489,
+   "tag": "running",
+   "disarmed": false,
+   "arm_state_known": true,
+   "commander_cycles": 2473,
+   "commander_alive": true,
+   "failsafe_no": true,
+   "nav_mode": "Offboard",
+   "user_nav_mode": "Offboard"
+  },
+  {
+   "t_unix": 1790676564.7069814,
+   "tag": "running",
+   "disarmed": false,
+   "arm_state_known": true,
+   "commander_cycles": 2623,
+   "commander_alive": true,
+   "failsafe_no": true,
+   "nav_mode": "Offboard",
+   "user_nav_mode": "Offboard"
+  },
+  {
+   "t_unix": 1790676566.2248127,
+   "tag": "running",
+   "disarmed": false,
+   "arm_state_known": true,
+   "commander_cycles": 2772,
+   "commander_alive": true,
+   "failsafe_no": true,
+   "nav_mode": "Offboard",
+   "user_nav_mode": "Offboard"
+  },
+  {
+   "t_unix": 1790676567.742939,
+   "tag": "running",
+   "disarmed": false,
+   "arm_state_known": true,
+   "commander_cycles": 2922,
+   "commander_alive": true,
+   "failsafe_no": true,
+   "nav_mode": "Offboard",
+   "user_nav_mode": "Offboard"
+  },
+  {
+   "t_unix": 1790676569.327013,
+   "tag": "running",
+   "disarmed": false,
+   "arm_state_known": true,
+   "commander_cycles": 3078,
+   "commander_alive": true,
+   "failsafe_no": true,
+   "nav_mode": "Offboard",
+   "user_nav_mode": "Offboard"
+  },
+  {
+   "t_unix": 1790676570.8458612,
+   "tag": "running",
+   "disarmed": false,
+   "arm_state_known": true,
+   "commander_cycles": 3228,
+   "commander_alive": true,
+   "failsafe_no": true,
+   "nav_mode": "Offboard",
+   "user_nav_mode": "Offboard"
+  },
+  {
+   "t_unix": 1790676572.3636477,
+   "tag": "running",
+   "disarmed": false,
+   "arm_state_known": true,
+   "commander_cycles": 3378,
+   "commander_alive": true,
+   "failsafe_no": true,
+   "nav_mode": "Offboard",
+   "user_nav_mode": "Offboard"
+  },
+  {
+   "t_unix": 1790676573.8829267,
+   "tag": "running",
+   "disarmed": false,
+   "arm_state_known": true,
+   "commander_cycles": 3528,
+   "commander_alive": true,
+   "failsafe_no": true,
+   "nav_mode": "Offboard",
+   "user_nav_mode": "Offboard"
+  },
+  {
+   "t_unix": 1790676575.4006324,
+   "tag": "running",
+   "disarmed": false,
+   "arm_state_known": true,
+   "commander_cycles": 3678,
+   "commander_alive": true,
+   "failsafe_no": true,
+   "nav_mode": "Offboard",
+   "user_nav_mode": "Offboard"
+  },
+  {
+   "t_unix": 1790676576.91744,
+   "tag": "running",
+   "disarmed": false,
+   "arm_state_known": true,
+   "commander_cycles": 3827,
+   "commander_alive": true,
+   "failsafe_no": true,
+   "nav_mode": "Offboard",
+   "user_nav_mode": "Offboard"
+  },
+  {
+   "t_unix": 1790676578.4363496,
+   "tag": "running",
+   "disarmed": false,
+   "arm_state_known": true,
+   "commander_cycles": 3977,
+   "commander_alive": true,
+   "failsafe_no": true,
+   "nav_mode": "Offboard",
+   "user_nav_mode": "Offboard"
+  },
+  {
+   "t_unix": 1790676580.022362,
+   "tag": "running",
+   "disarmed": false,
+   "arm_state_known": true,
+   "commander_cycles": 4134,
+   "commander_alive": true,
+   "failsafe_no": true,
+   "nav_mode": "Offboard",
+   "user_nav_mode": "Offboard"
+  },
+  {
+   "t_unix": 1790676581.540576,
+   "tag": "running",
+   "disarmed": false,
+   "arm_state_known": true,
+   "commander_cycles": 4283,
+   "commander_alive": true,
+   "failsafe_no": true,
+   "nav_mode": "Offboard",
+   "user_nav_mode": "Offboard"
+  },
+  {
+   "t_unix": 1790676583.0587044,
+   "tag": "running",
+   "disarmed": false,
+   "arm_state_known": true,
+   "commander_cycles": 4433,
+   "commander_alive": true,
+   "failsafe_no": true,
+   "nav_mode": "Offboard",
+   "user_nav_mode": "Offboard"
+  },
+  {
+   "t_unix": 1790676584.5764065,
+   "tag": "running",
+   "disarmed": false,
+   "arm_state_known": true,
+   "commander_cycles": 4583,
+   "commander_alive": true,
+   "failsafe_no": true,
+   "nav_mode": "Offboard",
+   "user_nav_mode": "Offboard"
+  },
+  {
+   "t_unix": 1790676586.0943892,
+   "tag": "running",
+   "disarmed": false,
+   "arm_state_known": true,
+   "commander_cycles": 4733,
+   "commander_alive": true,
+   "failsafe_no": true,
+   "nav_mode": "Offboard",
+   "user_nav_mode": "Offboard"
+  },
+  {
+   "t_unix": 1790676587.612671,
+   "tag": "running",
+   "disarmed": false,
+   "arm_state_known": true,
+   "commander_cycles": 4883,
+   "commander_alive": true,
+   "failsafe_no": true,
+   "nav_mode": "Offboard",
+   "user_nav_mode": "Offboard"
+  },
+  {
+   "t_unix": 1790676589.1323147,
+   "tag": "running",
+   "disarmed": false,
+   "arm_state_known": true,
+   "commander_cycles": 5033,
+   "commander_alive": true,
+   "failsafe_no": true,
+   "nav_mode": "Offboard",
+   "user_nav_mode": "Offboard"
+  },
+  {
+   "t_unix": 1790676590.715429,
+   "tag": "running",
+   "disarmed": false,
+   "arm_state_known": true,
+   "commander_cycles": 5189,
+   "commander_alive": true,
+   "failsafe_no": true,
+   "nav_mode": "Offboard",
+   "user_nav_mode": "Offboard"
+  },
+  {
+   "t_unix": 1790676592.23422,
+   "tag": "running",
+   "disarmed": false,
+   "arm_state_known": true,
+   "commander_cycles": 5338,
+   "commander_alive": true,
+   "failsafe_no": true,
+   "nav_mode": "Offboard",
+   "user_nav_mode": "Offboard"
+  },
+  {
+   "t_unix": 1790676593.7527802,
+   "tag": "running",
+   "disarmed": false,
+   "arm_state_known": true,
+   "commander_cycles": 5488,
+   "commander_alive": true,
+   "failsafe_no": true,
+   "nav_mode": "Offboard",
+   "user_nav_mode": "Offboard"
+  },
+  {
+   "t_unix": 1790676595.2726295,
+   "tag": "running",
+   "disarmed": false,
+   "arm_state_known": true,
+   "commander_cycles": 5638,
+   "commander_alive": true,
+   "failsafe_no": true,
+   "nav_mode": "Offboard",
+   "user_nav_mode": "Offboard"
+  },
+  {
+   "t_unix": 1790676596.7917116,
+   "tag": "running",
+   "disarmed": false,
+   "arm_state_known": true,
+   "commander_cycles": 5788,
+   "commander_alive": true,
+   "failsafe_no": true,
+   "nav_mode": "Offboard",
+   "user_nav_mode": "Offboard"
+  },
+  {
+   "t_unix": 1790676598.31172,
+   "tag": "running",
+   "disarmed": false,
+   "arm_state_known": true,
+   "commander_cycles": 5938,
+   "commander_alive": true,
+   "failsafe_no": true,
+   "nav_mode": "Offboard",
+   "user_nav_mode": "Offboard"
+  },
+  {
+   "t_unix": 1790676599.8315198,
+   "tag": "running",
+   "disarmed": false,
+   "arm_state_known": true,
+   "commander_cycles": 6088,
+   "commander_alive": true,
+   "failsafe_no": true,
+   "nav_mode": "Offboard",
+   "user_nav_mode": "Offboard"
+  },
+  {
+   "t_unix": 1790676601.4242513,
+   "tag": "running",
+   "disarmed": false,
+   "arm_state_known": true,
+   "commander_cycles": 6245,
+   "commander_alive": true,
+   "failsafe_no": true,
+   "nav_mode": "Offboard",
+   "user_nav_mode": "Offboard"
+  },
+  {
+   "t_unix": 1790676602.942899,
+   "tag": "running",
+   "disarmed": false,
+   "arm_state_known": true,
+   "commander_cycles": 6395,
+   "commander_alive": true,
+   "failsafe_no": true,
+   "nav_mode": "Offboard",
+   "user_nav_mode": "Offboard"
+  },
+  {
+   "t_unix": 1790676604.4625387,
+   "tag": "running",
+   "disarmed": false,
+   "arm_state_known": true,
+   "commander_cycles": 6547,
+   "commander_alive": true,
+   "failsafe_no": true,
+   "nav_mode": "Land",
+   "user_nav_mode": "Land"
+  },
+  {
+   "t_unix": 1790676605.9815104,
+   "tag": "running",
+   "disarmed": false,
+   "arm_state_known": true,
+   "commander_cycles": 6697,
+   "commander_alive": true,
+   "failsafe_no": true,
+   "nav_mode": "Land",
+   "user_nav_mode": "Land"
+  },
+  {
+   "t_unix": 1790676607.5004764,
+   "tag": "running",
+   "disarmed": false,
+   "arm_state_known": true,
+   "commander_cycles": 6847,
+   "commander_alive": true,
+   "failsafe_no": true,
+   "nav_mode": "Land",
+   "user_nav_mode": "Land"
+  },
+  {
+   "t_unix": 1790676609.0204272,
+   "tag": "running",
+   "disarmed": false,
+   "arm_state_known": true,
+   "commander_cycles": 6997,
+   "commander_alive": true,
+   "failsafe_no": true,
+   "nav_mode": "Land",
+   "user_nav_mode": "Land"
+  },
+  {
+   "t_unix": 1790676610.5400043,
+   "tag": "running",
+   "disarmed": false,
+   "arm_state_known": true,
+   "commander_cycles": 7147,
+   "commander_alive": true,
+   "failsafe_no": true,
+   "nav_mode": "Land",
+   "user_nav_mode": "Land"
+  },
+  {
+   "t_unix": 1790676612.1295917,
+   "tag": "running",
+   "disarmed": true,
+   "arm_state_known": true,
+   "commander_cycles": 7303,
+   "commander_alive": true,
+   "failsafe_no": true,
+   "nav_mode": "Offboard",
+   "user_nav_mode": "Offboard"
+  },
+  {
+   "t_unix": 1790676613.6490376,
+   "tag": "running",
+   "disarmed": true,
+   "arm_state_known": true,
+   "commander_cycles": 7453,
+   "commander_alive": true,
+   "failsafe_no": true,
+   "nav_mode": "Offboard",
+   "user_nav_mode": "Offboard"
+  },
+  {
+   "t_unix": 1790676615.1700752,
+   "tag": "running",
+   "disarmed": true,
+   "arm_state_known": true,
+   "commander_cycles": 7604,
+   "commander_alive": true,
+   "failsafe_no": true,
+   "nav_mode": "Offboard",
+   "user_nav_mode": "Offboard"
+  },
+  {
+   "t_unix": 1790676615.992844,
+   "tag": "running",
+   "disarmed": true,
+   "arm_state_known": true,
+   "commander_cycles": 7685,
+   "commander_alive": true,
+   "failsafe_no": true,
+   "nav_mode": "Offboard",
+   "user_nav_mode": "Offboard"
+  }
+ ],
+ "snapshots": [
+  {
+   "tag": "periodic",
+   "t_unix": 1790676535.7026994,
+   "outputs": {
+    "commander status": "INFO  [commander] Disarmed\nINFO  [commander] navigation mode: Hold\nINFO  [commander] user intended navigation mode: Hold\nINFO  [commander] in failsafe: no\ncommander: cycle: 1199 events, 38877us elapsed, 32.42us avg, min 8us max 409us 26.161us rms\ncommander: preflight check: 122 events, 7120us elapsed, 58.36us avg, min 24us max 285us 33.256us rms\n",
+    "commander check": "INFO  [commander] Preflight check: FAILED\n",
+    "ekf2 status": "INFO  [ekf2] available instances: 1\nINFO  [ekf2] 0: ACC: 1310988, GYRO: 1310988, MAG: 197388, healthy, test ratio: 1.0000000 (0.00000) *\n\nekf2:0 EKF dt: 0.0406s, attitude: 1, local position: 0, global position: 0\nekf2: EKF update: 247 events, 35329us elapsed, 143.03us avg, min 60us max 240us 40.225us rms\nekf2: IMU message missed: 0 events\n",
+    "listener failsafe_flags -n 1": "\nTOPIC: failsafe_flags\n failsafe_flags\n    timestamp: 89823429010 (0.017725 seconds ago)\n    mode_req_angular_velocity: 8312190\n    mode_req_attitude: 8311166\n    mode_req_local_alt: 8257918\n    mode_req_local_position: 7995448\n    mode_req_local_position_relaxed: 262212\n    mode_req_global_position: 56\n    mode_req_global_position_relaxed: 0\n    mode_req_mission: 8\n    mode_req_offboard_signal: 16384\n    mode_req_home_position: 32\n    mode_req_wind_and_flight_time_compliance: 2621464\n    mode_req_prevent_arming: 3944480\n    mode_req_manual_control: 34119\n    mode_req_other: 2139095040\n    angular_velocity_invalid: False\n    attitude_invalid: False\n    local_altitude_invalid: True\n    local_position_invalid: True\n    local_position_invalid_relaxed: True\n    local_velocity_invalid: True\n    global_position_invalid: True\n    global_position_invalid_relaxed: True\n    auto_mission_missing: True\n    offboard_control_signal_lost: True\n    home_position_invalid: False\n    manual_control_signal_lost: True\n    gcs_connection_lost: False\n    battery_warning: 0\n    battery_low_remaining_time: False\n    battery_unhealthy: False\n    geofence_breached: False\n    mission_failure: False\n    vtol_fixed_wing_system_failure: False\n    wind_limit_exceeded: False\n    flight_time_limit_exceeded: False\n    position_accuracy_low: False\n    navigator_failure: False\n    fd_critical_failure: False\n    fd_esc_arming_failure: False\n    fd_imbalanced_prop: False\n    fd_motor_failure: False\n\n",
+    "listener vehicle_status -n 1": "\nTOPIC: vehicle_status\n vehicle_status\n    timestamp: 89823429067 (0.030822 seconds ago)\n    armed_time: 0\n    takeoff_time: 0\n    nav_state_timestamp: 89811263982\n    valid_nav_states_mask: 2147411327\n    can_set_nav_states_mask: 8308095\n    failure_detector_status: 0\n    arming_state: 1\n    latest_arming_reason: 0\n    latest_disarming_reason: 0\n    nav_state_user_intention: 4\n    nav_state: 4\n    executor_in_charge: 0\n    hil_state: 1\n    vehicle_type: 1\n    failsafe: False\n    failsafe_and_user_took_over: False\n    failsafe_defer_state: 0\n    gcs_connection_lost: False\n    gcs_connection_lost_counter: 0\n    high_latency_data_link_lost: False\n    is_vtol: False\n    is_vtol_tailsitter: False\n    in_transition_mode: False\n    in_transition_to_fw: False\n    system_type: 2\n    system_id: 1\n    component_id: 1\n    safety_button_available: True\n    safety_off: True\n    power_input_valid: True\n    usb_connected: False\n    open_drone_id_system_present: False\n    open_drone_id_system_healthy: False\n    parachute_system_present: False\n    parachute_system_healthy: False\n    rc_calibration_in_progress: False\n    calibration_enabled: False\n    pre_flight_checks_pass: False\n\n"
+   }
+  },
+  {
+   "tag": "periodic",
+   "t_unix": 1790676546.3753948,
+   "outputs": {
+    "commander status": "INFO  [commander] Armed\nINFO  [commander] navigation mode: Hold\nINFO  [commander] user intended navigation mode: Hold\nINFO  [commander] in failsafe: no\ncommander: cycle: 815 events, 24336us elapsed, 29.86us avg, min 14us max 281us 24.032us rms\ncommander: preflight check: 82 events, 5325us elapsed, 64.94us avg, min 47us max 259us 33.141us rms\n",
+    "commander check": "INFO  [commander] Preflight check: OK\n",
+    "ekf2 status": "INFO  [ekf2] available instances: 1\nINFO  [ekf2] 0: ACC: 1310988, GYRO: 1310988, MAG: 197388, healthy, test ratio: 0.0065240 (0.00000) *\n\nekf2:0 EKF dt: 0.0413s, attitude: 1, local position: 1, global position: 1\nekf2: EKF update: 200 events, 24100us elapsed, 120.50us avg, min 56us max 263us 39.280us rms\nekf2: IMU message missed: 0 events\n",
+    "listener failsafe_flags -n 1": "\nTOPIC: failsafe_flags\n failsafe_flags\n    timestamp: 89834019588 (0.099564 seconds ago)\n    mode_req_angular_velocity: 8312190\n    mode_req_attitude: 8311166\n    mode_req_local_alt: 8257918\n    mode_req_local_position: 7995448\n    mode_req_local_position_relaxed: 262212\n    mode_req_global_position: 56\n    mode_req_global_position_relaxed: 0\n    mode_req_mission: 8\n    mode_req_offboard_signal: 16384\n    mode_req_home_position: 32\n    mode_req_wind_and_flight_time_compliance: 2621464\n    mode_req_prevent_arming: 3944480\n    mode_req_manual_control: 34119\n    mode_req_other: 2139095040\n    angular_velocity_invalid: False\n    attitude_invalid: False\n    local_altitude_invalid: False\n    local_position_invalid: False\n    local_position_invalid_relaxed: False\n    local_velocity_invalid: False\n    global_position_invalid: False\n    global_position_invalid_relaxed: False\n    auto_mission_missing: True\n    offboard_control_signal_lost: True\n    home_position_invalid: False\n    manual_control_signal_lost: True\n    gcs_connection_lost: False\n    battery_warning: 0\n    battery_low_remaining_time: False\n    battery_unhealthy: False\n    geofence_breached: False\n    mission_failure: False\n    vtol_fixed_wing_system_failure: False\n    wind_limit_exceeded: False\n    flight_time_limit_exceeded: False\n    position_accuracy_low: False\n    navigator_failure: False\n    fd_critical_failure: False\n    fd_esc_arming_failure: False\n    fd_imbalanced_prop: False\n    fd_motor_failure: False\n\n",
+    "listener vehicle_status -n 1": "\nTOPIC: vehicle_status\n vehicle_status\n    timestamp: 89834100739 (0.030569 seconds ago)\n    armed_time: 89825789763\n    takeoff_time: 89827675189\n    nav_state_timestamp: 89832094826\n    valid_nav_states_mask: 2147411327\n    can_set_nav_states_mask: 8308095\n    failure_detector_status: 0\n    arming_state: 2\n    latest_arming_reason: 4\n    latest_disarming_reason: 0\n    nav_state_user_intention: 4\n    nav_state: 4\n    executor_in_charge: 0\n    hil_state: 1\n    vehicle_type: 1\n    failsafe: False\n    failsafe_and_user_took_over: False\n    failsafe_defer_state: 0\n    gcs_connection_lost: False\n    gcs_connection_lost_counter: 0\n    high_latency_data_link_lost: False\n    is_vtol: False\n    is_vtol_tailsitter: False\n    in_transition_mode: False\n    in_transition_to_fw: False\n    system_type: 2\n    system_id: 1\n    component_id: 1\n    safety_button_available: True\n    safety_off: True\n    power_input_valid: True\n    usb_connected: False\n    open_drone_id_system_present: False\n    open_drone_id_system_healthy: False\n    parachute_system_present: False\n    parachute_system_healthy: False\n    rc_calibration_in_progress: False\n    calibration_enabled: False\n    pre_flight_checks_pass: True\n\n"
+   }
+  },
+  {
+   "tag": "periodic",
+   "t_unix": 1790676557.0520139,
+   "outputs": {
+    "commander status": "INFO  [commander] Armed\nINFO  [commander] navigation mode: Hold\nINFO  [commander] user intended navigation mode: Hold\nINFO  [commander] in failsafe: no\ncommander: cycle: 1869 events, 55345us elapsed, 29.61us avg, min 14us max 281us 23.145us rms\ncommander: preflight check: 188 events, 11952us elapsed, 63.57us avg, min 47us max 259us 28.970us rms\n",
+    "commander check": "INFO  [commander] Preflight check: OK\n",
+    "ekf2 status": "INFO  [ekf2] available instances: 1\nINFO  [ekf2] 0: ACC: 1310988, GYRO: 1310988, MAG: 197388, healthy, test ratio: 0.0027564 (0.00000) *\n\nekf2:0 EKF dt: 0.0413s, attitude: 1, local position: 1, global position: 1\nekf2: EKF update: 460 events, 56706us elapsed, 123.27us avg, min 56us max 360us 42.227us rms\nekf2: IMU message missed: 0 events\n",
+    "listener failsafe_flags -n 1": "\nTOPIC: failsafe_flags\n failsafe_flags\n    timestamp: 89844730634 (0.067809 seconds ago)\n    mode_req_angular_velocity: 8312190\n    mode_req_attitude: 8311166\n    mode_req_local_alt: 8257918\n    mode_req_local_position: 7995448\n    mode_req_local_position_relaxed: 262212\n    mode_req_global_position: 56\n    mode_req_global_position_relaxed: 0\n    mode_req_mission: 8\n    mode_req_offboard_signal: 16384\n    mode_req_home_position: 32\n    mode_req_wind_and_flight_time_compliance: 2621464\n    mode_req_prevent_arming: 3944480\n    mode_req_manual_control: 34119\n    mode_req_other: 2139095040\n    angular_velocity_invalid: False\n    attitude_invalid: False\n    local_altitude_invalid: False\n    local_position_invalid: False\n    local_position_invalid_relaxed: False\n    local_velocity_invalid: False\n    global_position_invalid: False\n    global_position_invalid_relaxed: False\n    auto_mission_missing: True\n    offboard_control_signal_lost: False\n    home_position_invalid: False\n    manual_control_signal_lost: True\n    gcs_connection_lost: False\n    battery_warning: 0\n    battery_low_remaining_time: False\n    battery_unhealthy: False\n    geofence_breached: False\n    mission_failure: False\n    vtol_fixed_wing_system_failure: False\n    wind_limit_exceeded: False\n    flight_time_limit_exceeded: False\n    position_accuracy_low: False\n    navigator_failure: False\n    fd_critical_failure: False\n    fd_esc_arming_failure: False\n    fd_imbalanced_prop: False\n    fd_motor_failure: False\n\n",
+    "listener vehicle_status -n 1": "\nTOPIC: vehicle_status\n vehicle_status\n    timestamp: 89844781367 (0.031564 seconds ago)\n    armed_time: 89825789763\n    takeoff_time: 89827675189\n    nav_state_timestamp: 89832094826\n    valid_nav_states_mask: 2147411327\n    can_set_nav_states_mask: 8308095\n    failure_detector_status: 0\n    arming_state: 2\n    latest_arming_reason: 4\n    latest_disarming_reason: 0\n    nav_state_user_intention: 4\n    nav_state: 4\n    executor_in_charge: 0\n    hil_state: 1\n    vehicle_type: 1\n    failsafe: False\n    failsafe_and_user_took_over: False\n    failsafe_defer_state: 0\n    gcs_connection_lost: False\n    gcs_connection_lost_counter: 0\n    high_latency_data_link_lost: False\n    is_vtol: False\n    is_vtol_tailsitter: False\n    in_transition_mode: False\n    in_transition_to_fw: False\n    system_type: 2\n    system_id: 1\n    component_id: 1\n    safety_button_available: True\n    safety_off: True\n    power_input_valid: True\n    usb_connected: False\n    open_drone_id_system_present: False\n    open_drone_id_system_healthy: False\n    parachute_system_present: False\n    parachute_system_healthy: False\n    rc_calibration_in_progress: False\n    calibration_enabled: False\n    pre_flight_checks_pass: True\n\n"
+   }
+  },
+  {
+   "tag": "periodic",
+   "t_unix": 1790676567.7429664,
+   "outputs": {
+    "commander status": "INFO  [commander] Armed\nINFO  [commander] navigation mode: Offboard\nINFO  [commander] user intended navigation mode: Offboard\nINFO  [commander] in failsafe: no\ncommander: cycle: 2923 events, 87216us elapsed, 29.84us avg, min 14us max 438us 25.177us rms\ncommander: preflight check: 294 events, 19214us elapsed, 65.35us avg, min 47us max 418us 38.147us rms\n",
+    "commander check": "INFO  [commander] Preflight check: OK\n",
+    "ekf2 status": "INFO  [ekf2] available instances: 1\nINFO  [ekf2] 0: ACC: 1310988, GYRO: 1310988, MAG: 197388, healthy, test ratio: 0.0148937 (0.00000) *\n\nekf2:0 EKF dt: 0.0408s, attitude: 1, local position: 1, global position: 1\nekf2: EKF update: 722 events, 88497us elapsed, 122.57us avg, min 56us max 360us 41.221us rms\nekf2: IMU message missed: 0 events\n",
+    "listener failsafe_flags -n 1": "\nTOPIC: failsafe_flags\n failsafe_flags\n    timestamp: 89855435276 (0.058642 seconds ago)\n    mode_req_angular_velocity: 8312190\n    mode_req_attitude: 8311166\n    mode_req_local_alt: 8257918\n    mode_req_local_position: 7995448\n    mode_req_local_position_relaxed: 262212\n    mode_req_global_position: 56\n    mode_req_global_position_relaxed: 0\n    mode_req_mission: 8\n    mode_req_offboard_signal: 16384\n    mode_req_home_position: 32\n    mode_req_wind_and_flight_time_compliance: 2621464\n    mode_req_prevent_arming: 3944480\n    mode_req_manual_control: 34119\n    mode_req_other: 2139095040\n    angular_velocity_invalid: False\n    attitude_invalid: False\n    local_altitude_invalid: False\n    local_position_invalid: False\n    local_position_invalid_relaxed: False\n    local_velocity_invalid: False\n    global_position_invalid: False\n    global_position_invalid_relaxed: False\n    auto_mission_missing: True\n    offboard_control_signal_lost: False\n    home_position_invalid: False\n    manual_control_signal_lost: True\n    gcs_connection_lost: False\n    battery_warning: 0\n    battery_low_remaining_time: False\n    battery_unhealthy: False\n    geofence_breached: False\n    mission_failure: False\n    vtol_fixed_wing_system_failure: False\n    wind_limit_exceeded: False\n    flight_time_limit_exceeded: False\n    position_accuracy_low: False\n    navigator_failure: False\n    fd_critical_failure: False\n    fd_esc_arming_failure: False\n    fd_imbalanced_prop: False\n    fd_motor_failure: False\n\n",
+    "listener vehicle_status -n 1": "\nTOPIC: vehicle_status\n vehicle_status\n    timestamp: 89855475856 (0.031963 seconds ago)\n    armed_time: 89825789763\n    takeoff_time: 89827675189\n    nav_state_timestamp: 89845298359\n    valid_nav_states_mask: 2147411327\n    can_set_nav_states_mask: 8308095\n    failure_detector_status: 0\n    arming_state: 2\n    latest_arming_reason: 4\n    latest_disarming_reason: 0\n    nav_state_user_intention: 14\n    nav_state: 14\n    executor_in_charge: 0\n    hil_state: 1\n    vehicle_type: 1\n    failsafe: False\n    failsafe_and_user_took_over: False\n    failsafe_defer_state: 0\n    gcs_connection_lost: False\n    gcs_connection_lost_counter: 0\n    high_latency_data_link_lost: False\n    is_vtol: False\n    is_vtol_tailsitter: False\n    in_transition_mode: False\n    in_transition_to_fw: False\n    system_type: 2\n    system_id: 1\n    component_id: 1\n    safety_button_available: True\n    safety_off: True\n    power_input_valid: True\n    usb_connected: False\n    open_drone_id_system_present: False\n    open_drone_id_system_healthy: False\n    parachute_system_present: False\n    parachute_system_healthy: False\n    rc_calibration_in_progress: False\n    calibration_enabled: False\n    pre_flight_checks_pass: True\n\n"
+   }
+  },
+  {
+   "tag": "periodic",
+   "t_unix": 1790676578.436378,
+   "outputs": {
+    "commander status": "INFO  [commander] Armed\nINFO  [commander] navigation mode: Offboard\nINFO  [commander] user intended navigation mode: Offboard\nINFO  [commander] in failsafe: no\ncommander: cycle: 3978 events, 117724us elapsed, 29.59us avg, min 14us max 438us 23.963us rms\ncommander: preflight check: 399 events, 25531us elapsed, 63.99us avg, min 47us max 418us 33.994us rms\n",
+    "commander check": "INFO  [commander] Preflight check: OK\n",
+    "ekf2 status": "INFO  [ekf2] available instances: 1\nINFO  [ekf2] 0: ACC: 1310988, GYRO: 1310988, MAG: 197388, healthy, test ratio: 0.0025597 (0.00000) *\n\nekf2:0 EKF dt: 0.0409s, attitude: 1, local position: 1, global position: 1\nekf2: EKF update: 981 events, 118738us elapsed, 121.04us avg, min 56us max 360us 40.534us rms\nekf2: IMU message missed: 0 events\n",
+    "listener failsafe_flags -n 1": "\nTOPIC: failsafe_flags\n failsafe_flags\n    timestamp: 89866077137 (0.109014 seconds ago)\n    mode_req_angular_velocity: 8312190\n    mode_req_attitude: 8311166\n    mode_req_local_alt: 8257918\n    mode_req_local_position: 7995448\n    mode_req_local_position_relaxed: 262212\n    mode_req_global_position: 56\n    mode_req_global_position_relaxed: 0\n    mode_req_mission: 8\n    mode_req_offboard_signal: 16384\n    mode_req_home_position: 32\n    mode_req_wind_and_flight_time_compliance: 2621464\n    mode_req_prevent_arming: 3944480\n    mode_req_manual_control: 34119\n    mode_req_other: 2139095040\n    angular_velocity_invalid: False\n    attitude_invalid: False\n    local_altitude_invalid: False\n    local_position_invalid: False\n    local_position_invalid_relaxed: False\n    local_velocity_invalid: False\n    global_position_invalid: False\n    global_position_invalid_relaxed: False\n    auto_mission_missing: True\n    offboard_control_signal_lost: False\n    home_position_invalid: False\n    manual_control_signal_lost: True\n    gcs_connection_lost: False\n    battery_warning: 0\n    battery_low_remaining_time: False\n    battery_unhealthy: False\n    geofence_breached: False\n    mission_failure: False\n    vtol_fixed_wing_system_failure: False\n    wind_limit_exceeded: False\n    flight_time_limit_exceeded: False\n    position_accuracy_low: False\n    navigator_failure: False\n    fd_critical_failure: False\n    fd_esc_arming_failure: False\n    fd_imbalanced_prop: False\n    fd_motor_failure: False\n\n",
+    "listener vehicle_status -n 1": "\nTOPIC: vehicle_status\n vehicle_status\n    timestamp: 89866168863 (0.032309 seconds ago)\n    armed_time: 89825789763\n    takeoff_time: 89827675189\n    nav_state_timestamp: 89845298359\n    valid_nav_states_mask: 2147411327\n    can_set_nav_states_mask: 8308095\n    failure_detector_status: 0\n    arming_state: 2\n    latest_arming_reason: 4\n    latest_disarming_reason: 0\n    nav_state_user_intention: 14\n    nav_state: 14\n    executor_in_charge: 0\n    hil_state: 1\n    vehicle_type: 1\n    failsafe: False\n    failsafe_and_user_took_over: False\n    failsafe_defer_state: 0\n    gcs_connection_lost: False\n    gcs_connection_lost_counter: 0\n    high_latency_data_link_lost: False\n    is_vtol: False\n    is_vtol_tailsitter: False\n    in_transition_mode: False\n    in_transition_to_fw: False\n    system_type: 2\n    system_id: 1\n    component_id: 1\n    safety_button_available: True\n    safety_off: True\n    power_input_valid: True\n    usb_connected: False\n    open_drone_id_system_present: False\n    open_drone_id_system_healthy: False\n    parachute_system_present: False\n    parachute_system_healthy: False\n    rc_calibration_in_progress: False\n    calibration_enabled: False\n    pre_flight_checks_pass: True\n\n"
+   }
+  },
+  {
+   "tag": "periodic",
+   "t_unix": 1790676589.1323423,
+   "outputs": {
+    "commander status": "INFO  [commander] Armed\nINFO  [commander] navigation mode: Offboard\nINFO  [commander] user intended navigation mode: Offboard\nINFO  [commander] in failsafe: no\ncommander: cycle: 5034 events, 149058us elapsed, 29.61us avg, min 13us max 438us 24.234us rms\ncommander: preflight check: 505 events, 32466us elapsed, 64.29us avg, min 47us max 418us 35.433us rms\n",
+    "commander check": "INFO  [commander] Preflight check: OK\n",
+    "ekf2 status": "INFO  [ekf2] available instances: 1\nINFO  [ekf2] 0: ACC: 1310988, GYRO: 1310988, MAG: 197388, healthy, test ratio: 0.0283522 (0.00000) *\n\nekf2:0 EKF dt: 0.0415s, attitude: 1, local position: 1, global position: 1\nekf2: EKF update: 1239 events, 149404us elapsed, 120.58us avg, min 56us max 360us 40.398us rms\nekf2: IMU message missed: 0 events\n",
+    "listener failsafe_flags -n 1": "\nTOPIC: failsafe_flags\n failsafe_flags\n    timestamp: 89876718955 (0.160822 seconds ago)\n    mode_req_angular_velocity: 8312190\n    mode_req_attitude: 8311166\n    mode_req_local_alt: 8257918\n    mode_req_local_position: 7995448\n    mode_req_local_position_relaxed: 262212\n    mode_req_global_position: 56\n    mode_req_global_position_relaxed: 0\n    mode_req_mission: 8\n    mode_req_offboard_signal: 16384\n    mode_req_home_position: 32\n    mode_req_wind_and_flight_time_compliance: 2621464\n    mode_req_prevent_arming: 3944480\n    mode_req_manual_control: 34119\n    mode_req_other: 2139095040\n    angular_velocity_invalid: False\n    attitude_invalid: False\n    local_altitude_invalid: False\n    local_position_invalid: False\n    local_position_invalid_relaxed: False\n    local_velocity_invalid: False\n    global_position_invalid: False\n    global_position_invalid_relaxed: False\n    auto_mission_missing: True\n    offboard_control_signal_lost: False\n    home_position_invalid: False\n    manual_control_signal_lost: True\n    gcs_connection_lost: False\n    battery_warning: 0\n    battery_low_remaining_time: False\n    battery_unhealthy: False\n    geofence_breached: False\n    mission_failure: False\n    vtol_fixed_wing_system_failure: False\n    wind_limit_exceeded: False\n    flight_time_limit_exceeded: False\n    position_accuracy_low: False\n    navigator_failure: False\n    fd_critical_failure: False\n    fd_esc_arming_failure: False\n    fd_imbalanced_prop: False\n    fd_motor_failure: False\n\n",
+    "listener vehicle_status -n 1": "\nTOPIC: vehicle_status\n vehicle_status\n    timestamp: 89876861340 (0.033133 seconds ago)\n    armed_time: 89825789763\n    takeoff_time: 89827675189\n    nav_state_timestamp: 89845298359\n    valid_nav_states_mask: 2147411327\n    can_set_nav_states_mask: 8308095\n    failure_detector_status: 0\n    arming_state: 2\n    latest_arming_reason: 4\n    latest_disarming_reason: 0\n    nav_state_user_intention: 14\n    nav_state: 14\n    executor_in_charge: 0\n    hil_state: 1\n    vehicle_type: 1\n    failsafe: False\n    failsafe_and_user_took_over: False\n    failsafe_defer_state: 0\n    gcs_connection_lost: False\n    gcs_connection_lost_counter: 0\n    high_latency_data_link_lost: False\n    is_vtol: False\n    is_vtol_tailsitter: False\n    in_transition_mode: False\n    in_transition_to_fw: False\n    system_type: 2\n    system_id: 1\n    component_id: 1\n    safety_button_available: True\n    safety_off: True\n    power_input_valid: True\n    usb_connected: False\n    open_drone_id_system_present: False\n    open_drone_id_system_healthy: False\n    parachute_system_present: False\n    parachute_system_healthy: False\n    rc_calibration_in_progress: False\n    calibration_enabled: False\n    pre_flight_checks_pass: True\n\n"
+   }
+  },
+  {
+   "tag": "periodic",
+   "t_unix": 1790676599.8315496,
+   "outputs": {
+    "commander status": "INFO  [commander] Armed\nINFO  [commander] navigation mode: Offboard\nINFO  [commander] user intended navigation mode: Offboard\nINFO  [commander] in failsafe: no\ncommander: cycle: 6089 events, 180060us elapsed, 29.57us avg, min 13us max 438us 23.945us rms\ncommander: preflight check: 610 events, 39156us elapsed, 64.19us avg, min 47us max 418us 34.945us rms\n",
+    "commander check": "INFO  [commander] Preflight check: OK\n",
+    "ekf2 status": "INFO  [ekf2] available instances: 1\nINFO  [ekf2] 0: ACC: 1310988, GYRO: 1310988, MAG: 197388, healthy, test ratio: 0.0058297 (0.00000) *\n\nekf2:0 EKF dt: 0.0413s, attitude: 1, local position: 1, global position: 1\nekf2: EKF update: 1500 events, 180675us elapsed, 120.45us avg, min 56us max 360us 39.949us rms\nekf2: IMU message missed: 0 events\n",
+    "listener failsafe_flags -n 1": "\nTOPIC: failsafe_flags\n failsafe_flags\n    timestamp: 89887361923 (0.223401 seconds ago)\n    mode_req_angular_velocity: 8312190\n    mode_req_attitude: 8311166\n    mode_req_local_alt: 8257918\n    mode_req_local_position: 7995448\n    mode_req_local_position_relaxed: 262212\n    mode_req_global_position: 56\n    mode_req_global_position_relaxed: 0\n    mode_req_mission: 8\n    mode_req_offboard_signal: 16384\n    mode_req_home_position: 32\n    mode_req_wind_and_flight_time_compliance: 2621464\n    mode_req_prevent_arming: 3944480\n    mode_req_manual_control: 34119\n    mode_req_other: 2139095040\n    angular_velocity_invalid: False\n    attitude_invalid: False\n    local_altitude_invalid: False\n    local_position_invalid: False\n    local_position_invalid_relaxed: False\n    local_velocity_invalid: False\n    global_position_invalid: False\n    global_position_invalid_relaxed: False\n    auto_mission_missing: True\n    offboard_control_signal_lost: False\n    home_position_invalid: False\n    manual_control_signal_lost: True\n    gcs_connection_lost: False\n    battery_warning: 0\n    battery_low_remaining_time: False\n    battery_unhealthy: False\n    geofence_breached: False\n    mission_failure: False\n    vtol_fixed_wing_system_failure: False\n    wind_limit_exceeded: False\n    flight_time_limit_exceeded: False\n    position_accuracy_low: False\n    navigator_failure: False\n    fd_critical_failure: False\n    fd_esc_arming_failure: False\n    fd_imbalanced_prop: False\n    fd_motor_failure: False\n\n",
+    "listener vehicle_status -n 1": "\nTOPIC: vehicle_status\n vehicle_status\n    timestamp: 89887564506 (0.037939 seconds ago)\n    armed_time: 89825789763\n    takeoff_time: 89827675189\n    nav_state_timestamp: 89845298359\n    valid_nav_states_mask: 2147411327\n    can_set_nav_states_mask: 8308095\n    failure_detector_status: 0\n    arming_state: 2\n    latest_arming_reason: 4\n    latest_disarming_reason: 0\n    nav_state_user_intention: 14\n    nav_state: 14\n    executor_in_charge: 0\n    hil_state: 1\n    vehicle_type: 1\n    failsafe: False\n    failsafe_and_user_took_over: False\n    failsafe_defer_state: 0\n    gcs_connection_lost: False\n    gcs_connection_lost_counter: 0\n    high_latency_data_link_lost: False\n    is_vtol: False\n    is_vtol_tailsitter: False\n    in_transition_mode: False\n    in_transition_to_fw: False\n    system_type: 2\n    system_id: 1\n    component_id: 1\n    safety_button_available: True\n    safety_off: True\n    power_input_valid: True\n    usb_connected: False\n    open_drone_id_system_present: False\n    open_drone_id_system_healthy: False\n    parachute_system_present: False\n    parachute_system_healthy: False\n    rc_calibration_in_progress: False\n    calibration_enabled: False\n    pre_flight_checks_pass: True\n\n"
+   }
+  },
+  {
+   "tag": "periodic",
+   "t_unix": 1790676610.5400329,
+   "outputs": {
+    "commander status": "INFO  [commander] Armed\nINFO  [commander] navigation mode: Land\nINFO  [commander] user intended navigation mode: Land\nINFO  [commander] in failsafe: no\ncommander: cycle: 7148 events, 211489us elapsed, 29.59us avg, min 12us max 438us 23.602us rms\ncommander: preflight check: 717 events, 45718us elapsed, 63.76us avg, min 45us max 418us 32.643us rms\n",
+    "commander check": "INFO  [commander] Preflight check: OK\n",
+    "ekf2 status": "INFO  [ekf2] available instances: 1\nINFO  [ekf2] 0: ACC: 1310988, GYRO: 1310988, MAG: 197388, healthy, test ratio: 0.0769270 (0.00000) *\n\nekf2:0 EKF dt: 0.0406s, attitude: 1, local position: 1, global position: 1\nekf2: EKF update: 1762 events, 212106us elapsed, 120.38us avg, min 56us max 360us 39.758us rms\nekf2: IMU message missed: 0 events\n",
+    "listener failsafe_flags -n 1": "\nTOPIC: failsafe_flags\n failsafe_flags\n    timestamp: 89898033360 (0.257522 seconds ago)\n    mode_req_angular_velocity: 8312190\n    mode_req_attitude: 8311166\n    mode_req_local_alt: 8257918\n    mode_req_local_position: 7995448\n    mode_req_local_position_relaxed: 262212\n    mode_req_global_position: 56\n    mode_req_global_position_relaxed: 0\n    mode_req_mission: 8\n    mode_req_offboard_signal: 16384\n    mode_req_home_position: 32\n    mode_req_wind_and_flight_time_compliance: 2621464\n    mode_req_prevent_arming: 3944480\n    mode_req_manual_control: 34119\n    mode_req_other: 2139095040\n    angular_velocity_invalid: False\n    attitude_invalid: False\n    local_altitude_invalid: False\n    local_position_invalid: False\n    local_position_invalid_relaxed: False\n    local_velocity_invalid: False\n    global_position_invalid: False\n    global_position_invalid_relaxed: False\n    auto_mission_missing: True\n    offboard_control_signal_lost: True\n    home_position_invalid: False\n    manual_control_signal_lost: True\n    gcs_connection_lost: False\n    battery_warning: 0\n    battery_low_remaining_time: False\n    battery_unhealthy: False\n    geofence_breached: False\n    mission_failure: False\n    vtol_fixed_wing_system_failure: False\n    wind_limit_exceeded: False\n    flight_time_limit_exceeded: False\n    position_accuracy_low: False\n    navigator_failure: False\n    fd_critical_failure: False\n    fd_esc_arming_failure: False\n    fd_imbalanced_prop: False\n    fd_motor_failure: False\n\n",
+    "listener vehicle_status -n 1": "\nTOPIC: vehicle_status\n vehicle_status\n    timestamp: 89898266329 (0.042032 seconds ago)\n    armed_time: 89825789763\n    takeoff_time: 89827675189\n    nav_state_timestamp: 89890938965\n    valid_nav_states_mask: 2147411327\n    can_set_nav_states_mask: 8308095\n    failure_detector_status: 0\n    arming_state: 2\n    latest_arming_reason: 4\n    latest_disarming_reason: 0\n    nav_state_user_intention: 18\n    nav_state: 18\n    executor_in_charge: 0\n    hil_state: 1\n    vehicle_type: 1\n    failsafe: False\n    failsafe_and_user_took_over: False\n    failsafe_defer_state: 0\n    gcs_connection_lost: False\n    gcs_connection_lost_counter: 0\n    high_latency_data_link_lost: False\n    is_vtol: False\n    is_vtol_tailsitter: False\n    in_transition_mode: False\n    in_transition_to_fw: False\n    system_type: 2\n    system_id: 1\n    component_id: 1\n    safety_button_available: True\n    safety_off: True\n    power_input_valid: True\n    usb_connected: False\n    open_drone_id_system_present: False\n    open_drone_id_system_healthy: False\n    parachute_system_present: False\n    parachute_system_healthy: False\n    rc_calibration_in_progress: False\n    calibration_enabled: False\n    pre_flight_checks_pass: True\n\n"
+   }
+  },
+  {
+   "tag": "final",
+   "t_unix": 1790676616.5608313,
+   "outputs": {
+    "commander status": "INFO  [commander] Disarmed\nINFO  [commander] navigation mode: Offboard\nINFO  [commander] user intended navigation mode: Offboard\nINFO  [commander] in failsafe: no\ncommander: cycle: 7742 events, 227925us elapsed, 29.44us avg, min 12us max 444us 23.977us rms\ncommander: preflight check: 777 events, 49558us elapsed, 63.78us avg, min 39us max 427us 34.166us rms\n",
+    "commander check": "INFO  [commander] Preflight check: FAILED\n",
+    "ekf2 status": "INFO  [ekf2] available instances: 1\nINFO  [ekf2] 0: ACC: 1310988, GYRO: 1310988, MAG: 197388, unhealthy, test ratio: 0.0506064 (0.00000) *\n\nekf2:0 EKF dt: 0.0420s, attitude: 1, local position: 1, global position: 1\nekf2: EKF update: 1842 events, 222254us elapsed, 120.66us avg, min 56us max 360us 39.835us rms\nekf2: IMU message missed: 0 events\n",
+    "listener failsafe_flags -n 1": "\nTOPIC: failsafe_flags\n failsafe_flags\n    timestamp: 89903940083 (0.376296 seconds ago)\n    mode_req_angular_velocity: 8312190\n    mode_req_attitude: 8311166\n    mode_req_local_alt: 8257918\n    mode_req_local_position: 7995448\n    mode_req_local_position_relaxed: 262212\n    mode_req_global_position: 56\n    mode_req_global_position_relaxed: 0\n    mode_req_mission: 8\n    mode_req_offboard_signal: 16384\n    mode_req_home_position: 32\n    mode_req_wind_and_flight_time_compliance: 2621464\n    mode_req_prevent_arming: 3944480\n    mode_req_manual_control: 34119\n    mode_req_other: 2139095040\n    angular_velocity_invalid: True\n    attitude_invalid: True\n    local_altitude_invalid: True\n    local_position_invalid: True\n    local_position_invalid_relaxed: True\n    local_velocity_invalid: True\n    global_position_invalid: True\n    global_position_invalid_relaxed: True\n    auto_mission_missing: True\n    offboard_control_signal_lost: True\n    home_position_invalid: False\n    manual_control_signal_lost: True\n    gcs_connection_lost: False\n    battery_warning: 0\n    battery_low_remaining_time: False\n    battery_unhealthy: False\n    geofence_breached: False\n    mission_failure: False\n    vtol_fixed_wing_system_failure: False\n    wind_limit_exceeded: False\n    flight_time_limit_exceeded: False\n    position_accuracy_low: False\n    navigator_failure: False\n    fd_critical_failure: False\n    fd_esc_arming_failure: False\n    fd_imbalanced_prop: False\n    fd_motor_failure: False\n\n",
+    "listener vehicle_status -n 1": "\nTOPIC: vehicle_status\n vehicle_status\n    timestamp: 89904294687 (0.043138 seconds ago)\n    armed_time: 0\n    takeoff_time: 0\n    nav_state_timestamp: 89899786188\n    valid_nav_states_mask: 2147411327\n    can_set_nav_states_mask: 8308095\n    failure_detector_status: 0\n    arming_state: 1\n    latest_arming_reason: 4\n    latest_disarming_reason: 6\n    nav_state_user_intention: 14\n    nav_state: 14\n    executor_in_charge: 0\n    hil_state: 1\n    vehicle_type: 1\n    failsafe: False\n    failsafe_and_user_took_over: False\n    failsafe_defer_state: 0\n    gcs_connection_lost: False\n    gcs_connection_lost_counter: 0\n    high_latency_data_link_lost: False\n    is_vtol: False\n    is_vtol_tailsitter: False\n    in_transition_mode: False\n    in_transition_to_fw: False\n    system_type: 2\n    system_id: 1\n    component_id: 1\n    safety_button_available: True\n    safety_off: True\n    power_input_valid: True\n    usb_connected: False\n    open_drone_id_system_present: False\n    open_drone_id_system_healthy: False\n    parachute_system_present: False\n    parachute_system_healthy: False\n    rc_calibration_in_progress: False\n    calibration_enabled: False\n    pre_flight_checks_pass: False\n\n"
+   }
+  }
+ ],
+ "final_state": {
+  "commander_line": "Disarmed",
+  "commander_in_failsafe": false,
+  "commander_cycles": [
+   7686,
+   7741
+  ],
+  "commander_alive": true,
+  "vehicle_status_age_s": 0.388172,
+  "vehicle_status_arming_state": "1",
+  "actuator_armed_age_s": 0.403363,
+  "actuator_armed": "False",
+  "fresh_limit_s": 1.0,
+  "class": "disarmed"
+ },
+ "final_disarmed": true,
+ "final_no_failsafe": true,
+ "logger_status_final": "INFO  [logger] Running in mode: all\nINFO  [logger] Number of subscriptions: 121 (3872 bytes)\nINFO  [logger] Not logging\n",
+ "ulog_files": [
+  "storage/log/2026-09-29/10_08_57.ulg"
+ ],
+ "px4_running_after": false
+}

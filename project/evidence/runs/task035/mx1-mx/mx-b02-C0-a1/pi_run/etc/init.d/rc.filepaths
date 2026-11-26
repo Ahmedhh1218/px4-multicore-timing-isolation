@@ -1,0 +1,6 @@
+
+
+# serial autostart script generated with generate_serial_config.py
+
+
+set PARAM_FILE /home/user1/px4-build/task028-runs/task035-mx-mx-b02-C0-a1-20260929T095042Z/eeprom/params.bson

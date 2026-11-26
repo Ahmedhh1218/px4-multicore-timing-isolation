@@ -1,0 +1,130 @@
+TASK-027 SS67: throttles the synthetic HIL battery_status publication
+(MavlinkReceiver::publish_hil_battery(), called from both
+handle_message_hil_sensor() -- at this project's full 250Hz HIL sensor
+rate -- and handle_message_hil_state_quaternion()) from unconditional
+(every call) to at most once per 250ms (4Hz).
+
+Motivation (docs/TASK-027_STM32_CLOSED_LOOP_PIL_ARCHITECTURE.md
+§67.11-67.12): a real, valid, checksum-verified on-target profiler
+snapshot measured `mavlink_rcv_if0` (the task hosting this publish
+call) at 11.2% of the entire measured window's CPU, the third-largest
+consumer. Every field publish_hil_battery() computes is a constant
+derived from BAT_* parameters except `timestamp` -- there is no
+informational reason to publish 250 times/second.
+
+Two real consumers have their own battery_status freshness requirement:
+commander's own battery health check (src/modules/commander/
+HealthAndArmingChecks/checks/batteryCheck.cpp): `battery_unhealthy =
+hrt_elapsed_time(&oldest_update) > 5_s || ...`; and, STRICTER, ESC
+calibration's own "is this measurement recent" guard
+(src/modules/commander/esc_calibration.cpp's
+check_battery_disconnected()): `hrt_absolute_time() < (battery_
+status_sub.get().timestamp + 1_s)`, used to refuse ESC calibration
+while a battery still appears connected. An independent review of an
+earlier version of this fix (which used a 500ms interval margined only
+against commander's 5s cutoff) found this stricter 1s consumer had
+been missed -- 250ms keeps a real (>=4x) safety margin under BOTH. No
+reported battery VALUE changes -- only publish frequency. The review
+also found and fixed: an explicit "!= 0" first-call sentinel (without
+it, a call arriving within the first INTERVAL of system uptime could
+be incorrectly throttled on its very first invocation, since
+hrt_elapsed_time() against the epoch-0 initializer is not guaranteed
+to exceed INTERVAL that early).
+
+Base commit this patch applies to (PX4-Autopilot, upstream
+PX4/PX4-Autopilot git history, branch name locally used for this
+project: thesis/v1.17-baseline, after 0001/0002's mavlink_receiver.cpp
+scheduling-budget fix has already been applied and committed):
+  cf1d8fec2d7d0b3b2d5769b6c878532b60e0c6aa
+
+Apply from the root of that PX4-Autopilot checkout with:
+  git apply stm32_qspi_board_port/weact/mini-h750/patches/0008-task027-battery-status-throttle.patch
+
+Mechanically verified present, correctly ordered, safely margined
+against the STRICTEST of all known consumer cutoffs (each re-derived
+from that consumer's own current source, not hardcoded), and
+content-preserving (an exact, whitespace-normalized match of the
+entire guard-to-publish code segment, not independent per-line
+regexes -- an earlier, more permissive version of this check was
+independently found to accept five distinct semantically-broken
+mutations) by tools/verify_task027_battery_status_throttle.py, wired
+as a required build step in src/CMakeLists.txt for both
+weact_mini-h750_default and weact_mini-h750_baseline (this is a real
+MAVLink receive-path behavior change, not diagnostic-only code, so it
+applies to both variants equally -- same treatment as the SS64
+CPU-margin compiler-optimization change).
+
+diff --git a/src/modules/mavlink/mavlink_receiver.cpp b/src/modules/mavlink/mavlink_receiver.cpp
+index 5a3e8a90ee..f92e3f5199 100644
+--- a/src/modules/mavlink/mavlink_receiver.cpp
++++ b/src/modules/mavlink/mavlink_receiver.cpp
+@@ -2400,9 +2400,39 @@ MavlinkReceiver::handle_message_hil_sensor(mavlink_message_t *msg)
+ void
+ MavlinkReceiver::publish_hil_battery()
+ {
++	/* TASK-027 SS67: throttle -- see _last_hil_battery_publish's own
++	 * header comment. Every field this function computes below is a
++	 * constant derived from BAT_* parameters except `timestamp` itself,
++	 * so skipping most calls changes nothing about the reported battery
++	 * state, only how often an identical report is re-published.
++	 * HIL_BATTERY_PUBLISH_INTERVAL (250ms, 4Hz) keeps at least a 4x
++	 * margin under EVERY known consumer's own battery_status freshness
++	 * requirement -- independent review (SS67) found the STRICTEST real
++	 * one is not commander's 5s health-check cutoff but esc_calibration.
++	 * cpp's own 1s "is this measurement recent" window
++	 * (check_battery_disconnected(), `hrt_absolute_time() < (battery_
++	 * status_sub.get().timestamp + 1_s)`) -- see this function's own
++	 * class-header comment for both source references. Comfortably safe
++	 * against scheduling jitter. `_last_hil_battery_publish == 0` is an
++	 * explicit sentinel for "never published yet" (not merely relying on
++	 * hrt_elapsed_time() against epoch 0 being large, which independent
++	 * review correctly found is NOT guaranteed if the very first call
++	 * happens within HIL_BATTERY_PUBLISH_INTERVAL of boot) -- the first
++	 * call always publishes immediately.
++	 */
++	static constexpr hrt_abstime HIL_BATTERY_PUBLISH_INTERVAL = 250_ms;
++
++	if (_last_hil_battery_publish != 0
++	    && hrt_elapsed_time(&_last_hil_battery_publish) < HIL_BATTERY_PUBLISH_INTERVAL) {
++		return;
++	}
++
++	const hrt_abstime now = hrt_absolute_time();
++	_last_hil_battery_publish = now;
++
+ 	battery_status_s hil_battery_status{};
+
+-	hil_battery_status.timestamp = hrt_absolute_time();
++	hil_battery_status.timestamp = now;
+
+ 	hil_battery_status.cell_count = _param_bat_cells_count.get();
+ 	hil_battery_status.remaining = 0.70f;
+diff --git a/src/modules/mavlink/mavlink_receiver.h b/src/modules/mavlink/mavlink_receiver.h
+index d1c477e1c7..0bd1624790 100644
+--- a/src/modules/mavlink/mavlink_receiver.h
++++ b/src/modules/mavlink/mavlink_receiver.h
+@@ -380,6 +380,25 @@ private:
+
+ 	hrt_abstime			_last_utm_global_pos_com{0};
+
++	/* TASK-027 SS67: publish_hil_battery() is called from both HIL message
++	 * handlers (handle_message_hil_sensor(), at the plant's full sensor
++	 * rate -- 250Hz on this project's HIL setup -- and handle_message_
++	 * hil_state_quaternion()) with no throttle. Every published field
++	 * except `timestamp` is a constant computed purely from BAT_* params
++	 * (see publish_hil_battery()'s own body) -- there is no informational
++	 * reason to publish 250 times/second. Two real consumers have their
++	 * own battery_status freshness requirement -- commander's battery
++	 * health check (src/modules/commander/HealthAndArmingChecks/checks/
++	 * batteryCheck.cpp, `battery_unhealthy = hrt_elapsed_time(&oldest_
++	 * update) > 5_s`) and, STRICTER, ESC calibration's own "is this
++	 * measurement recent" guard (src/modules/commander/esc_calibration.
++	 * cpp's check_battery_disconnected(), `hrt_absolute_time() <
++	 * (battery_status_sub.get().timestamp + 1_s)`, used to refuse ESC
++	 * calibration while a battery still appears connected) -- throttled
++	 * to HIL_BATTERY_PUBLISH_INTERVAL below with margin under BOTH.
++	 */
++	hrt_abstime			_last_hil_battery_publish{0};
++
+ 	// Allocated if needed.
+ 	TunePublisher *_tune_publisher{nullptr};

@@ -1,0 +1,16 @@
+{
+  "title": "Timing isolation of core-pinned PX4 under memory-intensive co-runners: reproduction package",
+  "upload_type": "software",
+  "description": "<p>Code, frozen protocols, raw run logs and analysis outputs for the article <em>Assessing Timing Isolation in Multicore Flight Control Software: Core-Pinned PX4 under Memory-Intensive Co-runners</em>. PX4 v1.17.0 runs on a Raspberry Pi 4B pinned to two cores beside a synthetic co-runner on the other two; the package contains a disarmed experiment (45 runs) and a closed-loop experiment with a simulated quadrotor (16 runs). <code>reproduce.py</code> regenerates every analysis output, figure and table of the article from the raw logs and compares them byte for byte with the frozen results.</p><p>Licences: original code MIT; original data, figures, tables and documentation CC BY 4.0; third-party PX4 and NuttX material keeps its own terms.</p>",
+  "creators": [
+    {"name": "Hassabou, Ahmed Hisham", "affiliation": "Ain Shams University; Garraio LLC"},
+    {"name": "Awad, Mohammed Ibrahim", "affiliation": "Ain Shams University"},
+    {"name": "Hammad, Sherif Ali", "affiliation": "Ain Shams University; Garraio LLC"},
+    {"name": "Emad, Diaa", "affiliation": "Ain Shams University"}
+  ],
+  "license": "cc-by-4.0",
+  "keywords": ["PX4", "multicore interference", "timing isolation", "Raspberry Pi", "embedded Linux", "flight control software", "memory contention"],
+  "notes": "This work was supported by Garraio LLC.",
+  "version": "1.0.0",
+  "language": "eng"
+}

@@ -1,0 +1,67 @@
+{
+ "figures": {
+  "fig2": {
+   "pdf": "Fig2_studyA_paired_blocks.pdf",
+   "pdf_sha256": "4e61639c143debf350e5b0100f308662fbc5994e415c57bd21b94521bf301e07",
+   "plotted_data_equals": "evidence/task037_results_package/F2_rq2_matrix4_paired_blocks_plotted_data.json",
+   "svg": "Fig2_studyA_paired_blocks.svg",
+   "svg_sha256": "9177b44a8517562a70ea89ff494ef05fffafa09532de440b804e6433d390dc05"
+  },
+  "fig3": {
+   "additional_descriptive_panel": {
+    "data": "Fig3_tail_profile_plotted_data.json",
+    "sha256": "f7e1bce5960130e5dd0cd34a4881d04cb18b1a2515e4a96c747463aeeda09f2c",
+    "source": "evidence/task034/matrix_v4/per_run.csv"
+   },
+   "pdf": "Fig3_studyA_contrasts.pdf",
+   "pdf_sha256": "2163b4cf8007c417af9d9ce87897fdec4cb47b6fb161ef4a47a5a38954c9f03b",
+   "plotted_data_equals": "evidence/task037_results_package/F3_rq2_matrix4_contrasts_plotted_data.json",
+   "svg": "Fig3_studyA_contrasts.svg",
+   "svg_sha256": "536d43735fdce1103c449ad721459c947136f64a5294b1da73547cc49eda8e3a"
+  },
+  "fig5": {
+   "pdf": "Fig5_studyB_paired_differences.pdf",
+   "pdf_sha256": "83cc27e81f80a0b360fe433adba79c390b37f1505572b305529029c484e9b87a",
+   "plotted_data_equals": "evidence/task035/mx1/c4/F12_c4_plotted_data.json",
+   "svg": "Fig5_studyB_paired_differences.svg",
+   "svg_sha256": "f4dd4159542b1ca31160eaffb34228784cdb44427c92f2698ba13383756b8b1c"
+  }
+ },
+ "generator": "docs/paper1/make_figs.py",
+ "inputs": {
+  "f12_data": {
+   "path": "evidence/task035/mx1/c4/F12_c4_plotted_data.json",
+   "sha256": "a6407a353626a805412a0d41d5fbd4a7dc0e2ad3ebcfd7b37c38dcbfd1ac8ea2"
+  },
+  "frozen_plotted_data_fig2": {
+   "path": "evidence/task037_results_package/F2_rq2_matrix4_paired_blocks_plotted_data.json",
+   "sha256": "b900a48d9b6228adedeb1a4f761044914b68837dcc24fc27dbdb41bbe66e24fb"
+  },
+  "frozen_plotted_data_fig3": {
+   "path": "evidence/task037_results_package/F3_rq2_matrix4_contrasts_plotted_data.json",
+   "sha256": "40cabba4bebdb8a916ca88cac6b8ae1ae28582fe147c246d41579c07cf388069"
+  },
+  "frozen_plotted_data_fig5": {
+   "path": "evidence/task035/mx1/c4/F12_c4_plotted_data.json",
+   "sha256": "a6407a353626a805412a0d41d5fbd4a7dc0e2ad3ebcfd7b37c38dcbfd1ac8ea2"
+  },
+  "generator": {
+   "path": "evidence/task037_results_package/make_results_package.py",
+   "sha256": "ec5172eb2a5ccf633a1233992eb90baeda9f1ecbe45d42938a5c9e94ad70355f"
+  },
+  "mb4_analysis": {
+   "path": "evidence/task034/matrix_v4/analysis.json",
+   "sha256": "c04acbb4a4f521a0d1080af85a8ec8117586eca107f5cda3312797bc3ad98e04"
+  },
+  "mb4_per_run": {
+   "path": "evidence/task034/matrix_v4/per_run.csv",
+   "sha256": "dbe75c00cd895ec502072e38136fdf75db1968c0bf5a6ae6ae3ae529f831bf6a"
+  },
+  "mx1_report": {
+   "path": "evidence/task035/mx1/report.json",
+   "sha256": "30d433b891c14dc5d4032d20382647b0f3006daa18c08b635997113cdb0adb48"
+  }
+ },
+ "matplotlib": "3.10.8",
+ "note": "existing panels equal frozen plotted-data files; Fig. 3b consists only of arithmetic paired differences from the pinned per_run.csv, with no new inference"
+}

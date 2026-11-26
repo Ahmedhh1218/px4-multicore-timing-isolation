@@ -1,0 +1,37 @@
+{
+  "arm_permitted": true,
+  "confirmation_token": "CONTAIN-1107210031113c38",
+  "failures": [],
+  "gates_passed": true,
+  "live_version": "rq4-live-1",
+  "mode": "armed",
+  "platform": "pi",
+  "preflight_report_sha256": "1107210031113c38f73b7eeaa32d28869ed1447beec591946b75494d27e7e99a"
+}
+{
+  "arm_frames_sent": 1,
+  "armed_at_end": false,
+  "error": null,
+  "guard_blocked": [],
+  "live_version": "rq4-live-1",
+  "log": "events.jsonl.gz",
+  "manifest": "manifest.json",
+  "manifest_problems": [],
+  "mode": "armed",
+  "outcome": "completed",
+  "phases": [
+    "SETTLE",
+    "TAKEOFF_CMD",
+    "ARM_CMD",
+    "CLIMB",
+    "HOLD1",
+    "PRESTREAM",
+    "ENGAGE",
+    "TRACK",
+    "LAND",
+    "DONE"
+  ],
+  "platform": "pi",
+  "preflight_report_sha256": "1107210031113c38f73b7eeaa32d28869ed1447beec591946b75494d27e7e99a",
+  "run_id": "pi-armed-20260929T103019Z"
+}

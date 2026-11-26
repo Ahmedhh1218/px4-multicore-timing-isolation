@@ -1,0 +1,1261 @@
+{
+ "analyzed_block_balance": {
+  "blocks": 8,
+  "first_counts": {
+   "BW": 4,
+   "C0": 4
+  },
+  "order_counts": {
+   "BW-C0": 4,
+   "C0-BW": 4
+  },
+  "position_counts": {
+   "BW@1": 4,
+   "BW@2": 4,
+   "C0@1": 4,
+   "C0@2": 4
+  }
+ },
+ "attempts_by_condition": {
+  "BW": {
+   "aborted": 0,
+   "accepted": 8,
+   "invalid": 0,
+   "stopped": 0,
+   "stopped_measured": 0
+  },
+  "C0": {
+   "aborted": 0,
+   "accepted": 8,
+   "invalid": 0,
+   "stopped": 0,
+   "stopped_measured": 0
+  }
+ },
+ "attempts_by_status": {
+  "ABORTED": 0,
+  "ACCEPTED": 16,
+  "INVALID": 0,
+  "STOPPED": 0
+ },
+ "complete_blocks": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8
+ ],
+ "covariates_at_go": {
+  "BW": [
+   {
+    "khz_at_go": [
+     1500000,
+     1500000,
+     1500000,
+     1500000
+    ],
+    "temp_c_at_go": 35.0
+   },
+   {
+    "khz_at_go": [
+     1300000,
+     1300000,
+     1300000,
+     1300000
+    ],
+    "temp_c_at_go": 37.0
+   },
+   {
+    "khz_at_go": [
+     1600000,
+     1600000,
+     1600000,
+     1600000
+    ],
+    "temp_c_at_go": 36.5
+   },
+   {
+    "khz_at_go": [
+     1700000,
+     1700000,
+     1700000,
+     1700000
+    ],
+    "temp_c_at_go": 36.5
+   },
+   {
+    "khz_at_go": [
+     1300000,
+     1300000,
+     1300000,
+     1400000
+    ],
+    "temp_c_at_go": 36.0
+   },
+   {
+    "khz_at_go": [
+     1300000,
+     1300000,
+     1300000,
+     1200000
+    ],
+    "temp_c_at_go": 35.0
+   },
+   {
+    "khz_at_go": [
+     1600000,
+     1600000,
+     1600000,
+     1600000
+    ],
+    "temp_c_at_go": 34.0
+   },
+   {
+    "khz_at_go": [
+     1200000,
+     1200000,
+     1200000,
+     1400000
+    ],
+    "temp_c_at_go": 35.0
+   }
+  ],
+  "C0": [
+   {
+    "khz_at_go": [
+     1300000,
+     1300000,
+     1300000,
+     1300000
+    ],
+    "temp_c_at_go": 35.0
+   },
+   {
+    "khz_at_go": [
+     1200000,
+     1200000,
+     1200000,
+     1200000
+    ],
+    "temp_c_at_go": 35.0
+   },
+   {
+    "khz_at_go": [
+     1300000,
+     1300000,
+     1300000,
+     1300000
+    ],
+    "temp_c_at_go": 36.5
+   },
+   {
+    "khz_at_go": [
+     1300000,
+     1300000,
+     1300000,
+     1300000
+    ],
+    "temp_c_at_go": 34.5
+   },
+   {
+    "khz_at_go": [
+     1600000,
+     1600000,
+     1600000,
+     1600000
+    ],
+    "temp_c_at_go": 35.5
+   },
+   {
+    "khz_at_go": [
+     1100000,
+     1100000,
+     1100000,
+     1300000
+    ],
+    "temp_c_at_go": 34.5
+   },
+   {
+    "khz_at_go": [
+     1200000,
+     1200000,
+     1200000,
+     1200000
+    ],
+    "temp_c_at_go": 35.0
+   },
+   {
+    "khz_at_go": [
+     1100000,
+     1100000,
+     1100000,
+     1300000
+    ],
+    "temp_c_at_go": 35.0
+   }
+  ]
+ },
+ "differential_invalidity": {
+  "fisher_exact_p": 1.0,
+  "table_accepted_vs_unusable": {
+   "BW": [
+    8,
+    0
+   ],
+   "C0": [
+    8,
+    0
+   ]
+  }
+ },
+ "exclusions": {
+  "blocks_excluded": [],
+  "note": "blocks missing from the paired analysis because a slot was STOPPED, exhausted or never completed; a treatment-caused outcome may be among them",
+  "stopped_attempts": []
+ },
+ "exploratory_association": {
+  "note": "Spearman rank correlation between each valid run's actuator P99.9 and tracking RMSE, pooled over both conditions. Descriptive; it does not identify mediation.",
+  "runs": 16,
+  "spearman_actuator_p99_9_vs_tracking_rmse": -0.27058823529411763
+ },
+ "frequency_summary_by_condition": {
+  "BW": {
+   "core_readings": 1460,
+   "fraction_at_max": 0.9780821917808219,
+   "fraction_at_min": 0.005479452054794521,
+   "max_khz": 1800000,
+   "median_khz": 1800000.0,
+   "min_khz": 1200000,
+   "samples": 365
+  },
+  "C0": {
+   "core_readings": 1460,
+   "fraction_at_max": 0.0027397260273972603,
+   "fraction_at_min": 0.37123287671232874,
+   "max_khz": 1800000,
+   "median_khz": 800000.0,
+   "min_khz": 700000,
+   "samples": 365
+  }
+ },
+ "incomplete_blocks": [],
+ "interpretation": {
+  "case": "manipulation_reproduced_within",
+  "label": "no effect larger than the SESOI detected (a CI bound, not an equivalence test)",
+  "text": "no tracking effect larger than the SESOI detected despite a reproduced timing degradation; this does not show the metric could detect a smaller timing-induced change (no instrument positive control is part of this design)"
+ },
+ "invalid_attempts": [],
+ "manipulation_check": {
+  "blocks": 8,
+  "ci_half_width": 1.310000000000001,
+  "criterion": "Hodges-Lehmann shift >= +1.0 ms and at least 75 % of complete blocks positive and exact signed-rank p < 0.05 (two-sided)",
+  "fraction_blocks_positive": 1.0,
+  "hl_ci95": [
+   3.057499999999999,
+   5.677500000000001
+  ],
+  "hodges_lehmann_paired": 4.38875,
+  "median_paired_difference": 4.4094999999999995,
+  "paired_differences": [
+   4.698999999999998,
+   1.7349999999999994,
+   4.120000000000001,
+   6.370000000000001,
+   3.7489999999999988,
+   2.3659999999999997,
+   4.975,
+   7.235000000000001
+  ],
+  "reproduced": true,
+  "signed_rank": {
+   "method": "exact signed-rank permutation (dynamic programme, ties by midranks)",
+   "n_dropped_zero": 0,
+   "n_nonzero": 8,
+   "p": 0.0078125,
+   "w_plus": 36.0
+  }
+ },
+ "matrix_version": "rq4-mx-1",
+ "minimum_complete_blocks": 7,
+ "n_attempts": 16,
+ "not_measured": [
+  "sensor-to-actuator latency",
+  "control-loop execution time (PX4 perf counters are not reduced in this design)",
+  "any STM32 result",
+  "any physical actuation or flight"
+ ],
+ "per_run": [
+  {
+   "actuator_deadline_miss_rate": 0.00013937282229965157,
+   "actuator_fraction_above_10ms": 0.6208530805687204,
+   "actuator_fraction_above_15ms": 0.00013939224979091162,
+   "actuator_interval_p99_9_ms": 12.227,
+   "actuator_interval_p99_ms": 11.349,
+   "actuator_interval_stdev_ms": 0.5695106073526257,
+   "attempt": "mx-b01-C0-a1",
+   "block": 1,
+   "condition": "C0",
+   "control_effort_differential_rms": 0.004423062453662013,
+   "estimate_rmse_3d_m": 0.11653945423531926,
+   "host_arrival_p99_9_ms": 12.906112002383452,
+   "log_sha256": "8cf762e240dca8fd3c78d953c4e28ec01d0db93679268561f126fff081f68353",
+   "px4_view_rmse_3d_m": 0.3217698140597799,
+   "step_overshoot_percent": 19.94825,
+   "step_rise_time_10_90_s": 1.0498457909998251,
+   "step_settling_time_s": 5.830026273004478,
+   "step_steady_state_error_m": 0.029336220000000003,
+   "tracking_rmse_3d_final_hold_m": 0.09525541560463242,
+   "tracking_rmse_3d_hold_m": 0.02367947615235079,
+   "tracking_rmse_3d_m": 0.33102028370906433,
+   "tracking_rmse_3d_square_m": 0.18913575278861555,
+   "tracking_rmse_3d_step_m": 0.48965416769107956
+  },
+  {
+   "actuator_deadline_miss_rate": 0.0015256588072122053,
+   "actuator_fraction_above_10ms": 0.6934296430059731,
+   "actuator_fraction_above_15ms": 0.0012501736352271149,
+   "actuator_interval_p99_9_ms": 16.926,
+   "actuator_interval_p99_ms": 12.216,
+   "actuator_interval_stdev_ms": 0.8646403988337947,
+   "attempt": "mx-b01-BW-a1",
+   "block": 1,
+   "condition": "BW",
+   "control_effort_differential_rms": 0.005495975397423678,
+   "estimate_rmse_3d_m": 0.13604730875754456,
+   "host_arrival_p99_9_ms": 18.939558998681605,
+   "log_sha256": "c052f6603c939e9d2375e26ae2ef1423277c4851a8ebb80cabd930cf604164fe",
+   "px4_view_rmse_3d_m": 0.3091021545099992,
+   "step_overshoot_percent": 4.931949999999996,
+   "step_rise_time_10_90_s": 1.29997951000405,
+   "step_settling_time_s": 2.039898238996102,
+   "step_steady_state_error_m": 0.01542286378737542,
+   "tracking_rmse_3d_final_hold_m": 0.10921506174073473,
+   "tracking_rmse_3d_hold_m": 0.03274756282323414,
+   "tracking_rmse_3d_m": 0.32079734786704966,
+   "tracking_rmse_3d_square_m": 0.19470675426952788,
+   "tracking_rmse_3d_step_m": 0.4697684644029427
+  },
+  {
+   "actuator_deadline_miss_rate": 0.0004144791378833932,
+   "actuator_fraction_above_10ms": 0.6432619212163097,
+   "actuator_fraction_above_15ms": 0.00027643400138217003,
+   "actuator_interval_p99_9_ms": 12.766,
+   "actuator_interval_p99_ms": 11.475,
+   "actuator_interval_stdev_ms": 0.6618229022352538,
+   "attempt": "mx-b02-C0-a1",
+   "block": 2,
+   "condition": "C0",
+   "control_effort_differential_rms": 0.005462902859638924,
+   "estimate_rmse_3d_m": 0.12437277525736869,
+   "host_arrival_p99_9_ms": 12.91371200204594,
+   "log_sha256": "530c51e56697af8a8c67157c44657a20ad8bc74468bf80ac893b5dd3888f6f5a",
+   "px4_view_rmse_3d_m": 0.32235628912787057,
+   "step_overshoot_percent": 23.855950000000004,
+   "step_rise_time_10_90_s": 1.1898184930032585,
+   "step_settling_time_s": 11.599475318995246,
+   "step_steady_state_error_m": 0.014620083333333339,
+   "tracking_rmse_3d_final_hold_m": 0.1036655660620488,
+   "tracking_rmse_3d_hold_m": 0.020360651374812806,
+   "tracking_rmse_3d_m": 0.3355117889316477,
+   "tracking_rmse_3d_square_m": 0.18355313883859553,
+   "tracking_rmse_3d_step_m": 0.4978486496861275
+  },
+  {
+   "actuator_deadline_miss_rate": 0.0008327550312283137,
+   "actuator_fraction_above_10ms": 0.7195443811640506,
+   "actuator_fraction_above_15ms": 0.0006945409084595083,
+   "actuator_interval_p99_9_ms": 14.501,
+   "actuator_interval_p99_ms": 11.995,
+   "actuator_interval_stdev_ms": 0.7180395861387731,
+   "attempt": "mx-b02-BW-a1",
+   "block": 2,
+   "condition": "BW",
+   "control_effort_differential_rms": 0.004735641547051228,
+   "estimate_rmse_3d_m": 0.13465172858795824,
+   "host_arrival_p99_9_ms": 15.324539999710396,
+   "log_sha256": "1d4d4b3bdc830de4b2a9650150c0a8e7866147c4bcfc224d9431913a76f6cefc",
+   "px4_view_rmse_3d_m": 0.3164200804115824,
+   "step_overshoot_percent": 6.5055000000000085,
+   "step_rise_time_10_90_s": 1.389977088001615,
+   "step_settling_time_s": 2.1800364410009934,
+   "step_steady_state_error_m": 0.028602355481727574,
+   "tracking_rmse_3d_final_hold_m": 0.1317882333540849,
+   "tracking_rmse_3d_hold_m": 0.025394356816295493,
+   "tracking_rmse_3d_m": 0.33350238558278633,
+   "tracking_rmse_3d_square_m": 0.2180216366120264,
+   "tracking_rmse_3d_step_m": 0.4820448574138137
+  },
+  {
+   "actuator_deadline_miss_rate": 0.0002795638803466592,
+   "actuator_fraction_above_10ms": 0.7526565995525727,
+   "actuator_fraction_above_15ms": 0.00013982102908277405,
+   "actuator_interval_p99_9_ms": 12.526,
+   "actuator_interval_p99_ms": 11.391,
+   "actuator_interval_stdev_ms": 0.566313736565411,
+   "attempt": "mx-b03-C0-a1",
+   "block": 3,
+   "condition": "C0",
+   "control_effort_differential_rms": 0.004412407206820876,
+   "estimate_rmse_3d_m": 0.1464933114937584,
+   "host_arrival_p99_9_ms": 12.786106002749875,
+   "log_sha256": "a1c15a9225bc0f1dec2a81aa5d828870bb60d4364373eacca0f829539acea172",
+   "px4_view_rmse_3d_m": 0.30693688194714963,
+   "step_overshoot_percent": 6.145550000000011,
+   "step_rise_time_10_90_s": 1.3300612129969522,
+   "step_settling_time_s": 2.0898838190041715,
+   "step_steady_state_error_m": 0.02494388333333333,
+   "tracking_rmse_3d_final_hold_m": 0.10558408838209239,
+   "tracking_rmse_3d_hold_m": 0.02239371182597918,
+   "tracking_rmse_3d_m": 0.3251667736172147,
+   "tracking_rmse_3d_square_m": 0.20960273414678238,
+   "tracking_rmse_3d_step_m": 0.47339807989089255
+  },
+  {
+   "actuator_deadline_miss_rate": 0.0013900472616068947,
+   "actuator_fraction_above_10ms": 0.7399777282850779,
+   "actuator_fraction_above_15ms": 0.0012527839643652562,
+   "actuator_interval_p99_9_ms": 16.646,
+   "actuator_interval_p99_ms": 11.695,
+   "actuator_interval_stdev_ms": 0.6911549911408846,
+   "attempt": "mx-b03-BW-a1",
+   "block": 3,
+   "condition": "BW",
+   "control_effort_differential_rms": 0.004860879275192256,
+   "estimate_rmse_3d_m": 0.12016143648753605,
+   "host_arrival_p99_9_ms": 19.09920899925055,
+   "log_sha256": "4bd7cb2039ffca85ac6cd0c050d60353aa55833f986d70386a43ade9daf352af",
+   "px4_view_rmse_3d_m": 0.3176878749609602,
+   "step_overshoot_percent": 3.2261499999999943,
+   "step_rise_time_10_90_s": 1.3303089609980816,
+   "step_settling_time_s": 2.1300023540024995,
+   "step_steady_state_error_m": 0.015129461794019928,
+   "tracking_rmse_3d_final_hold_m": 0.13367686732181824,
+   "tracking_rmse_3d_hold_m": 0.02439805196690916,
+   "tracking_rmse_3d_m": 0.33138103007106084,
+   "tracking_rmse_3d_square_m": 0.2014485963742266,
+   "tracking_rmse_3d_step_m": 0.4829471422499964
+  },
+  {
+   "actuator_deadline_miss_rate": 0.0004178854993731718,
+   "actuator_fraction_above_10ms": 0.7024804905239688,
+   "actuator_fraction_above_15ms": 0.00013935340022296544,
+   "actuator_interval_p99_9_ms": 12.197,
+   "actuator_interval_p99_ms": 11.457,
+   "actuator_interval_stdev_ms": 0.6489417729085077,
+   "attempt": "mx-b04-C0-a1",
+   "block": 4,
+   "condition": "C0",
+   "control_effort_differential_rms": 0.005250623562126818,
+   "estimate_rmse_3d_m": 0.13266573847774343,
+   "host_arrival_p99_9_ms": 12.656902996241115,
+   "log_sha256": "43aef884dcf3a6c1e00f9de0c19f69a11a4557e074673f6cd10bf366cd13cace",
+   "px4_view_rmse_3d_m": 0.3213306376879472,
+   "step_overshoot_percent": 19.8237,
+   "step_rise_time_10_90_s": 1.3197577099999762,
+   "step_settling_time_s": 5.980379618995357,
+   "step_steady_state_error_m": 0.018619581395348833,
+   "tracking_rmse_3d_final_hold_m": 0.1252083401016432,
+   "tracking_rmse_3d_hold_m": 0.030315002224503736,
+   "tracking_rmse_3d_m": 0.3427702283880114,
+   "tracking_rmse_3d_square_m": 0.22185747781255713,
+   "tracking_rmse_3d_step_m": 0.4971315036158793
+  },
+  {
+   "actuator_deadline_miss_rate": 0.0020885547201336674,
+   "actuator_fraction_above_10ms": 0.711455281149714,
+   "actuator_fraction_above_15ms": 0.0018138691223664016,
+   "actuator_interval_p99_9_ms": 18.567,
+   "actuator_interval_p99_ms": 11.997,
+   "actuator_interval_stdev_ms": 0.8440740955473789,
+   "attempt": "mx-b04-BW-a1",
+   "block": 4,
+   "condition": "BW",
+   "control_effort_differential_rms": 0.0049254097362313775,
+   "estimate_rmse_3d_m": 0.12713021366117544,
+   "host_arrival_p99_9_ms": 18.72240499506006,
+   "log_sha256": "d8b006d224489193d9a451aa4bc0a22dc2cd5a7df14433371f88b801048c275d",
+   "px4_view_rmse_3d_m": 0.3103561742630051,
+   "step_overshoot_percent": 5.109150000000007,
+   "step_rise_time_10_90_s": 1.2701139789933222,
+   "step_settling_time_s": 2.0102133469990804,
+   "step_steady_state_error_m": 0.023160333333333335,
+   "tracking_rmse_3d_final_hold_m": 0.106912753636768,
+   "tracking_rmse_3d_hold_m": 0.02268539764418953,
+   "tracking_rmse_3d_m": 0.32358698746214914,
+   "tracking_rmse_3d_square_m": 0.2037691443343406,
+   "tracking_rmse_3d_step_m": 0.47235808368761756
+  },
+  {
+   "actuator_deadline_miss_rate": 0.0005567153792623522,
+   "actuator_fraction_above_10ms": 0.668291324328088,
+   "actuator_fraction_above_15ms": 0.0002785127419579446,
+   "actuator_interval_p99_9_ms": 13.02,
+   "actuator_interval_p99_ms": 11.448,
+   "actuator_interval_stdev_ms": 0.6498342113945057,
+   "attempt": "mx-b05-C0-a1",
+   "block": 5,
+   "condition": "C0",
+   "control_effort_differential_rms": 0.00546445887062679,
+   "estimate_rmse_3d_m": 0.13722577236054084,
+   "host_arrival_p99_9_ms": 13.35635500436183,
+   "log_sha256": "a2016889487e8a27131b7462d79e854cc456cb33acba32a4e1093a8feebb051b",
+   "px4_view_rmse_3d_m": 0.3119343520089775,
+   "step_overshoot_percent": 3.52920000000001,
+   "step_rise_time_10_90_s": 1.300001142997644,
+   "step_settling_time_s": 2.0297830709969276,
+   "step_steady_state_error_m": 0.025196863333333333,
+   "tracking_rmse_3d_final_hold_m": 0.13741461642627661,
+   "tracking_rmse_3d_hold_m": 0.028179243393557138,
+   "tracking_rmse_3d_m": 0.32264050239177483,
+   "tracking_rmse_3d_square_m": 0.19825831243675954,
+   "tracking_rmse_3d_step_m": 0.46862132920300675
+  },
+  {
+   "actuator_deadline_miss_rate": 0.0015333147477000278,
+   "actuator_fraction_above_10ms": 0.7815161245288287,
+   "actuator_fraction_above_15ms": 0.0013960631020522127,
+   "actuator_interval_p99_9_ms": 16.769,
+   "actuator_interval_p99_ms": 11.779,
+   "actuator_interval_stdev_ms": 0.6906486252275829,
+   "attempt": "mx-b05-BW-a1",
+   "block": 5,
+   "condition": "BW",
+   "control_effort_differential_rms": 0.005023182837981818,
+   "estimate_rmse_3d_m": 0.12176536694266983,
+   "host_arrival_p99_9_ms": 19.768990998272784,
+   "log_sha256": "895e36625a470753d08804f6bff8979f43151c5db41dd61479ec7b55b93d0579",
+   "px4_view_rmse_3d_m": 0.31140807585249053,
+   "step_overshoot_percent": 6.722950000000005,
+   "step_rise_time_10_90_s": 1.4200953180043143,
+   "step_settling_time_s": 2.219518573998357,
+   "step_steady_state_error_m": 0.022203192691029893,
+   "tracking_rmse_3d_final_hold_m": 0.10580475299463157,
+   "tracking_rmse_3d_hold_m": 0.03143936859021928,
+   "tracking_rmse_3d_m": 0.3238761427018181,
+   "tracking_rmse_3d_square_m": 0.19621730795418602,
+   "tracking_rmse_3d_step_m": 0.4748650688259964
+  },
+  {
+   "actuator_deadline_miss_rate": 0.00027862914460852607,
+   "actuator_fraction_above_10ms": 0.8074136008918618,
+   "actuator_fraction_above_15ms": 0.00013935340022296544,
+   "actuator_interval_p99_9_ms": 12.35,
+   "actuator_interval_p99_ms": 11.65,
+   "actuator_interval_stdev_ms": 0.5384530420502965,
+   "attempt": "mx-b06-C0-a1",
+   "block": 6,
+   "condition": "C0",
+   "control_effort_differential_rms": 0.004053222775056669,
+   "estimate_rmse_3d_m": 0.1380293331777481,
+   "host_arrival_p99_9_ms": 12.779476994182914,
+   "log_sha256": "efe203dce72da6b04d920f5bc1945d6c8391e9476e9cd338f02bb28a70f1fdec",
+   "px4_view_rmse_3d_m": 0.3064725547967045,
+   "step_overshoot_percent": 5.425750000000007,
+   "step_rise_time_10_90_s": 1.4299834369958262,
+   "step_settling_time_s": 2.209979224993731,
+   "step_steady_state_error_m": 0.031223066445182714,
+   "tracking_rmse_3d_final_hold_m": 0.1136855206381127,
+   "tracking_rmse_3d_hold_m": 0.021684290823293758,
+   "tracking_rmse_3d_m": 0.32770933458160323,
+   "tracking_rmse_3d_square_m": 0.21121326601721568,
+   "tracking_rmse_3d_step_m": 0.4762888704393229
+  },
+  {
+   "actuator_deadline_miss_rate": 0.0011010184420589045,
+   "actuator_fraction_above_10ms": 0.5680628272251309,
+   "actuator_fraction_above_15ms": 0.0009644530173601543,
+   "actuator_interval_p99_9_ms": 14.716,
+   "actuator_interval_p99_ms": 11.821,
+   "actuator_interval_stdev_ms": 0.7399802154752497,
+   "attempt": "mx-b06-BW-a1",
+   "block": 6,
+   "condition": "BW",
+   "control_effort_differential_rms": 0.004885749525152558,
+   "estimate_rmse_3d_m": 0.12420453416171909,
+   "host_arrival_p99_9_ms": 16.183791994990315,
+   "log_sha256": "f99814e689a9422415fc3d59ba1210e5ee1d63ebb6ef15cd9bee3a33955a0962",
+   "px4_view_rmse_3d_m": 0.3202393378534882,
+   "step_overshoot_percent": 5.205100000000007,
+   "step_rise_time_10_90_s": 1.2398357979982393,
+   "step_settling_time_s": 1.9798881549941143,
+   "step_steady_state_error_m": 0.023364730897009967,
+   "tracking_rmse_3d_final_hold_m": 0.10753585174902136,
+   "tracking_rmse_3d_hold_m": 0.01949937857479066,
+   "tracking_rmse_3d_m": 0.32889672767952255,
+   "tracking_rmse_3d_square_m": 0.22303838136842857,
+   "tracking_rmse_3d_step_m": 0.47525508897068075
+  },
+  {
+   "actuator_deadline_miss_rate": 0.00041254125412541255,
+   "actuator_fraction_above_10ms": 0.718255605998074,
+   "actuator_fraction_above_15ms": 0.00013757050488375291,
+   "actuator_interval_p99_9_ms": 12.263,
+   "actuator_interval_p99_ms": 11.335,
+   "actuator_interval_stdev_ms": 0.6153331767576689,
+   "attempt": "mx-b07-C0-a1",
+   "block": 7,
+   "condition": "C0",
+   "control_effort_differential_rms": 0.005473759505601947,
+   "estimate_rmse_3d_m": 0.13464708050293786,
+   "host_arrival_p99_9_ms": 12.698821003141347,
+   "log_sha256": "11dcdf7aaa81043da312af4fad1a38f3f955c8297345a91690cdecdfb9eee1e6",
+   "px4_view_rmse_3d_m": 0.3117004132038039,
+   "step_overshoot_percent": 16.14914999999999,
+   "step_rise_time_10_90_s": 1.2495313939944026,
+   "step_settling_time_s": 5.870046159994672,
+   "step_steady_state_error_m": 0.00886816611295681,
+   "tracking_rmse_3d_final_hold_m": 0.11559623927609518,
+   "tracking_rmse_3d_hold_m": 0.013737298928941785,
+   "tracking_rmse_3d_m": 0.3304598455430989,
+   "tracking_rmse_3d_square_m": 0.2216239268631917,
+   "tracking_rmse_3d_step_m": 0.4776979047340321
+  },
+  {
+   "actuator_deadline_miss_rate": 0.001951219512195122,
+   "actuator_fraction_above_10ms": 0.7026951543080575,
+   "actuator_fraction_above_15ms": 0.0016757436112274822,
+   "actuator_interval_p99_9_ms": 17.238,
+   "actuator_interval_p99_ms": 11.989,
+   "actuator_interval_stdev_ms": 0.8101425900026481,
+   "attempt": "mx-b07-BW-a1",
+   "block": 7,
+   "condition": "BW",
+   "control_effort_differential_rms": 0.005454273811385762,
+   "estimate_rmse_3d_m": 0.14194784625851492,
+   "host_arrival_p99_9_ms": 18.99841399426805,
+   "log_sha256": "775bf3efa477cb67b756abbdf7fa38ec0b79bdf5d0f4833e1404fccdf12d0e9c",
+   "px4_view_rmse_3d_m": 0.31071874400535454,
+   "step_overshoot_percent": 4.996050000000007,
+   "step_rise_time_10_90_s": 1.2497375570019358,
+   "step_settling_time_s": 1.9700125099989236,
+   "step_steady_state_error_m": 0.02702140863787375,
+   "tracking_rmse_3d_final_hold_m": 0.11147171767073924,
+   "tracking_rmse_3d_hold_m": 0.030287485600051605,
+   "tracking_rmse_3d_m": 0.31763917942398695,
+   "tracking_rmse_3d_square_m": 0.18739311202544628,
+   "tracking_rmse_3d_step_m": 0.4663123629890555
+  },
+  {
+   "actuator_deadline_miss_rate": 0.0002756719503790489,
+   "actuator_fraction_above_10ms": 0.5601819936577968,
+   "actuator_fraction_above_15ms": 0.00013787398317937404,
+   "actuator_interval_p99_9_ms": 12.208,
+   "actuator_interval_p99_ms": 11.378,
+   "actuator_interval_stdev_ms": 0.6523246112313962,
+   "attempt": "mx-b08-C0-a1",
+   "block": 8,
+   "condition": "C0",
+   "control_effort_differential_rms": 0.0045273623700720095,
+   "estimate_rmse_3d_m": 0.1268486870289992,
+   "host_arrival_p99_9_ms": 12.944476002303418,
+   "log_sha256": "ddf84ca6e3ea32edfb5e09c23386e4d75ab866f4933819fea124ce933259917a",
+   "px4_view_rmse_3d_m": 0.30934291840125827,
+   "step_overshoot_percent": 2.6588999999999974,
+   "step_rise_time_10_90_s": 1.2900065920039196,
+   "step_settling_time_s": 2.02985084199463,
+   "step_steady_state_error_m": 0.026589329999999987,
+   "tracking_rmse_3d_final_hold_m": 0.11199653350642153,
+   "tracking_rmse_3d_hold_m": 0.029473439875337626,
+   "tracking_rmse_3d_m": 0.32115531234615285,
+   "tracking_rmse_3d_square_m": 0.19188328800306553,
+   "tracking_rmse_3d_step_m": 0.4707321059048781
+  },
+  {
+   "actuator_deadline_miss_rate": 0.0023438577140493587,
+   "actuator_fraction_above_10ms": 0.599778883360973,
+   "actuator_fraction_above_15ms": 0.0020729684908789387,
+   "actuator_interval_p99_9_ms": 19.443,
+   "actuator_interval_p99_ms": 11.922,
+   "actuator_interval_stdev_ms": 0.8891406681517721,
+   "attempt": "mx-b08-BW-a1",
+   "block": 8,
+   "condition": "BW",
+   "control_effort_differential_rms": 0.004868787315573659,
+   "estimate_rmse_3d_m": 0.12514312689580537,
+   "host_arrival_p99_9_ms": 19.259305998275522,
+   "log_sha256": "ed59821088bfd896eab5fdac83d8a25e28bd1a1a3e3c2dab0d64f11bf88de65a",
+   "px4_view_rmse_3d_m": 0.3152281154214162,
+   "step_overshoot_percent": 11.450099999999996,
+   "step_rise_time_10_90_s": 1.8001020640003844,
+   "step_settling_time_s": 6.23971033700218,
+   "step_steady_state_error_m": 0.009087566666666684,
+   "tracking_rmse_3d_final_hold_m": 0.09879796554868299,
+   "tracking_rmse_3d_hold_m": 0.02800060988939943,
+   "tracking_rmse_3d_m": 0.333570933572665,
+   "tracking_rmse_3d_square_m": 0.19167889162158266,
+   "tracking_rmse_3d_step_m": 0.4930262796094717
+  }
+ ],
+ "platform_identity_constant": {
+  "constant": true,
+  "identities": [
+   "('5.15.0-1108-raspi', 'glibc 2.35')",
+   "('mb1_binary', '0b52786306d1f8db0682e9df560fcabd6f13f64b9e04a29ad3079be8685395b9')"
+  ],
+  "note": "recorded, not gated (design run_hygiene.covariates_recorded_not_gated)"
+ },
+ "primary": {
+  "blocks": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "ci_half_width": 0.008037738675057186,
+  "contrast": "BW - C0, paired within block",
+  "fraction_blocks_positive": 0.5,
+  "hl_ci95": [
+   -0.010872368411288982,
+   0.00520310893882539
+  ],
+  "hodges_lehmann_paired": -0.0026563040907471164,
+  "label": "no effect larger than the SESOI detected (a CI bound, not an equivalence test)",
+  "median_paired_difference": -0.00041100512547101453,
+  "outcome": "tracking_rmse_3d_m",
+  "paired_differences": [
+   -0.010222935842014669,
+   -0.0020094033488613494,
+   0.0062142564538461564,
+   -0.019183240925862266,
+   0.0012356403100432511,
+   0.0011873930979193204,
+   -0.012820666119111923,
+   0.01241562122651213
+  ],
+  "resamples": 10000,
+  "seed": "task035-mx1-analysis-1/primary",
+  "sesoi": 0.016,
+  "sesoi_m": 0.016,
+  "signed_rank": {
+   "method": "exact signed-rank permutation (dynamic programme, ties by midranks)",
+   "n_dropped_zero": 0,
+   "n_nonzero": 8,
+   "p": 0.546875,
+   "w_plus": 13.0
+  },
+  "status": "complete"
+ },
+ "secondary_descriptive": {
+  "actuator_deadline_miss_rate": {
+   "available": true,
+   "blocks": 8,
+   "ci_half_width": 0.0003525897032355378,
+   "descriptive": true,
+   "fraction_blocks_positive": 1.0,
+   "hl_ci95": [
+    0.000899494332944027,
+    0.0016046737394151025
+   ],
+   "hodges_lehmann_paired": 0.001247456971095916,
+   "median_paired_difference": 0.0012483846830863947,
+   "paired_differences": [
+    0.0013862859849125538,
+    0.00041827589334492046,
+    0.0011104833812602354,
+    0.0016706692207604957,
+    0.0009765993684376756,
+    0.0008223892974503784,
+    0.0015386782580697094,
+    0.00206818576367031
+   ],
+   "signed_rank": {
+    "method": "exact signed-rank permutation (dynamic programme, ties by midranks)",
+    "n_dropped_zero": 0,
+    "n_nonzero": 8,
+    "p": 0.0078125,
+    "w_plus": 36.0
+   }
+  },
+  "actuator_fraction_above_10ms": {
+   "available": true,
+   "blocks": 8,
+   "ci_half_width": 0.07890830840361795,
+   "descriptive": true,
+   "fraction_blocks_positive": 0.625,
+   "hl_ci95": [
+    -0.08338710561473905,
+    0.07442951119249686
+   ],
+   "hodges_lehmann_paired": 0.029228450479248547,
+   "median_paired_difference": 0.024285840164460726,
+   "paired_differences": [
+    0.07257656243725275,
+    0.07628245994774097,
+    -0.012678871267494785,
+    0.008974790625745244,
+    0.11322480020074066,
+    -0.23935077366673085,
+    -0.015560451690016519,
+    0.03959688970317621
+   ],
+   "signed_rank": {
+    "method": "exact signed-rank permutation (dynamic programme, ties by midranks)",
+    "n_dropped_zero": 0,
+    "n_nonzero": 8,
+    "p": 0.546875,
+    "w_plus": 23.0
+   }
+  },
+  "actuator_fraction_above_15ms": {
+   "available": true,
+   "blocks": 8,
+   "ci_half_width": 0.00034963722007274375,
+   "descriptive": true,
+   "fraction_blocks_positive": 1.0,
+   "hl_ci95": [
+    0.0008729843201481684,
+    0.001572258760293656
+   ],
+   "hodges_lehmann_paired": 0.0011791185345644553,
+   "median_paired_difference": 0.0011152566476883752,
+   "paired_differences": [
+    0.0011107813854362033,
+    0.0004181069070773382,
+    0.0011129629352824822,
+    0.001674515722143436,
+    0.0011175503600942681,
+    0.0008250996171371889,
+    0.0015381731063437293,
+    0.0019350945076995647
+   ],
+   "signed_rank": {
+    "method": "exact signed-rank permutation (dynamic programme, ties by midranks)",
+    "n_dropped_zero": 0,
+    "n_nonzero": 8,
+    "p": 0.0078125,
+    "w_plus": 36.0
+   }
+  },
+  "actuator_interval_p99_ms": {
+   "available": true,
+   "blocks": 8,
+   "ci_half_width": 0.1615000000000002,
+   "descriptive": true,
+   "fraction_blocks_positive": 1.0,
+   "hl_ci95": [
+    0.3309999999999995,
+    0.6539999999999999
+   ],
+   "hodges_lehmann_paired": 0.5057499999999995,
+   "median_paired_difference": 0.5299999999999994,
+   "paired_differences": [
+    0.8669999999999991,
+    0.5199999999999996,
+    0.30400000000000027,
+    0.5399999999999991,
+    0.3309999999999995,
+    0.17099999999999937,
+    0.6539999999999999,
+    0.5440000000000005
+   ],
+   "signed_rank": {
+    "method": "exact signed-rank permutation (dynamic programme, ties by midranks)",
+    "n_dropped_zero": 0,
+    "n_nonzero": 8,
+    "p": 0.0078125,
+    "w_plus": 36.0
+   }
+  },
+  "actuator_interval_stdev_ms": {
+   "available": true,
+   "blocks": 8,
+   "ci_half_width": 0.0645654725064454,
+   "descriptive": true,
+   "fraction_blocks_positive": 1.0,
+   "hl_ci95": [
+    0.10768511190748509,
+    0.23681605692037588
+   ],
+   "hodges_lehmann_paired": 0.17182267017473363,
+   "median_paired_difference": 0.1949708679419252,
+   "paired_differences": [
+    0.295129791481169,
+    0.056216683903519304,
+    0.12484125457547368,
+    0.19513232263887115,
+    0.04081441383307716,
+    0.2015271734249532,
+    0.19480941324497925,
+    0.23681605692037588
+   ],
+   "signed_rank": {
+    "method": "exact signed-rank permutation (dynamic programme, ties by midranks)",
+    "n_dropped_zero": 0,
+    "n_nonzero": 8,
+    "p": 0.0078125,
+    "w_plus": 36.0
+   }
+  },
+  "control_effort_differential_rms": {
+   "available": true,
+   "blocks": 8,
+   "ci_half_width": 0.00048558533114251095,
+   "descriptive": true,
+   "fraction_blocks_positive": 0.5,
+   "hl_ci95": [
+    -0.00035422937758282304,
+    0.0006169412847021989
+   ],
+   "hodges_lehmann_paired": 0.00016689772061485842,
+   "median_paired_difference": 0.00016096962564273202,
+   "paired_differences": [
+    0.0010729129437616657,
+    -0.0007272613125876961,
+    0.0004484720683713807,
+    -0.0003252138258954401,
+    -0.0004412760326449718,
+    0.0008325267500958891,
+    -1.9485694216185047e-05,
+    0.0003414249455016491
+   ],
+   "signed_rank": {
+    "method": "exact signed-rank permutation (dynamic programme, ties by midranks)",
+    "n_dropped_zero": 0,
+    "n_nonzero": 8,
+    "p": 0.546875,
+    "w_plus": 23.0
+   }
+  },
+  "estimate_rmse_3d_m": {
+   "available": true,
+   "blocks": 8,
+   "ci_half_width": 0.011716230880016658,
+   "descriptive": true,
+   "fraction_blocks_positive": 0.375,
+   "hl_ci95": [
+    -0.014642602216950011,
+    0.008789859543083305
+   ],
+   "hodges_lehmann_paired": -0.0033370134361122537,
+   "median_paired_difference": -0.0036205424748809167,
+   "paired_differences": [
+    0.019507854522225296,
+    0.01027895333058955,
+    -0.02633187500622236,
+    -0.005535524816567994,
+    -0.015460405417871012,
+    -0.01382479901602901,
+    0.00730076575557706,
+    -0.0017055601331938397
+   ],
+   "signed_rank": {
+    "method": "exact signed-rank permutation (dynamic programme, ties by midranks)",
+    "n_dropped_zero": 0,
+    "n_nonzero": 8,
+    "p": 0.640625,
+    "w_plus": 14.0
+   }
+  },
+  "host_arrival_p99_9_ms": {
+   "available": true,
+   "blocks": 8,
+   "ci_half_width": 0.9793780009204056,
+   "descriptive": true,
+   "fraction_blocks_positive": 1.0,
+   "hl_ci95": [
+    4.355210494395578,
+    6.3139664962363895
+   ],
+   "hodges_lehmann_paired": 6.116010996265686,
+   "median_paired_difference": 6.182547494972823,
+   "paired_differences": [
+    6.033446996298153,
+    2.4108279976644553,
+    6.313102996500675,
+    6.065501998818945,
+    6.412635993910953,
+    3.404315000807401,
+    6.299592991126701,
+    6.314829995972104
+   ],
+   "signed_rank": {
+    "method": "exact signed-rank permutation (dynamic programme, ties by midranks)",
+    "n_dropped_zero": 0,
+    "n_nonzero": 8,
+    "p": 0.0078125,
+    "w_plus": 36.0
+   }
+  },
+  "px4_view_rmse_3d_m": {
+   "available": true,
+   "blocks": 8,
+   "ci_half_width": 0.0069631551963430585,
+   "descriptive": true,
+   "fraction_blocks_positive": 0.375,
+   "hl_ci95": [
+    -0.006824664374115025,
+    0.007101646018571092
+   ],
+   "hodges_lehmann_paired": -0.0003190056810263714,
+   "median_paired_difference": -0.0007539726774681843,
+   "paired_differences": [
+    -0.012667659549780663,
+    -0.005936208716288138,
+    0.01075099301381055,
+    -0.010974463424942071,
+    -0.0005262761564869822,
+    0.013766783056783694,
+    -0.0009816691984493864,
+    0.0058851970201579396
+   ],
+   "signed_rank": {
+    "method": "exact signed-rank permutation (dynamic programme, ties by midranks)",
+    "n_dropped_zero": 0,
+    "n_nonzero": 8,
+    "p": 0.84375,
+    "w_plus": 16.0
+   }
+  },
+  "step_overshoot_percent": {
+   "available": true,
+   "blocks": 8,
+   "ci_half_width": 8.073806249999995,
+   "descriptive": true,
+   "fraction_blocks_positive": 0.25,
+   "hl_ci95": [
+    -14.789987499999995,
+    1.3576249999999954
+   ],
+   "hodges_lehmann_paired": -6.473762500000003,
+   "median_paired_difference": -7.036250000000001,
+   "paired_differences": [
+    -15.016300000000005,
+    -17.350449999999995,
+    -2.9194000000000164,
+    -14.714549999999992,
+    3.193749999999995,
+    -0.22065,
+    -11.153099999999984,
+    8.791199999999998
+   ],
+   "signed_rank": {
+    "method": "exact signed-rank permutation (dynamic programme, ties by midranks)",
+    "n_dropped_zero": 0,
+    "n_nonzero": 8,
+    "p": 0.1484375,
+    "w_plus": 7.0
+   }
+  },
+  "step_rise_time_10_90_s": {
+   "available": true,
+   "blocks": 8,
+   "ci_half_width": 0.14383450012428511,
+   "descriptive": true,
+   "fraction_blocks_positive": 0.75,
+   "hl_ci95": [
+    -0.03502673199545825,
+    0.252642268253112
+   ],
+   "hodges_lehmann_paired": 0.10019277525134385,
+   "median_paired_difference": 0.06017096150389989,
+   "paired_differences": [
+    0.250133719004225,
+    0.20015859499835642,
+    0.00024774800112936646,
+    -0.04964373100665398,
+    0.12009417500667041,
+    -0.1901476389975869,
+    0.00020616300753317773,
+    0.5100954719964648
+   ],
+   "signed_rank": {
+    "method": "exact signed-rank permutation (dynamic programme, ties by midranks)",
+    "n_dropped_zero": 0,
+    "n_nonzero": 8,
+    "p": 0.1953125,
+    "w_plus": 28.0
+   }
+  },
+  "step_settling_time_s": {
+   "available": true,
+   "blocks": 8,
+   "ci_half_width": 2.4309921921258137,
+   "descriptive": true,
+   "fraction_blocks_positive": 0.375,
+   "hl_ci95": [
+    -4.689660171497962,
+    0.17232421275366505
+   ],
+   "hodges_lehmann_paired": -1.9474907129988424,
+   "median_paired_difference": -2.010109552003996,
+   "paired_differences": [
+    -3.790128034008376,
+    -9.419438877994253,
+    0.04011853499832796,
+    -3.970166271996277,
+    0.1897355030014296,
+    -0.2300910699996166,
+    -3.9000336499957484,
+    4.209859495007549
+   ],
+   "signed_rank": {
+    "method": "exact signed-rank permutation (dynamic programme, ties by midranks)",
+    "n_dropped_zero": 0,
+    "n_nonzero": 8,
+    "p": 0.3125,
+    "w_plus": 10.0
+   }
+  },
+  "step_steady_state_error_m": {
+   "available": true,
+   "blocks": 8,
+   "ci_half_width": 0.00942089480620154,
+   "descriptive": true,
+   "fraction_blocks_positive": 0.375,
+   "hl_ci95": [
+    -0.011463883214285698,
+    0.007377906398117383
+   ],
+   "hodges_lehmann_paired": -0.0021982901965669917,
+   "median_paired_difference": -0.005426003095238094,
+   "paired_differences": [
+    -0.013913356212624583,
+    0.013982272148394235,
+    -0.009814421539313401,
+    0.004540751937984502,
+    -0.00299367064230344,
+    -0.007858335548172748,
+    0.01815324252491694,
+    -0.017501763333333302
+   ],
+   "signed_rank": {
+    "method": "exact signed-rank permutation (dynamic programme, ties by midranks)",
+    "n_dropped_zero": 0,
+    "n_nonzero": 8,
+    "p": 0.84375,
+    "w_plus": 16.0
+   }
+  },
+  "tracking_rmse_3d_final_hold_m": {
+   "available": true,
+   "blocks": 8,
+   "ci_half_width": 0.016766048198030778,
+   "descriptive": true,
+   "fraction_blocks_positive": 0.375,
+   "hl_ci95": [
+    -0.016039167059053363,
+    0.01749292933700819
+   ],
+   "hodges_lehmann_paired": -0.0017510701578820308,
+   "median_paired_difference": -0.005137095247223639,
+   "paired_differences": [
+    0.013959646136102302,
+    0.028122667292036108,
+    0.02809277893972585,
+    -0.018295586464875196,
+    -0.03160986343164504,
+    -0.006149668889091339,
+    -0.004124521605355938,
+    -0.013198567957738536
+   ],
+   "signed_rank": {
+    "method": "exact signed-rank permutation (dynamic programme, ties by midranks)",
+    "n_dropped_zero": 0,
+    "n_nonzero": 8,
+    "p": 0.9453125,
+    "w_plus": 17.0
+   }
+  },
+  "tracking_rmse_3d_hold_m": {
+   "available": true,
+   "blocks": 8,
+   "ci_half_width": 0.005296355283064444,
+   "descriptive": true,
+   "fraction_blocks_positive": 0.625,
+   "hl_ci95": [
+    -0.002184739691826032,
+    0.008407970874302857
+   ],
+   "hodges_lehmann_paired": 0.0029461789327291004,
+   "median_paired_difference": 0.00263223266879606,
+   "paired_differences": [
+    0.009068086670883352,
+    0.005033705441482687,
+    0.0020043401409299798,
+    -0.007629604580314205,
+    0.0032601251966621406,
+    -0.0021849122485030972,
+    0.016550186671109822,
+    -0.0014728299859381976
+   ],
+   "signed_rank": {
+    "method": "exact signed-rank permutation (dynamic programme, ties by midranks)",
+    "n_dropped_zero": 0,
+    "n_nonzero": 8,
+    "p": 0.3125,
+    "w_plus": 26.0
+   }
+  },
+  "tracking_rmse_3d_square_m": {
+   "available": true,
+   "blocks": 8,
+   "ci_half_width": 0.014465468072226446,
+   "descriptive": true,
+   "fraction_blocks_positive": 0.375,
+   "hl_ci95": [
+    -0.015773756144015348,
+    0.013157180000437543
+   ],
+   "hodges_lehmann_paired": -0.001207134288924959,
+   "median_paired_difference": -0.0011227004320281952,
+   "paired_differences": [
+    0.00557100148091233,
+    0.03446849777343086,
+    -0.008154137772555775,
+    -0.018088333478216534,
+    -0.002041004482573522,
+    0.01182511535121289,
+    -0.03423081483774543,
+    -0.00020439638148286865
+   ],
+   "signed_rank": {
+    "method": "exact signed-rank permutation (dynamic programme, ties by midranks)",
+    "n_dropped_zero": 0,
+    "n_nonzero": 8,
+    "p": 0.84375,
+    "w_plus": 16.0
+   }
+  },
+  "tracking_rmse_3d_step_m": {
+   "available": true,
+   "blocks": 8,
+   "ci_half_width": 0.01237697633381736,
+   "descriptive": true,
+   "fraction_blocks_positive": 0.375,
+   "hl_ci95": [
+    -0.01685755167658798,
+    0.007896400991046743
+   ],
+   "hodges_lehmann_paired": -0.004974173394589304,
+   "median_paired_difference": -0.006209661606809386,
+   "paired_differences": [
+    -0.01988570328813688,
+    -0.01580379227231382,
+    0.009549062359103855,
+    -0.024773419928261764,
+    0.00624373962298963,
+    -0.0010337814686421365,
+    -0.011385541744976635,
+    0.022294173704593634
+   ],
+   "signed_rank": {
+    "method": "exact signed-rank permutation (dynamic programme, ties by midranks)",
+    "n_dropped_zero": 0,
+    "n_nonzero": 8,
+    "p": 0.4609375,
+    "w_plus": 12.0
+   }
+  }
+ },
+ "selection_risk_flag": false,
+ "spec_sha256": "531d1c1ac0d5fbb3824bc34f3d69cb9f4a33ad43c38d55f09a26dead025bf5f8",
+ "stage": "MX",
+ "stopped_attempts": []
+}

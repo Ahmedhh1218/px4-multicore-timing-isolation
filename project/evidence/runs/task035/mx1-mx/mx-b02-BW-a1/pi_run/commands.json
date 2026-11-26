@@ -1,0 +1,1351 @@
+[
+ {
+  "module": "logger",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [logger] Running in mode: all\nINFO  [logger] Number of subscriptions: 121 (3872 bytes)\nINFO  [logger] Not logging\n",
+  "t_unix": 1790675330.4744296
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Disarmed\nINFO  [commander] navigation mode: Hold\nINFO  [commander] user intended navigation mode: Hold\nINFO  [commander] in failsafe: no\ncommander: cycle: 44 events, 2081us elapsed, 47.30us avg, min 11us max 566us 81.256us rms\ncommander: preflight check: 5 events, 469us elapsed, 93.80us avg, min 41us max 284us 106.526us rms\n",
+  "t_unix": 1790675330.4832976
+ },
+ {
+  "module": "ver",
+  "args": [
+   "all"
+  ],
+  "returncode": 0,
+  "combined_output": "HW arch: SCUMAKER_PILOTPI\nPX4 git-hash: d6f12ad1c4f70ad3230afd7d86e971421e02fef4\nPX4 version: Release 1.17.0 (17891583)\nOS: Linux\nOS version: Release 5.15.0 (84869375)\nBuild datetime: Sep 28 2026 22:10:57\nBuild uri: localhost\nBuild variant: arm64\nToolchain: GNU GCC, 11.4.0\nPX4GUID: 100449495052303030443030303030303030\nUNKNOWN MCU\n",
+  "t_unix": 1790675330.4928012
+ },
+ {
+  "module": "pwm_out_sim",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "pwm_out_sim: cycle: 0 events, 0us elapsed, 0.00us avg, min 0us max 0us 0.000us rms\npwm_out_sim: interval: 0 events, 0.00us avg, min 0us max 0us 0.000us rms\nINFO  [mixer_module] Param prefix: HIL_ACT\ncontrol latency: 0 events, 0us elapsed, 0.00us avg, min 0us max 0us 0.000us rms\nINFO  [mixer_module] Switched to rate_ctrl work queue\nChannel Configuration:\nChannel 0: func: 101, value: 900, failsafe: 600, disarmed: 900, min: 1000, max: 2000, center: 0\nChannel 1: func: 102, value: 900, failsafe: 600, disarmed: 900, min: 1000, max: 2000, center: 0\nChannel 2: func: 103, value: 900, failsafe: 600, disarmed: 900, min: 1000, max: 2000, center: 0\nChannel 3: func: 104, value: 900, failsafe: 600, disarmed: 900, min: 1000, max: 2000, center: 0\nChannel 4: func:   0, value: 900, failsafe: 600, disarmed: 900, min: 1000, max: 2000, center: 0\nChannel 5: func:   0, value: 900, failsafe: 600, disarmed: 900, min: 1000, max: 2000, center: 0\nChannel 6: func:   0, value: 900, failsafe: 600, disarmed: 900, min: 1000, max: 2000, center: 0\nChannel 7: func:   0, value: 900, failsafe: 600, disarmed: 900, min: 1000, max: 2000, center: 0\nChannel 8: func:   0, value: 900, failsafe: 600, disarmed: 900, min: 1000, max: 2000, center: 0\nChannel 9: func:   0, value: 900, failsafe: 600, disarmed: 900, min: 1000, max: 2000, center: 0\nChannel 10: func:   0, value: 900, failsafe: 600, disarmed: 900, min: 1000, max: 2000, center: 0\nChannel 11: func:   0, value: 900, failsafe: 600, disarmed: 900, min: 1000, max: 2000, center: 0\nChannel 12: func:   0, value: 900, failsafe: 600, disarmed: 900, min: 1000, max: 2000, center: 0\nChannel 13: func:   0, value: 900, failsafe: 600, disarmed: 900, min: 1000, max: 2000, center: 0\nChannel 14: func:   0, value: 900, failsafe: 600, disarmed: 900, min: 1000, max: 2000, center: 0\nChannel 15: func:   0, value: 900, failsafe: 600, disarmed: 900, min: 1000, max: 2000, center: 0\n",
+  "t_unix": 1790675330.5028331
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Disarmed\nINFO  [commander] navigation mode: Hold\nINFO  [commander] user intended navigation mode: Hold\nINFO  [commander] in failsafe: no\ncommander: cycle: 47 events, 2197us elapsed, 46.74us avg, min 11us max 566us 78.604us rms\ncommander: preflight check: 5 events, 469us elapsed, 93.80us avg, min 41us max 284us 106.526us rms\n",
+  "t_unix": 1790675330.5117602
+ },
+ {
+  "module": "mavlink",
+  "args": [
+   "status"
+  ],
+  "returncode": 1,
+  "combined_output": "",
+  "t_unix": 1790675330.5201168
+ },
+ {
+  "module": "param",
+  "args": [
+   "show",
+   "COM_OBL_RC_ACT"
+  ],
+  "returncode": 0,
+  "combined_output": "Symbols: x = used, + = saved, * = unsaved\nx + COM_OBL_RC_ACT [193,525] : 4\n\n 634/1706 parameters used.\n",
+  "t_unix": 1790675330.5292075
+ },
+ {
+  "module": "param",
+  "args": [
+   "show",
+   "EKF2_MULTI_IMU"
+  ],
+  "returncode": 0,
+  "combined_output": "Symbols: x = used, + = saved, * = unsaved\nx + EKF2_MULTI_IMU [222,638] : 1\n\n 634/1706 parameters used.\n",
+  "t_unix": 1790675330.5382895
+ },
+ {
+  "module": "param",
+  "args": [
+   "show",
+   "EKF2_PREDICT_US"
+  ],
+  "returncode": 0,
+  "combined_output": "Symbols: x = used, + = saved, * = unsaved\nx + EKF2_PREDICT_US [223,658] : 40000\n\n 634/1706 parameters used.\n",
+  "t_unix": 1790675330.5473506
+ },
+ {
+  "module": "param",
+  "args": [
+   "show",
+   "IMU_GYRO_RATEMAX"
+  ],
+  "returncode": 0,
+  "combined_output": "Symbols: x = used, + = saved, * = unsaved\nx + IMU_GYRO_RATEMAX [296,898] : 800\n\n 634/1706 parameters used.\n",
+  "t_unix": 1790675330.5560648
+ },
+ {
+  "module": "param",
+  "args": [
+   "show",
+   "SENS_IMU_MODE"
+  ],
+  "returncode": 0,
+  "combined_output": "Symbols: x = used, + = saved, * = unsaved\nx + SENS_IMU_MODE [595,1366] : 0\n\n 634/1706 parameters used.\n",
+  "t_unix": 1790675330.5650353
+ },
+ {
+  "module": "param",
+  "args": [
+   "show",
+   "SYS_AUTOSTART"
+  ],
+  "returncode": 0,
+  "combined_output": "Symbols: x = used, + = saved, * = unsaved\nx + SYS_AUTOSTART [602,1376] : 1001\n\n 634/1706 parameters used.\n",
+  "t_unix": 1790675330.5743861
+ },
+ {
+  "module": "param",
+  "args": [
+   "show",
+   "SYS_HITL"
+  ],
+  "returncode": 0,
+  "combined_output": "Symbols: x = used, + = saved, * = unsaved\nx + SYS_HITL [618,1393] : 1\n\n 634/1706 parameters used.\n",
+  "t_unix": 1790675330.5826066
+ },
+ {
+  "module": "param",
+  "args": [
+   "show",
+   "THR_MDL_FAC"
+  ],
+  "returncode": 0,
+  "combined_output": "Symbols: x = used, + = saved, * = unsaved\nx + THR_MDL_FAC [626,1652] : 1.0000\n\n 634/1706 parameters used.\n",
+  "t_unix": 1790675330.5928195
+ },
+ {
+  "module": "param",
+  "args": [
+   "show",
+   "TRIG_INTERFACE"
+  ],
+  "returncode": 0,
+  "combined_output": "Symbols: x = used, + = saved, * = unsaved\n\n 634/1706 parameters used.\n",
+  "t_unix": 1790675330.6020262
+ },
+ {
+  "module": "param",
+  "args": [
+   "show",
+   "TRIG_MODE"
+  ],
+  "returncode": 0,
+  "combined_output": "Symbols: x = used, + = saved, * = unsaved\nx   TRIG_MODE [627,1658] : 0\n\n 634/1706 parameters used.\n",
+  "t_unix": 1790675330.6114655
+ },
+ {
+  "module": "camera_trigger",
+  "args": [
+   "status"
+  ],
+  "returncode": 1,
+  "combined_output": "WARN  [camera_trigger] not running\n",
+  "t_unix": 1790675330.6208029
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Disarmed\nINFO  [commander] navigation mode: Hold\nINFO  [commander] user intended navigation mode: Hold\nINFO  [commander] in failsafe: no\ncommander: cycle: 138 events, 4625us elapsed, 33.51us avg, min 9us max 566us 48.365us rms\ncommander: preflight check: 14 events, 808us elapsed, 57.71us avg, min 25us max 284us 66.021us rms\n",
+  "t_unix": 1790675331.432697
+ },
+ {
+  "module": "mavlink",
+  "args": [
+   "start",
+   "-u",
+   "14561",
+   "-o",
+   "14560",
+   "-t",
+   "192.168.50.1",
+   "-m",
+   "custom",
+   "-r",
+   "1000000"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [mavlink] mode: Custom, data rate: 1000000 B/s on udp port 14561 remote port 14560\n",
+  "t_unix": 1790675331.443462
+ },
+ {
+  "module": "mavlink",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "\ninstance #0:\n\tmavlink chan: #0\n\ttype:\t\tGENERIC LINK OR RADIO\n\tflow control: OFF\n\trates:\n\t  tx: 0.0 B/s\n\t  txerr: 0.0 B/s\n\t  tx rate mult: 1.000\n\t  tx rate max: 1000000 B/s\n\t  rx: 0.0 B/s\n\t  rx loss: 0.0%\n\tFTP enabled: NO, TX enabled: YES\n\tmode: Custom\n\tForwarding: Off\n\tMAVLink version: 2\n\ttransport protocol: UDP (14561, remote port: 14560)\n\tBroadcast enabled: NO\n\tpartner IP: 192.168.50.1\n",
+  "t_unix": 1790675331.452722
+ },
+ {
+  "module": "mavlink",
+  "args": [
+   "stream",
+   "-u",
+   "14561",
+   "-s",
+   "COMMAND_LONG",
+   "-r",
+   "0"
+  ],
+  "returncode": 0,
+  "combined_output": "",
+  "t_unix": 1790675331.4669495
+ },
+ {
+  "module": "mavlink",
+  "args": [
+   "stream",
+   "-u",
+   "14561",
+   "-s",
+   "HIL_STATE_QUATERNION",
+   "-r",
+   "0"
+  ],
+  "returncode": 0,
+  "combined_output": "",
+  "t_unix": 1790675331.4830074
+ },
+ {
+  "module": "mavlink",
+  "args": [
+   "stream",
+   "-u",
+   "14561",
+   "-s",
+   "ATTITUDE",
+   "-r",
+   "25.0"
+  ],
+  "returncode": 0,
+  "combined_output": "",
+  "t_unix": 1790675331.4980974
+ },
+ {
+  "module": "mavlink",
+  "args": [
+   "stream",
+   "-u",
+   "14561",
+   "-s",
+   "LOCAL_POSITION_NED",
+   "-r",
+   "25.0"
+  ],
+  "returncode": 0,
+  "combined_output": "",
+  "t_unix": 1790675331.5146334
+ },
+ {
+  "module": "mavlink",
+  "args": [
+   "stream",
+   "-u",
+   "14561",
+   "-s",
+   "POSITION_TARGET_LOCAL_NED",
+   "-r",
+   "10.0"
+  ],
+  "returncode": 0,
+  "combined_output": "",
+  "t_unix": 1790675331.5310886
+ },
+ {
+  "module": "mavlink",
+  "args": [
+   "stream",
+   "-u",
+   "14561",
+   "-s",
+   "EXTENDED_SYS_STATE",
+   "-r",
+   "2.0"
+  ],
+  "returncode": 0,
+  "combined_output": "",
+  "t_unix": 1790675331.5474222
+ },
+ {
+  "module": "mavlink",
+  "args": [
+   "stream",
+   "-u",
+   "14561",
+   "-s",
+   "ESTIMATOR_STATUS",
+   "-r",
+   "1.0"
+  ],
+  "returncode": 0,
+  "combined_output": "",
+  "t_unix": 1790675331.5639057
+ },
+ {
+  "module": "mavlink",
+  "args": [
+   "stream",
+   "-u",
+   "14561",
+   "-s",
+   "SYS_STATUS",
+   "-r",
+   "1.0"
+  ],
+  "returncode": 0,
+  "combined_output": "",
+  "t_unix": 1790675331.579463
+ },
+ {
+  "module": "mavlink",
+  "args": [
+   "status",
+   "streams"
+  ],
+  "returncode": 0,
+  "combined_output": "\ninstance #0:\n\tName                Rate Config (current) [Hz] Message Size (if active) [B]\n\tHEARTBEAT                       1.00 (1.000)    21\n\tSTATUSTEXT                     20.00 (20.000)   66\n\tHIL_ACTUATOR_CONTROLS         200.00 (200.000)  93\n\tATTITUDE                       25.00 (25.000)   40\n\tLOCAL_POSITION_NED             25.00 (25.000)   40\n\tPOSITION_TARGET_LOCAL_NED      10.00 (10.000) \n\tEXTENDED_SYS_STATE              2.00 (2.000)    14\n\tESTIMATOR_STATUS                1.00 (1.000)  \n\tSYS_STATUS                      1.00 (1.000)    55\n",
+  "t_unix": 1790675331.592
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Disarmed\nINFO  [commander] navigation mode: Hold\nINFO  [commander] user intended navigation mode: Hold\nINFO  [commander] in failsafe: no\ncommander: cycle: 301 events, 27153us elapsed, 90.21us avg, min 9us max 777us 94.102us rms\ncommander: preflight check: 31 events, 3711us elapsed, 119.71us avg, min 25us max 651us 121.821us rms\n",
+  "t_unix": 1790675333.1302042
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Disarmed\nINFO  [commander] navigation mode: Hold\nINFO  [commander] user intended navigation mode: Hold\nINFO  [commander] in failsafe: no\ncommander: cycle: 450 events, 51466us elapsed, 114.37us avg, min 9us max 777us 92.101us rms\ncommander: preflight check: 46 events, 6472us elapsed, 140.70us avg, min 25us max 651us 111.249us rms\n",
+  "t_unix": 1790675334.672401
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Disarmed\nINFO  [commander] navigation mode: Hold\nINFO  [commander] user intended navigation mode: Hold\nINFO  [commander] in failsafe: no\ncommander: cycle: 599 events, 74841us elapsed, 124.94us avg, min 9us max 777us 88.342us rms\ncommander: preflight check: 61 events, 8893us elapsed, 145.79us avg, min 25us max 651us 97.116us rms\n",
+  "t_unix": 1790675336.2123673
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Disarmed\nINFO  [commander] navigation mode: Hold\nINFO  [commander] user intended navigation mode: Hold\nINFO  [commander] in failsafe: no\ncommander: cycle: 747 events, 98697us elapsed, 132.12us avg, min 9us max 777us 85.267us rms\ncommander: preflight check: 76 events, 11314us elapsed, 148.87us avg, min 25us max 651us 87.232us rms\n",
+  "t_unix": 1790675337.7526894
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Disarmed\nINFO  [commander] navigation mode: Hold\nINFO  [commander] user intended navigation mode: Hold\nINFO  [commander] in failsafe: no\ncommander: cycle: 896 events, 123354us elapsed, 137.67us avg, min 9us max 777us 82.200us rms\ncommander: preflight check: 91 events, 13785us elapsed, 151.48us avg, min 25us max 651us 80.352us rms\n",
+  "t_unix": 1790675339.29558
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Disarmed\nINFO  [commander] navigation mode: Hold\nINFO  [commander] user intended navigation mode: Hold\nINFO  [commander] in failsafe: no\ncommander: cycle: 1045 events, 147489us elapsed, 141.14us avg, min 9us max 777us 79.175us rms\ncommander: preflight check: 106 events, 16261us elapsed, 153.41us avg, min 25us max 651us 74.990us rms\n",
+  "t_unix": 1790675340.8351474
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Disarmed\nINFO  [commander] navigation mode: Hold\nINFO  [commander] user intended navigation mode: Hold\nINFO  [commander] in failsafe: no\ncommander: cycle: 1193 events, 172165us elapsed, 144.31us avg, min 9us max 777us 78.559us rms\ncommander: preflight check: 121 events, 18810us elapsed, 155.45us avg, min 25us max 651us 71.304us rms\n",
+  "t_unix": 1790675342.3768063
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Disarmed\nINFO  [commander] navigation mode: Hold\nINFO  [commander] user intended navigation mode: Hold\nINFO  [commander] in failsafe: no\ncommander: cycle: 1197 events, 172932us elapsed, 144.47us avg, min 9us max 777us 78.608us rms\ncommander: preflight check: 122 events, 19001us elapsed, 155.75us avg, min 25us max 651us 71.082us rms\n",
+  "t_unix": 1790675342.414966
+ },
+ {
+  "module": "commander",
+  "args": [
+   "check"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Preflight check: FAILED\n",
+  "t_unix": 1790675342.462968
+ },
+ {
+  "module": "ekf2",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [ekf2] available instances: 1\nINFO  [ekf2] 0: ACC: 1310988, GYRO: 1310988, MAG: 197388, healthy, test ratio: 0.0000360 (0.00000) *\n\nekf2:0 EKF dt: 0.0410s, attitude: 1, local position: 1, global position: 1\nekf2: EKF update: 255 events, 70079us elapsed, 274.82us avg, min 171us max 688us 56.451us rms\nekf2: IMU message missed: 0 events\n",
+  "t_unix": 1790675342.5043058
+ },
+ {
+  "module": "listener",
+  "args": [
+   "failsafe_flags",
+   "-n",
+   "1"
+  ],
+  "returncode": 0,
+  "combined_output": "\nTOPIC: failsafe_flags\n failsafe_flags\n    timestamp: 88630005210 (0.245130 seconds ago)\n    mode_req_angular_velocity: 8312190\n    mode_req_attitude: 8311166\n    mode_req_local_alt: 8257918\n    mode_req_local_position: 7995448\n    mode_req_local_position_relaxed: 262212\n    mode_req_global_position: 56\n    mode_req_global_position_relaxed: 0\n    mode_req_mission: 8\n    mode_req_offboard_signal: 16384\n    mode_req_home_position: 32\n    mode_req_wind_and_flight_time_compliance: 2621464\n    mode_req_prevent_arming: 3944480\n    mode_req_manual_control: 34119\n    mode_req_other: 2139095040\n    angular_velocity_invalid: False\n    attitude_invalid: False\n    local_altitude_invalid: False\n    local_position_invalid: True\n    local_position_invalid_relaxed: True\n    local_velocity_invalid: True\n    global_position_invalid: True\n    global_position_invalid_relaxed: True\n    auto_mission_missing: True\n    offboard_control_signal_lost: True\n    home_position_invalid: False\n    manual_control_signal_lost: True\n    gcs_connection_lost: False\n    battery_warning: 0\n    battery_low_remaining_time: False\n    battery_unhealthy: False\n    geofence_breached: False\n    mission_failure: False\n    vtol_fixed_wing_system_failure: False\n    wind_limit_exceeded: False\n    flight_time_limit_exceeded: False\n    position_accuracy_low: False\n    navigator_failure: False\n    fd_critical_failure: False\n    fd_esc_arming_failure: False\n    fd_imbalanced_prop: False\n    fd_motor_failure: False\n\n",
+  "t_unix": 1790675342.5543568
+ },
+ {
+  "module": "listener",
+  "args": [
+   "vehicle_status",
+   "-n",
+   "1"
+  ],
+  "returncode": 0,
+  "combined_output": "\nTOPIC: vehicle_status\n vehicle_status\n    timestamp: 88630162139 (0.129337 seconds ago)\n    armed_time: 0\n    takeoff_time: 0\n    nav_state_timestamp: 88617747823\n    valid_nav_states_mask: 2147411327\n    can_set_nav_states_mask: 8308095\n    failure_detector_status: 0\n    arming_state: 1\n    latest_arming_reason: 0\n    latest_disarming_reason: 0\n    nav_state_user_intention: 4\n    nav_state: 4\n    executor_in_charge: 0\n    hil_state: 1\n    vehicle_type: 1\n    failsafe: False\n    failsafe_and_user_took_over: False\n    failsafe_defer_state: 0\n    gcs_connection_lost: False\n    gcs_connection_lost_counter: 0\n    high_latency_data_link_lost: False\n    is_vtol: False\n    is_vtol_tailsitter: False\n    in_transition_mode: False\n    in_transition_to_fw: False\n    system_type: 2\n    system_id: 1\n    component_id: 1\n    safety_button_available: True\n    safety_off: True\n    power_input_valid: True\n    usb_connected: False\n    open_drone_id_system_present: False\n    open_drone_id_system_healthy: False\n    parachute_system_present: False\n    parachute_system_healthy: False\n    rc_calibration_in_progress: False\n    calibration_enabled: False\n    pre_flight_checks_pass: False\n\n",
+  "t_unix": 1790675342.5930557
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Disarmed\nINFO  [commander] navigation mode: Hold\nINFO  [commander] user intended navigation mode: Hold\nINFO  [commander] in failsafe: no\ncommander: cycle: 1362 events, 197412us elapsed, 144.94us avg, min 9us max 777us 77.314us rms\ncommander: preflight check: 138 events, 21905us elapsed, 158.73us avg, min 25us max 651us 68.044us rms\n",
+  "t_unix": 1790675344.1317434
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Armed\nINFO  [commander] navigation mode: Takeoff\nINFO  [commander] user intended navigation mode: Takeoff\nINFO  [commander] in failsafe: no\ncommander: cycle: 100 events, 14569us elapsed, 145.69us avg, min 80us max 467us 66.101us rms\ncommander: preflight check: 10 events, 2019us elapsed, 201.90us avg, min 161us max 370us 62.669us rms\n",
+  "t_unix": 1790675345.6796994
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Armed\nINFO  [commander] navigation mode: Takeoff\nINFO  [commander] user intended navigation mode: Takeoff\nINFO  [commander] in failsafe: no\ncommander: cycle: 249 events, 36977us elapsed, 148.50us avg, min 80us max 467us 66.149us rms\ncommander: preflight check: 25 events, 4621us elapsed, 184.84us avg, min 147us max 370us 45.321us rms\n",
+  "t_unix": 1790675347.2213156
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Armed\nINFO  [commander] navigation mode: Takeoff\nINFO  [commander] user intended navigation mode: Takeoff\nINFO  [commander] in failsafe: no\ncommander: cycle: 398 events, 59064us elapsed, 148.40us avg, min 80us max 1220us 83.197us rms\ncommander: preflight check: 40 events, 7027us elapsed, 175.68us avg, min 147us max 370us 37.790us rms\n",
+  "t_unix": 1790675348.764081
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Armed\nINFO  [commander] navigation mode: Takeoff\nINFO  [commander] user intended navigation mode: Takeoff\nINFO  [commander] in failsafe: no\ncommander: cycle: 547 events, 80462us elapsed, 147.10us avg, min 80us max 1220us 78.005us rms\ncommander: preflight check: 55 events, 9607us elapsed, 174.67us avg, min 147us max 370us 33.664us rms\n",
+  "t_unix": 1790675350.314003
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Armed\nINFO  [commander] navigation mode: Hold\nINFO  [commander] user intended navigation mode: Hold\nINFO  [commander] in failsafe: no\ncommander: cycle: 696 events, 102367us elapsed, 147.08us avg, min 80us max 1220us 78.041us rms\ncommander: preflight check: 70 events, 12795us elapsed, 182.79us avg, min 147us max 545us 57.693us rms\n",
+  "t_unix": 1790675351.8570275
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Armed\nINFO  [commander] navigation mode: Hold\nINFO  [commander] user intended navigation mode: Hold\nINFO  [commander] in failsafe: no\ncommander: cycle: 846 events, 124226us elapsed, 146.84us avg, min 80us max 1220us 75.759us rms\ncommander: preflight check: 85 events, 15571us elapsed, 183.19us avg, min 147us max 545us 58.167us rms\n",
+  "t_unix": 1790675353.4055254
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Armed\nINFO  [commander] navigation mode: Hold\nINFO  [commander] user intended navigation mode: Hold\nINFO  [commander] in failsafe: no\ncommander: cycle: 850 events, 124715us elapsed, 146.72us avg, min 80us max 1220us 75.601us rms\ncommander: preflight check: 85 events, 15571us elapsed, 183.19us avg, min 147us max 545us 58.167us rms\n",
+  "t_unix": 1790675353.4404862
+ },
+ {
+  "module": "commander",
+  "args": [
+   "check"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Preflight check: OK\n",
+  "t_unix": 1790675353.4893904
+ },
+ {
+  "module": "ekf2",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [ekf2] available instances: 1\nINFO  [ekf2] 0: ACC: 1310988, GYRO: 1310988, MAG: 197388, healthy, test ratio: 0.0043355 (0.00000) *\n\nekf2:0 EKF dt: 0.0406s, attitude: 1, local position: 1, global position: 1\nekf2: EKF update: 217 events, 61245us elapsed, 282.24us avg, min 178us max 1555us 103.011us rms\nekf2: IMU message missed: 0 events\n",
+  "t_unix": 1790675353.5306253
+ },
+ {
+  "module": "listener",
+  "args": [
+   "failsafe_flags",
+   "-n",
+   "1"
+  ],
+  "returncode": 0,
+  "combined_output": "\nTOPIC: failsafe_flags\n failsafe_flags\n    timestamp: 88641265387 (0.007344 seconds ago)\n    mode_req_angular_velocity: 8312190\n    mode_req_attitude: 8311166\n    mode_req_local_alt: 8257918\n    mode_req_local_position: 7995448\n    mode_req_local_position_relaxed: 262212\n    mode_req_global_position: 56\n    mode_req_global_position_relaxed: 0\n    mode_req_mission: 8\n    mode_req_offboard_signal: 16384\n    mode_req_home_position: 32\n    mode_req_wind_and_flight_time_compliance: 2621464\n    mode_req_prevent_arming: 3944480\n    mode_req_manual_control: 34119\n    mode_req_other: 2139095040\n    angular_velocity_invalid: False\n    attitude_invalid: False\n    local_altitude_invalid: False\n    local_position_invalid: False\n    local_position_invalid_relaxed: False\n    local_velocity_invalid: False\n    global_position_invalid: False\n    global_position_invalid_relaxed: False\n    auto_mission_missing: True\n    offboard_control_signal_lost: True\n    home_position_invalid: False\n    manual_control_signal_lost: True\n    gcs_connection_lost: False\n    battery_warning: 0\n    battery_low_remaining_time: False\n    battery_unhealthy: False\n    geofence_breached: False\n    mission_failure: False\n    vtol_fixed_wing_system_failure: False\n    wind_limit_exceeded: False\n    flight_time_limit_exceeded: False\n    position_accuracy_low: False\n    navigator_failure: False\n    fd_critical_failure: False\n    fd_esc_arming_failure: False\n    fd_imbalanced_prop: False\n    fd_motor_failure: False\n\n",
+  "t_unix": 1790675353.5776618
+ },
+ {
+  "module": "listener",
+  "args": [
+   "vehicle_status",
+   "-n",
+   "1"
+  ],
+  "returncode": 0,
+  "combined_output": "\nTOPIC: vehicle_status\n vehicle_status\n    timestamp: 88641192662 (0.135091 seconds ago)\n    armed_time: 88632308349\n    takeoff_time: 88634151239\n    nav_state_timestamp: 88638675984\n    valid_nav_states_mask: 2147411327\n    can_set_nav_states_mask: 8308095\n    failure_detector_status: 0\n    arming_state: 2\n    latest_arming_reason: 4\n    latest_disarming_reason: 0\n    nav_state_user_intention: 4\n    nav_state: 4\n    executor_in_charge: 0\n    hil_state: 1\n    vehicle_type: 1\n    failsafe: False\n    failsafe_and_user_took_over: False\n    failsafe_defer_state: 0\n    gcs_connection_lost: False\n    gcs_connection_lost_counter: 0\n    high_latency_data_link_lost: False\n    is_vtol: False\n    is_vtol_tailsitter: False\n    in_transition_mode: False\n    in_transition_to_fw: False\n    system_type: 2\n    system_id: 1\n    component_id: 1\n    safety_button_available: True\n    safety_off: True\n    power_input_valid: True\n    usb_connected: False\n    open_drone_id_system_present: False\n    open_drone_id_system_healthy: False\n    parachute_system_present: False\n    parachute_system_healthy: False\n    rc_calibration_in_progress: False\n    calibration_enabled: False\n    pre_flight_checks_pass: True\n\n",
+  "t_unix": 1790675353.6305368
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Armed\nINFO  [commander] navigation mode: Hold\nINFO  [commander] user intended navigation mode: Hold\nINFO  [commander] in failsafe: no\ncommander: cycle: 1016 events, 149290us elapsed, 146.94us avg, min 80us max 1220us 74.326us rms\ncommander: preflight check: 102 events, 18745us elapsed, 183.77us avg, min 147us max 545us 55.156us rms\n",
+  "t_unix": 1790675355.1713796
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Armed\nINFO  [commander] navigation mode: Hold\nINFO  [commander] user intended navigation mode: Hold\nINFO  [commander] in failsafe: no\ncommander: cycle: 1165 events, 170671us elapsed, 146.50us avg, min 80us max 1220us 72.315us rms\ncommander: preflight check: 117 events, 21389us elapsed, 182.81us avg, min 147us max 545us 52.336us rms\n",
+  "t_unix": 1790675356.713806
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Armed\nINFO  [commander] navigation mode: Hold\nINFO  [commander] user intended navigation mode: Hold\nINFO  [commander] in failsafe: no\ncommander: cycle: 1314 events, 192933us elapsed, 146.83us avg, min 80us max 1220us 71.536us rms\ncommander: preflight check: 132 events, 24201us elapsed, 183.34us avg, min 147us max 545us 53.628us rms\n",
+  "t_unix": 1790675358.2570841
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Armed\nINFO  [commander] navigation mode: Hold\nINFO  [commander] user intended navigation mode: Hold\nINFO  [commander] in failsafe: no\ncommander: cycle: 1463 events, 216147us elapsed, 147.74us avg, min 80us max 1828us 83.240us rms\ncommander: preflight check: 147 events, 26790us elapsed, 182.24us avg, min 145us max 545us 51.692us rms\n",
+  "t_unix": 1790675359.8130245
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Armed\nINFO  [commander] navigation mode: Hold\nINFO  [commander] user intended navigation mode: Hold\nINFO  [commander] in failsafe: no\ncommander: cycle: 1613 events, 236969us elapsed, 146.91us avg, min 80us max 1828us 81.105us rms\ncommander: preflight check: 162 events, 29336us elapsed, 181.09us avg, min 139us max 545us 49.676us rms\n",
+  "t_unix": 1790675361.3584864
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Armed\nINFO  [commander] navigation mode: Hold\nINFO  [commander] user intended navigation mode: Hold\nINFO  [commander] in failsafe: no\ncommander: cycle: 1762 events, 258842us elapsed, 146.90us avg, min 80us max 1828us 79.808us rms\ncommander: preflight check: 177 events, 31839us elapsed, 179.88us avg, min 121us max 545us 47.980us rms\n",
+  "t_unix": 1790675362.8988276
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Armed\nINFO  [commander] navigation mode: Offboard\nINFO  [commander] user intended navigation mode: Offboard\nINFO  [commander] in failsafe: no\ncommander: cycle: 1911 events, 281269us elapsed, 147.18us avg, min 80us max 1828us 79.414us rms\ncommander: preflight check: 193 events, 34852us elapsed, 180.58us avg, min 121us max 545us 49.081us rms\n",
+  "t_unix": 1790675364.4414656
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Armed\nINFO  [commander] navigation mode: Offboard\nINFO  [commander] user intended navigation mode: Offboard\nINFO  [commander] in failsafe: no\ncommander: cycle: 1914 events, 281691us elapsed, 147.17us avg, min 80us max 1828us 79.352us rms\ncommander: preflight check: 193 events, 34852us elapsed, 180.58us avg, min 121us max 545us 49.081us rms\n",
+  "t_unix": 1790675364.4802864
+ },
+ {
+  "module": "commander",
+  "args": [
+   "check"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Preflight check: OK\n",
+  "t_unix": 1790675364.5192792
+ },
+ {
+  "module": "ekf2",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [ekf2] available instances: 1\nINFO  [ekf2] 0: ACC: 1310988, GYRO: 1310988, MAG: 197388, healthy, test ratio: 0.0016815 (0.00000) *\n\nekf2:0 EKF dt: 0.0425s, attitude: 1, local position: 1, global position: 1\nekf2: EKF update: 482 events, 137069us elapsed, 284.38us avg, min 178us max 1555us 89.208us rms\nekf2: IMU message missed: 0 events\n",
+  "t_unix": 1790675364.5585506
+ },
+ {
+  "module": "listener",
+  "args": [
+   "failsafe_flags",
+   "-n",
+   "1"
+  ],
+  "returncode": 0,
+  "combined_output": "\nTOPIC: failsafe_flags\n failsafe_flags\n    timestamp: 88651900696 (0.395689 seconds ago)\n    mode_req_angular_velocity: 8312190\n    mode_req_attitude: 8311166\n    mode_req_local_alt: 8257918\n    mode_req_local_position: 7995448\n    mode_req_local_position_relaxed: 262212\n    mode_req_global_position: 56\n    mode_req_global_position_relaxed: 0\n    mode_req_mission: 8\n    mode_req_offboard_signal: 16384\n    mode_req_home_position: 32\n    mode_req_wind_and_flight_time_compliance: 2621464\n    mode_req_prevent_arming: 3944480\n    mode_req_manual_control: 34119\n    mode_req_other: 2139095040\n    angular_velocity_invalid: False\n    attitude_invalid: False\n    local_altitude_invalid: False\n    local_position_invalid: False\n    local_position_invalid_relaxed: False\n    local_velocity_invalid: False\n    global_position_invalid: False\n    global_position_invalid_relaxed: False\n    auto_mission_missing: True\n    offboard_control_signal_lost: False\n    home_position_invalid: False\n    manual_control_signal_lost: True\n    gcs_connection_lost: False\n    battery_warning: 0\n    battery_low_remaining_time: False\n    battery_unhealthy: False\n    geofence_breached: False\n    mission_failure: False\n    vtol_fixed_wing_system_failure: False\n    wind_limit_exceeded: False\n    flight_time_limit_exceeded: False\n    position_accuracy_low: False\n    navigator_failure: False\n    fd_critical_failure: False\n    fd_esc_arming_failure: False\n    fd_imbalanced_prop: False\n    fd_motor_failure: False\n\n",
+  "t_unix": 1790675364.5985713
+ },
+ {
+  "module": "listener",
+  "args": [
+   "vehicle_status",
+   "-n",
+   "1"
+  ],
+  "returncode": 0,
+  "combined_output": "\nTOPIC: vehicle_status\n vehicle_status\n    timestamp: 88652223668 (0.116638 seconds ago)\n    armed_time: 88632308349\n    takeoff_time: 88634151239\n    nav_state_timestamp: 88652025318\n    valid_nav_states_mask: 2147411327\n    can_set_nav_states_mask: 8308095\n    failure_detector_status: 0\n    arming_state: 2\n    latest_arming_reason: 4\n    latest_disarming_reason: 0\n    nav_state_user_intention: 14\n    nav_state: 14\n    executor_in_charge: 0\n    hil_state: 1\n    vehicle_type: 1\n    failsafe: False\n    failsafe_and_user_took_over: False\n    failsafe_defer_state: 0\n    gcs_connection_lost: False\n    gcs_connection_lost_counter: 0\n    high_latency_data_link_lost: False\n    is_vtol: False\n    is_vtol_tailsitter: False\n    in_transition_mode: False\n    in_transition_to_fw: False\n    system_type: 2\n    system_id: 1\n    component_id: 1\n    safety_button_available: True\n    safety_off: True\n    power_input_valid: True\n    usb_connected: False\n    open_drone_id_system_present: False\n    open_drone_id_system_healthy: False\n    parachute_system_present: False\n    parachute_system_healthy: False\n    rc_calibration_in_progress: False\n    calibration_enabled: False\n    pre_flight_checks_pass: True\n\n",
+  "t_unix": 1790675364.6457536
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Armed\nINFO  [commander] navigation mode: Offboard\nINFO  [commander] user intended navigation mode: Offboard\nINFO  [commander] in failsafe: no\ncommander: cycle: 2079 events, 306060us elapsed, 147.22us avg, min 80us max 1828us 79.853us rms\ncommander: preflight check: 209 events, 37582us elapsed, 179.82us avg, min 121us max 545us 47.435us rms\n",
+  "t_unix": 1790675366.1891952
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Armed\nINFO  [commander] navigation mode: Offboard\nINFO  [commander] user intended navigation mode: Offboard\nINFO  [commander] in failsafe: no\ncommander: cycle: 2228 events, 327487us elapsed, 146.99us avg, min 80us max 1828us 78.681us rms\ncommander: preflight check: 224 events, 40284us elapsed, 179.84us avg, min 121us max 545us 46.283us rms\n",
+  "t_unix": 1790675367.73254
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Armed\nINFO  [commander] navigation mode: Offboard\nINFO  [commander] user intended navigation mode: Offboard\nINFO  [commander] in failsafe: no\ncommander: cycle: 2376 events, 348720us elapsed, 146.77us avg, min 80us max 1828us 78.119us rms\ncommander: preflight check: 239 events, 43277us elapsed, 181.08us avg, min 121us max 545us 48.175us rms\n",
+  "t_unix": 1790675369.2736115
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Armed\nINFO  [commander] navigation mode: Offboard\nINFO  [commander] user intended navigation mode: Offboard\nINFO  [commander] in failsafe: no\ncommander: cycle: 2525 events, 369511us elapsed, 146.34us avg, min 80us max 1828us 76.964us rms\ncommander: preflight check: 254 events, 45871us elapsed, 180.59us avg, min 121us max 545us 47.087us rms\n",
+  "t_unix": 1790675370.8139389
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Armed\nINFO  [commander] navigation mode: Offboard\nINFO  [commander] user intended navigation mode: Offboard\nINFO  [commander] in failsafe: no\ncommander: cycle: 2674 events, 390674us elapsed, 146.10us avg, min 80us max 1828us 75.994us rms\ncommander: preflight check: 269 events, 48443us elapsed, 180.09us avg, min 121us max 545us 45.946us rms\n",
+  "t_unix": 1790675372.356799
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Armed\nINFO  [commander] navigation mode: Offboard\nINFO  [commander] user intended navigation mode: Offboard\nINFO  [commander] in failsafe: no\ncommander: cycle: 2823 events, 411716us elapsed, 145.84us avg, min 80us max 1828us 75.040us rms\ncommander: preflight check: 284 events, 51112us elapsed, 179.97us avg, min 121us max 545us 44.881us rms\n",
+  "t_unix": 1790675373.9049385
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Armed\nINFO  [commander] navigation mode: Offboard\nINFO  [commander] user intended navigation mode: Offboard\nINFO  [commander] in failsafe: no\ncommander: cycle: 2973 events, 432831us elapsed, 145.59us avg, min 80us max 1828us 74.535us rms\ncommander: preflight check: 299 events, 53638us elapsed, 179.39us avg, min 121us max 545us 43.851us rms\n",
+  "t_unix": 1790675375.449936
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Armed\nINFO  [commander] navigation mode: Offboard\nINFO  [commander] user intended navigation mode: Offboard\nINFO  [commander] in failsafe: no\ncommander: cycle: 2977 events, 433379us elapsed, 145.58us avg, min 80us max 1828us 74.488us rms\ncommander: preflight check: 299 events, 53638us elapsed, 179.39us avg, min 121us max 545us 43.851us rms\n",
+  "t_unix": 1790675375.4955788
+ },
+ {
+  "module": "commander",
+  "args": [
+   "check"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Preflight check: OK\n",
+  "t_unix": 1790675375.5406811
+ },
+ {
+  "module": "ekf2",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [ekf2] available instances: 1\nINFO  [ekf2] 0: ACC: 1310988, GYRO: 1310988, MAG: 197388, healthy, test ratio: 0.0127632 (0.00000) *\n\nekf2:0 EKF dt: 0.0414s, attitude: 1, local position: 1, global position: 1\nekf2: EKF update: 748 events, 212894us elapsed, 284.62us avg, min 178us max 1555us 84.583us rms\nekf2: IMU message missed: 0 events\n",
+  "t_unix": 1790675375.589409
+ },
+ {
+  "module": "listener",
+  "args": [
+   "failsafe_flags",
+   "-n",
+   "1"
+  ],
+  "returncode": 0,
+  "combined_output": "\nTOPIC: failsafe_flags\n failsafe_flags\n    timestamp: 88663323242 (0.020076 seconds ago)\n    mode_req_angular_velocity: 8312190\n    mode_req_attitude: 8311166\n    mode_req_local_alt: 8257918\n    mode_req_local_position: 7995448\n    mode_req_local_position_relaxed: 262212\n    mode_req_global_position: 56\n    mode_req_global_position_relaxed: 0\n    mode_req_mission: 8\n    mode_req_offboard_signal: 16384\n    mode_req_home_position: 32\n    mode_req_wind_and_flight_time_compliance: 2621464\n    mode_req_prevent_arming: 3944480\n    mode_req_manual_control: 34119\n    mode_req_other: 2139095040\n    angular_velocity_invalid: False\n    attitude_invalid: False\n    local_altitude_invalid: False\n    local_position_invalid: False\n    local_position_invalid_relaxed: False\n    local_velocity_invalid: False\n    global_position_invalid: False\n    global_position_invalid_relaxed: False\n    auto_mission_missing: True\n    offboard_control_signal_lost: False\n    home_position_invalid: False\n    manual_control_signal_lost: True\n    gcs_connection_lost: False\n    battery_warning: 0\n    battery_low_remaining_time: False\n    battery_unhealthy: False\n    geofence_breached: False\n    mission_failure: False\n    vtol_fixed_wing_system_failure: False\n    wind_limit_exceeded: False\n    flight_time_limit_exceeded: False\n    position_accuracy_low: False\n    navigator_failure: False\n    fd_critical_failure: False\n    fd_esc_arming_failure: False\n    fd_imbalanced_prop: False\n    fd_motor_failure: False\n\n",
+  "t_unix": 1790675375.6490111
+ },
+ {
+  "module": "listener",
+  "args": [
+   "vehicle_status",
+   "-n",
+   "1"
+  ],
+  "returncode": 0,
+  "combined_output": "\nTOPIC: vehicle_status\n vehicle_status\n    timestamp: 88663240071 (0.151807 seconds ago)\n    armed_time: 88632308349\n    takeoff_time: 88634151239\n    nav_state_timestamp: 88652025318\n    valid_nav_states_mask: 2147411327\n    can_set_nav_states_mask: 8308095\n    failure_detector_status: 0\n    arming_state: 2\n    latest_arming_reason: 4\n    latest_disarming_reason: 0\n    nav_state_user_intention: 14\n    nav_state: 14\n    executor_in_charge: 0\n    hil_state: 1\n    vehicle_type: 1\n    failsafe: False\n    failsafe_and_user_took_over: False\n    failsafe_defer_state: 0\n    gcs_connection_lost: False\n    gcs_connection_lost_counter: 0\n    high_latency_data_link_lost: False\n    is_vtol: False\n    is_vtol_tailsitter: False\n    in_transition_mode: False\n    in_transition_to_fw: False\n    system_type: 2\n    system_id: 1\n    component_id: 1\n    safety_button_available: True\n    safety_off: True\n    power_input_valid: True\n    usb_connected: False\n    open_drone_id_system_present: False\n    open_drone_id_system_healthy: False\n    parachute_system_present: False\n    parachute_system_healthy: False\n    rc_calibration_in_progress: False\n    calibration_enabled: False\n    pre_flight_checks_pass: True\n\n",
+  "t_unix": 1790675375.6969044
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Armed\nINFO  [commander] navigation mode: Offboard\nINFO  [commander] user intended navigation mode: Offboard\nINFO  [commander] in failsafe: no\ncommander: cycle: 3146 events, 457646us elapsed, 145.47us avg, min 80us max 1828us 74.217us rms\ncommander: preflight check: 316 events, 56608us elapsed, 179.14us avg, min 121us max 545us 43.172us rms\n",
+  "t_unix": 1790675377.2395127
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Armed\nINFO  [commander] navigation mode: Offboard\nINFO  [commander] user intended navigation mode: Offboard\nINFO  [commander] in failsafe: no\ncommander: cycle: 3295 events, 478316us elapsed, 145.16us avg, min 80us max 1828us 73.390us rms\ncommander: preflight check: 331 events, 59115us elapsed, 178.60us avg, min 121us max 545us 42.424us rms\n",
+  "t_unix": 1790675378.7841787
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Armed\nINFO  [commander] navigation mode: Offboard\nINFO  [commander] user intended navigation mode: Offboard\nINFO  [commander] in failsafe: no\ncommander: cycle: 3444 events, 500362us elapsed, 145.29us avg, min 80us max 1828us 73.942us rms\ncommander: preflight check: 346 events, 62235us elapsed, 179.87us avg, min 121us max 665us 49.152us rms\n",
+  "t_unix": 1790675380.328013
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Armed\nINFO  [commander] navigation mode: Offboard\nINFO  [commander] user intended navigation mode: Offboard\nINFO  [commander] in failsafe: no\ncommander: cycle: 3593 events, 521954us elapsed, 145.27us avg, min 80us max 1828us 73.559us rms\ncommander: preflight check: 361 events, 64984us elapsed, 180.01us avg, min 121us max 665us 48.625us rms\n",
+  "t_unix": 1790675381.8717566
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Armed\nINFO  [commander] navigation mode: Offboard\nINFO  [commander] user intended navigation mode: Offboard\nINFO  [commander] in failsafe: no\ncommander: cycle: 3743 events, 542921us elapsed, 145.05us avg, min 80us max 1828us 72.824us rms\ncommander: preflight check: 376 events, 67499us elapsed, 179.52us avg, min 121us max 665us 47.723us rms\n",
+  "t_unix": 1790675383.4192693
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Armed\nINFO  [commander] navigation mode: Offboard\nINFO  [commander] user intended navigation mode: Offboard\nINFO  [commander] in failsafe: no\ncommander: cycle: 3892 events, 563688us elapsed, 144.83us avg, min 80us max 1828us 72.235us rms\ncommander: preflight check: 391 events, 70085us elapsed, 179.25us avg, min 121us max 665us 46.971us rms\n",
+  "t_unix": 1790675384.962826
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Armed\nINFO  [commander] navigation mode: Offboard\nINFO  [commander] user intended navigation mode: Offboard\nINFO  [commander] in failsafe: no\ncommander: cycle: 4040 events, 584915us elapsed, 144.78us avg, min 80us max 1828us 71.967us rms\ncommander: preflight check: 406 events, 72554us elapsed, 178.70us avg, min 121us max 665us 46.215us rms\n",
+  "t_unix": 1790675386.5080166
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Armed\nINFO  [commander] navigation mode: Offboard\nINFO  [commander] user intended navigation mode: Offboard\nINFO  [commander] in failsafe: no\ncommander: cycle: 4045 events, 585622us elapsed, 144.78us avg, min 80us max 1828us 71.928us rms\ncommander: preflight check: 406 events, 72554us elapsed, 178.70us avg, min 121us max 665us 46.215us rms\n",
+  "t_unix": 1790675386.554657
+ },
+ {
+  "module": "commander",
+  "args": [
+   "check"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Preflight check: OK\n",
+  "t_unix": 1790675386.607016
+ },
+ {
+  "module": "ekf2",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [ekf2] available instances: 1\nINFO  [ekf2] 0: ACC: 1310988, GYRO: 1310988, MAG: 197388, healthy, test ratio: 0.0023279 (0.00000) *\n\nekf2:0 EKF dt: 0.0406s, attitude: 1, local position: 1, global position: 1\nekf2: EKF update: 1020 events, 290217us elapsed, 284.53us avg, min 178us max 1555us 80.080us rms\nekf2: IMU message missed: 0 events\n",
+  "t_unix": 1790675386.6531444
+ },
+ {
+  "module": "listener",
+  "args": [
+   "failsafe_flags",
+   "-n",
+   "1"
+  ],
+  "returncode": 0,
+  "combined_output": "\nTOPIC: failsafe_flags\n failsafe_flags\n    timestamp: 88674188944 (0.218266 seconds ago)\n    mode_req_angular_velocity: 8312190\n    mode_req_attitude: 8311166\n    mode_req_local_alt: 8257918\n    mode_req_local_position: 7995448\n    mode_req_local_position_relaxed: 262212\n    mode_req_global_position: 56\n    mode_req_global_position_relaxed: 0\n    mode_req_mission: 8\n    mode_req_offboard_signal: 16384\n    mode_req_home_position: 32\n    mode_req_wind_and_flight_time_compliance: 2621464\n    mode_req_prevent_arming: 3944480\n    mode_req_manual_control: 34119\n    mode_req_other: 2139095040\n    angular_velocity_invalid: False\n    attitude_invalid: False\n    local_altitude_invalid: False\n    local_position_invalid: False\n    local_position_invalid_relaxed: False\n    local_velocity_invalid: False\n    global_position_invalid: False\n    global_position_invalid_relaxed: False\n    auto_mission_missing: True\n    offboard_control_signal_lost: False\n    home_position_invalid: False\n    manual_control_signal_lost: True\n    gcs_connection_lost: False\n    battery_warning: 0\n    battery_low_remaining_time: False\n    battery_unhealthy: False\n    geofence_breached: False\n    mission_failure: False\n    vtol_fixed_wing_system_failure: False\n    wind_limit_exceeded: False\n    flight_time_limit_exceeded: False\n    position_accuracy_low: False\n    navigator_failure: False\n    fd_critical_failure: False\n    fd_esc_arming_failure: False\n    fd_imbalanced_prop: False\n    fd_motor_failure: False\n\n",
+  "t_unix": 1790675386.7137687
+ },
+ {
+  "module": "listener",
+  "args": [
+   "vehicle_status",
+   "-n",
+   "1"
+  ],
+  "returncode": 0,
+  "combined_output": "\nTOPIC: vehicle_status\n vehicle_status\n    timestamp: 88674303518 (0.151856 seconds ago)\n    armed_time: 88632308349\n    takeoff_time: 88634151239\n    nav_state_timestamp: 88652025318\n    valid_nav_states_mask: 2147411327\n    can_set_nav_states_mask: 8308095\n    failure_detector_status: 0\n    arming_state: 2\n    latest_arming_reason: 4\n    latest_disarming_reason: 0\n    nav_state_user_intention: 14\n    nav_state: 14\n    executor_in_charge: 0\n    hil_state: 1\n    vehicle_type: 1\n    failsafe: False\n    failsafe_and_user_took_over: False\n    failsafe_defer_state: 0\n    gcs_connection_lost: False\n    gcs_connection_lost_counter: 0\n    high_latency_data_link_lost: False\n    is_vtol: False\n    is_vtol_tailsitter: False\n    in_transition_mode: False\n    in_transition_to_fw: False\n    system_type: 2\n    system_id: 1\n    component_id: 1\n    safety_button_available: True\n    safety_off: True\n    power_input_valid: True\n    usb_connected: False\n    open_drone_id_system_present: False\n    open_drone_id_system_healthy: False\n    parachute_system_present: False\n    parachute_system_healthy: False\n    rc_calibration_in_progress: False\n    calibration_enabled: False\n    pre_flight_checks_pass: True\n\n",
+  "t_unix": 1790675386.7584395
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Armed\nINFO  [commander] navigation mode: Offboard\nINFO  [commander] user intended navigation mode: Offboard\nINFO  [commander] in failsafe: no\ncommander: cycle: 4213 events, 610332us elapsed, 144.87us avg, min 80us max 1828us 72.013us rms\ncommander: preflight check: 423 events, 75737us elapsed, 179.05us avg, min 121us max 665us 47.183us rms\n",
+  "t_unix": 1790675388.3061054
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Armed\nINFO  [commander] navigation mode: Offboard\nINFO  [commander] user intended navigation mode: Offboard\nINFO  [commander] in failsafe: no\ncommander: cycle: 4363 events, 631668us elapsed, 144.78us avg, min 80us max 1828us 71.760us rms\ncommander: preflight check: 438 events, 78281us elapsed, 178.72us avg, min 121us max 665us 46.499us rms\n",
+  "t_unix": 1790675389.8554857
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Armed\nINFO  [commander] navigation mode: Offboard\nINFO  [commander] user intended navigation mode: Offboard\nINFO  [commander] in failsafe: no\ncommander: cycle: 4512 events, 652715us elapsed, 144.66us avg, min 80us max 1828us 71.339us rms\ncommander: preflight check: 453 events, 80846us elapsed, 178.47us avg, min 121us max 665us 46.001us rms\n",
+  "t_unix": 1790675391.4007058
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Armed\nINFO  [commander] navigation mode: Offboard\nINFO  [commander] user intended navigation mode: Offboard\nINFO  [commander] in failsafe: no\ncommander: cycle: 4661 events, 674065us elapsed, 144.62us avg, min 80us max 1828us 71.031us rms\ncommander: preflight check: 468 events, 83350us elapsed, 178.10us avg, min 121us max 665us 45.395us rms\n",
+  "t_unix": 1790675392.9486206
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Armed\nINFO  [commander] navigation mode: Offboard\nINFO  [commander] user intended navigation mode: Offboard\nINFO  [commander] in failsafe: no\ncommander: cycle: 4811 events, 696016us elapsed, 144.67us avg, min 80us max 1828us 71.457us rms\ncommander: preflight check: 483 events, 86579us elapsed, 179.25us avg, min 121us max 665us 47.973us rms\n",
+  "t_unix": 1790675394.4934843
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Armed\nINFO  [commander] navigation mode: Offboard\nINFO  [commander] user intended navigation mode: Offboard\nINFO  [commander] in failsafe: no\ncommander: cycle: 4960 events, 717438us elapsed, 144.64us avg, min 80us max 1828us 71.494us rms\ncommander: preflight check: 498 events, 89705us elapsed, 180.13us avg, min 121us max 665us 49.566us rms\n",
+  "t_unix": 1790675396.0379133
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Armed\nINFO  [commander] navigation mode: Offboard\nINFO  [commander] user intended navigation mode: Offboard\nINFO  [commander] in failsafe: no\ncommander: cycle: 5110 events, 738891us elapsed, 144.60us avg, min 80us max 1828us 71.409us rms\ncommander: preflight check: 513 events, 92350us elapsed, 180.02us avg, min 121us max 665us 48.975us rms\n",
+  "t_unix": 1790675397.5863662
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Armed\nINFO  [commander] navigation mode: Offboard\nINFO  [commander] user intended navigation mode: Offboard\nINFO  [commander] in failsafe: no\ncommander: cycle: 5115 events, 739471us elapsed, 144.57us avg, min 80us max 1828us 71.384us rms\ncommander: preflight check: 513 events, 92350us elapsed, 180.02us avg, min 121us max 665us 48.975us rms\n",
+  "t_unix": 1790675397.6435943
+ },
+ {
+  "module": "commander",
+  "args": [
+   "check"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Preflight check: OK\n",
+  "t_unix": 1790675397.6922278
+ },
+ {
+  "module": "ekf2",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [ekf2] available instances: 1\nINFO  [ekf2] 0: ACC: 1310988, GYRO: 1310988, MAG: 197388, unhealthy, test ratio: 0.0147421 (0.00000) *\n\nekf2:0 EKF dt: 0.0424s, attitude: 1, local position: 1, global position: 1\nekf2: EKF update: 1286 events, 365971us elapsed, 284.58us avg, min 178us max 1555us 77.783us rms\nekf2: IMU message missed: 0 events\n",
+  "t_unix": 1790675397.7389364
+ },
+ {
+  "module": "listener",
+  "args": [
+   "failsafe_flags",
+   "-n",
+   "1"
+  ],
+  "returncode": 0,
+  "combined_output": "\nTOPIC: failsafe_flags\n failsafe_flags\n    timestamp: 88685068670 (0.419815 seconds ago)\n    mode_req_angular_velocity: 8312190\n    mode_req_attitude: 8311166\n    mode_req_local_alt: 8257918\n    mode_req_local_position: 7995448\n    mode_req_local_position_relaxed: 262212\n    mode_req_global_position: 56\n    mode_req_global_position_relaxed: 0\n    mode_req_mission: 8\n    mode_req_offboard_signal: 16384\n    mode_req_home_position: 32\n    mode_req_wind_and_flight_time_compliance: 2621464\n    mode_req_prevent_arming: 3944480\n    mode_req_manual_control: 34119\n    mode_req_other: 2139095040\n    angular_velocity_invalid: False\n    attitude_invalid: False\n    local_altitude_invalid: False\n    local_position_invalid: False\n    local_position_invalid_relaxed: False\n    local_velocity_invalid: False\n    global_position_invalid: False\n    global_position_invalid_relaxed: False\n    auto_mission_missing: True\n    offboard_control_signal_lost: False\n    home_position_invalid: False\n    manual_control_signal_lost: True\n    gcs_connection_lost: False\n    battery_warning: 0\n    battery_low_remaining_time: False\n    battery_unhealthy: False\n    geofence_breached: False\n    mission_failure: False\n    vtol_fixed_wing_system_failure: False\n    wind_limit_exceeded: False\n    flight_time_limit_exceeded: False\n    position_accuracy_low: False\n    navigator_failure: False\n    fd_critical_failure: False\n    fd_esc_arming_failure: False\n    fd_imbalanced_prop: False\n    fd_motor_failure: False\n\n",
+  "t_unix": 1790675397.7970257
+ },
+ {
+  "module": "listener",
+  "args": [
+   "vehicle_status",
+   "-n",
+   "1"
+  ],
+  "returncode": 0,
+  "combined_output": "\nTOPIC: vehicle_status\n vehicle_status\n    timestamp: 88685391319 (0.159904 seconds ago)\n    armed_time: 88632308349\n    takeoff_time: 88634151239\n    nav_state_timestamp: 88652025318\n    valid_nav_states_mask: 2147411327\n    can_set_nav_states_mask: 8308095\n    failure_detector_status: 0\n    arming_state: 2\n    latest_arming_reason: 4\n    latest_disarming_reason: 0\n    nav_state_user_intention: 14\n    nav_state: 14\n    executor_in_charge: 0\n    hil_state: 1\n    vehicle_type: 1\n    failsafe: False\n    failsafe_and_user_took_over: False\n    failsafe_defer_state: 0\n    gcs_connection_lost: False\n    gcs_connection_lost_counter: 0\n    high_latency_data_link_lost: False\n    is_vtol: False\n    is_vtol_tailsitter: False\n    in_transition_mode: False\n    in_transition_to_fw: False\n    system_type: 2\n    system_id: 1\n    component_id: 1\n    safety_button_available: True\n    safety_off: True\n    power_input_valid: True\n    usb_connected: False\n    open_drone_id_system_present: False\n    open_drone_id_system_healthy: False\n    parachute_system_present: False\n    parachute_system_healthy: False\n    rc_calibration_in_progress: False\n    calibration_enabled: False\n    pre_flight_checks_pass: True\n\n",
+  "t_unix": 1790675397.8573809
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Armed\nINFO  [commander] navigation mode: Offboard\nINFO  [commander] user intended navigation mode: Offboard\nINFO  [commander] in failsafe: no\ncommander: cycle: 5284 events, 764916us elapsed, 144.76us avg, min 80us max 1828us 72.368us rms\ncommander: preflight check: 530 events, 95453us elapsed, 180.10us avg, min 121us max 665us 48.573us rms\n",
+  "t_unix": 1790675399.4033449
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Armed\nINFO  [commander] navigation mode: Offboard\nINFO  [commander] user intended navigation mode: Offboard\nINFO  [commander] in failsafe: no\ncommander: cycle: 5433 events, 786342us elapsed, 144.73us avg, min 73us max 1828us 72.471us rms\ncommander: preflight check: 545 events, 98397us elapsed, 180.54us avg, min 121us max 665us 49.441us rms\n",
+  "t_unix": 1790675400.9484813
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Armed\nINFO  [commander] navigation mode: Offboard\nINFO  [commander] user intended navigation mode: Offboard\nINFO  [commander] in failsafe: no\ncommander: cycle: 5583 events, 807399us elapsed, 144.62us avg, min 73us max 1828us 72.159us rms\ncommander: preflight check: 560 events, 101085us elapsed, 180.51us avg, min 121us max 665us 49.013us rms\n",
+  "t_unix": 1790675402.5004115
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Armed\nINFO  [commander] navigation mode: Offboard\nINFO  [commander] user intended navigation mode: Offboard\nINFO  [commander] in failsafe: no\ncommander: cycle: 5733 events, 828335us elapsed, 144.49us avg, min 61us max 1828us 71.835us rms\ncommander: preflight check: 575 events, 103671us elapsed, 180.30us avg, min 121us max 665us 48.443us rms\n",
+  "t_unix": 1790675404.049033
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Armed\nINFO  [commander] navigation mode: Offboard\nINFO  [commander] user intended navigation mode: Offboard\nINFO  [commander] in failsafe: no\ncommander: cycle: 5882 events, 849466us elapsed, 144.42us avg, min 61us max 1828us 71.744us rms\ncommander: preflight check: 590 events, 106642us elapsed, 180.75us avg, min 121us max 665us 50.390us rms\n",
+  "t_unix": 1790675405.5988529
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Armed\nINFO  [commander] navigation mode: Offboard\nINFO  [commander] user intended navigation mode: Offboard\nINFO  [commander] in failsafe: no\ncommander: cycle: 6031 events, 870406us elapsed, 144.32us avg, min 61us max 1828us 71.419us rms\ncommander: preflight check: 605 events, 109296us elapsed, 180.65us avg, min 121us max 665us 50.029us rms\n",
+  "t_unix": 1790675407.1428776
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Armed\nINFO  [commander] navigation mode: Offboard\nINFO  [commander] user intended navigation mode: Offboard\nINFO  [commander] in failsafe: no\ncommander: cycle: 6180 events, 891369us elapsed, 144.23us avg, min 61us max 1828us 71.311us rms\ncommander: preflight check: 620 events, 112063us elapsed, 180.75us avg, min 121us max 665us 50.331us rms\n",
+  "t_unix": 1790675408.695234
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Armed\nINFO  [commander] navigation mode: Offboard\nINFO  [commander] user intended navigation mode: Offboard\nINFO  [commander] in failsafe: no\ncommander: cycle: 6186 events, 892209us elapsed, 144.23us avg, min 61us max 1828us 71.279us rms\ncommander: preflight check: 620 events, 112063us elapsed, 180.75us avg, min 121us max 665us 50.331us rms\n",
+  "t_unix": 1790675408.7459087
+ },
+ {
+  "module": "commander",
+  "args": [
+   "check"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Preflight check: OK\n",
+  "t_unix": 1790675408.787209
+ },
+ {
+  "module": "ekf2",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [ekf2] available instances: 1\nINFO  [ekf2] 0: ACC: 1310988, GYRO: 1310988, MAG: 197388, healthy, test ratio: 0.0068854 (0.00000) *\n\nekf2:0 EKF dt: 0.0418s, attitude: 1, local position: 1, global position: 1\nekf2: EKF update: 1548 events, 439809us elapsed, 284.11us avg, min 178us max 1555us 75.291us rms\nekf2: IMU message missed: 0 events\n",
+  "t_unix": 1790675408.8372948
+ },
+ {
+  "module": "listener",
+  "args": [
+   "failsafe_flags",
+   "-n",
+   "1"
+  ],
+  "returncode": 0,
+  "combined_output": "\nTOPIC: failsafe_flags\n failsafe_flags\n    timestamp: 88696477048 (0.106649 seconds ago)\n    mode_req_angular_velocity: 8312190\n    mode_req_attitude: 8311166\n    mode_req_local_alt: 8257918\n    mode_req_local_position: 7995448\n    mode_req_local_position_relaxed: 262212\n    mode_req_global_position: 56\n    mode_req_global_position_relaxed: 0\n    mode_req_mission: 8\n    mode_req_offboard_signal: 16384\n    mode_req_home_position: 32\n    mode_req_wind_and_flight_time_compliance: 2621464\n    mode_req_prevent_arming: 3944480\n    mode_req_manual_control: 34119\n    mode_req_other: 2139095040\n    angular_velocity_invalid: False\n    attitude_invalid: False\n    local_altitude_invalid: False\n    local_position_invalid: False\n    local_position_invalid_relaxed: False\n    local_velocity_invalid: False\n    global_position_invalid: False\n    global_position_invalid_relaxed: False\n    auto_mission_missing: True\n    offboard_control_signal_lost: False\n    home_position_invalid: False\n    manual_control_signal_lost: True\n    gcs_connection_lost: False\n    battery_warning: 0\n    battery_low_remaining_time: False\n    battery_unhealthy: False\n    geofence_breached: False\n    mission_failure: False\n    vtol_fixed_wing_system_failure: False\n    wind_limit_exceeded: False\n    flight_time_limit_exceeded: False\n    position_accuracy_low: False\n    navigator_failure: False\n    fd_critical_failure: False\n    fd_esc_arming_failure: False\n    fd_imbalanced_prop: False\n    fd_motor_failure: False\n\n",
+  "t_unix": 1790675408.8918405
+ },
+ {
+  "module": "listener",
+  "args": [
+   "vehicle_status",
+   "-n",
+   "1"
+  ],
+  "returncode": 0,
+  "combined_output": "\nTOPIC: vehicle_status\n vehicle_status\n    timestamp: 88696487615 (0.147578 seconds ago)\n    armed_time: 88632308349\n    takeoff_time: 88634151239\n    nav_state_timestamp: 88652025318\n    valid_nav_states_mask: 2147411327\n    can_set_nav_states_mask: 8308095\n    failure_detector_status: 0\n    arming_state: 2\n    latest_arming_reason: 4\n    latest_disarming_reason: 0\n    nav_state_user_intention: 14\n    nav_state: 14\n    executor_in_charge: 0\n    hil_state: 1\n    vehicle_type: 1\n    failsafe: False\n    failsafe_and_user_took_over: False\n    failsafe_defer_state: 0\n    gcs_connection_lost: False\n    gcs_connection_lost_counter: 0\n    high_latency_data_link_lost: False\n    is_vtol: False\n    is_vtol_tailsitter: False\n    in_transition_mode: False\n    in_transition_to_fw: False\n    system_type: 2\n    system_id: 1\n    component_id: 1\n    safety_button_available: True\n    safety_off: True\n    power_input_valid: True\n    usb_connected: False\n    open_drone_id_system_present: False\n    open_drone_id_system_healthy: False\n    parachute_system_present: False\n    parachute_system_healthy: False\n    rc_calibration_in_progress: False\n    calibration_enabled: False\n    pre_flight_checks_pass: True\n\n",
+  "t_unix": 1790675408.937617
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Armed\nINFO  [commander] navigation mode: Land\nINFO  [commander] user intended navigation mode: Land\nINFO  [commander] in failsafe: no\ncommander: cycle: 6356 events, 917384us elapsed, 144.33us avg, min 5us max 1828us 71.390us rms\ncommander: preflight check: 638 events, 115077us elapsed, 180.37us avg, min 121us max 665us 49.722us rms\n",
+  "t_unix": 1790675410.4925878
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Armed\nINFO  [commander] navigation mode: Land\nINFO  [commander] user intended navigation mode: Land\nINFO  [commander] in failsafe: no\ncommander: cycle: 6506 events, 938447us elapsed, 144.24us avg, min 5us max 1828us 71.040us rms\ncommander: preflight check: 653 events, 117651us elapsed, 180.17us avg, min 121us max 665us 49.244us rms\n",
+  "t_unix": 1790675412.0425532
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Armed\nINFO  [commander] navigation mode: Land\nINFO  [commander] user intended navigation mode: Land\nINFO  [commander] in failsafe: no\ncommander: cycle: 6655 events, 959591us elapsed, 144.19us avg, min 5us max 1828us 70.761us rms\ncommander: preflight check: 668 events, 120287us elapsed, 180.07us avg, min 121us max 665us 48.793us rms\n",
+  "t_unix": 1790675413.5930066
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Armed\nINFO  [commander] navigation mode: Land\nINFO  [commander] user intended navigation mode: Land\nINFO  [commander] in failsafe: no\ncommander: cycle: 6805 events, 980618us elapsed, 144.10us avg, min 5us max 1828us 70.598us rms\ncommander: preflight check: 683 events, 123061us elapsed, 180.18us avg, min 121us max 665us 49.168us rms\n",
+  "t_unix": 1790675415.1463099
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Armed\nINFO  [commander] navigation mode: Land\nINFO  [commander] user intended navigation mode: Land\nINFO  [commander] in failsafe: no\ncommander: cycle: 6955 events, 1001764us elapsed, 144.04us avg, min 5us max 1828us 70.330us rms\ncommander: preflight check: 698 events, 125557us elapsed, 179.88us avg, min 121us max 665us 48.712us rms\n",
+  "t_unix": 1790675416.6897008
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Armed\nINFO  [commander] navigation mode: Land\nINFO  [commander] user intended navigation mode: Land\nINFO  [commander] in failsafe: no\ncommander: cycle: 7105 events, 1024018us elapsed, 144.13us avg, min 5us max 1828us 70.337us rms\ncommander: preflight check: 713 events, 128226us elapsed, 179.84us avg, min 121us max 665us 48.310us rms\n",
+  "t_unix": 1790675418.252327
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Disarmed\nINFO  [commander] navigation mode: Offboard\nINFO  [commander] user intended navigation mode: Offboard\nINFO  [commander] in failsafe: no\ncommander: cycle: 7255 events, 1046215us elapsed, 144.21us avg, min 5us max 1828us 70.722us rms\ncommander: preflight check: 728 events, 131116us elapsed, 180.10us avg, min 121us max 665us 48.123us rms\n",
+  "t_unix": 1790675419.8016365
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Disarmed\nINFO  [commander] navigation mode: Offboard\nINFO  [commander] user intended navigation mode: Offboard\nINFO  [commander] in failsafe: no\ncommander: cycle: 7259 events, 1046910us elapsed, 144.22us avg, min 5us max 1828us 70.728us rms\ncommander: preflight check: 729 events, 131296us elapsed, 180.10us avg, min 121us max 665us 48.090us rms\n",
+  "t_unix": 1790675419.8500516
+ },
+ {
+  "module": "commander",
+  "args": [
+   "check"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Preflight check: FAILED\n",
+  "t_unix": 1790675419.9092996
+ },
+ {
+  "module": "ekf2",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [ekf2] available instances: 1\nINFO  [ekf2] 0: ACC: 1310988, GYRO: 1310988, MAG: 197388, healthy, test ratio: 0.0573307 (0.00000) *\n\nekf2:0 EKF dt: 0.0403s, attitude: 1, local position: 1, global position: 1\nekf2: EKF update: 1824 events, 517974us elapsed, 283.98us avg, min 168us max 1555us 75.320us rms\nekf2: IMU message missed: 0 events\n",
+  "t_unix": 1790675419.9620578
+ },
+ {
+  "module": "listener",
+  "args": [
+   "failsafe_flags",
+   "-n",
+   "1"
+  ],
+  "returncode": 0,
+  "combined_output": "\nTOPIC: failsafe_flags\n failsafe_flags\n    timestamp: 88707199696 (0.513035 seconds ago)\n    mode_req_angular_velocity: 8312190\n    mode_req_attitude: 8311166\n    mode_req_local_alt: 8257918\n    mode_req_local_position: 7995448\n    mode_req_local_position_relaxed: 262212\n    mode_req_global_position: 56\n    mode_req_global_position_relaxed: 0\n    mode_req_mission: 8\n    mode_req_offboard_signal: 16384\n    mode_req_home_position: 32\n    mode_req_wind_and_flight_time_compliance: 2621464\n    mode_req_prevent_arming: 3944480\n    mode_req_manual_control: 34119\n    mode_req_other: 2139095040\n    angular_velocity_invalid: False\n    attitude_invalid: False\n    local_altitude_invalid: False\n    local_position_invalid: False\n    local_position_invalid_relaxed: False\n    local_velocity_invalid: False\n    global_position_invalid: False\n    global_position_invalid_relaxed: False\n    auto_mission_missing: True\n    offboard_control_signal_lost: True\n    home_position_invalid: False\n    manual_control_signal_lost: True\n    gcs_connection_lost: False\n    battery_warning: 0\n    battery_low_remaining_time: False\n    battery_unhealthy: False\n    geofence_breached: False\n    mission_failure: False\n    vtol_fixed_wing_system_failure: False\n    wind_limit_exceeded: False\n    flight_time_limit_exceeded: False\n    position_accuracy_low: False\n    navigator_failure: False\n    fd_critical_failure: False\n    fd_esc_arming_failure: False\n    fd_imbalanced_prop: False\n    fd_motor_failure: False\n\n",
+  "t_unix": 1790675420.0182464
+ },
+ {
+  "module": "listener",
+  "args": [
+   "vehicle_status",
+   "-n",
+   "1"
+  ],
+  "returncode": 0,
+  "combined_output": "\nTOPIC: vehicle_status\n vehicle_status\n    timestamp: 88707616475 (0.153181 seconds ago)\n    armed_time: 0\n    takeoff_time: 0\n    nav_state_timestamp: 88706681517\n    valid_nav_states_mask: 2147411327\n    can_set_nav_states_mask: 8308095\n    failure_detector_status: 0\n    arming_state: 1\n    latest_arming_reason: 4\n    latest_disarming_reason: 6\n    nav_state_user_intention: 14\n    nav_state: 14\n    executor_in_charge: 0\n    hil_state: 1\n    vehicle_type: 1\n    failsafe: False\n    failsafe_and_user_took_over: False\n    failsafe_defer_state: 0\n    gcs_connection_lost: False\n    gcs_connection_lost_counter: 0\n    high_latency_data_link_lost: False\n    is_vtol: False\n    is_vtol_tailsitter: False\n    in_transition_mode: False\n    in_transition_to_fw: False\n    system_type: 2\n    system_id: 1\n    component_id: 1\n    safety_button_available: True\n    safety_off: True\n    power_input_valid: True\n    usb_connected: False\n    open_drone_id_system_present: False\n    open_drone_id_system_healthy: False\n    parachute_system_present: False\n    parachute_system_healthy: False\n    rc_calibration_in_progress: False\n    calibration_enabled: False\n    pre_flight_checks_pass: False\n\n",
+  "t_unix": 1790675420.0723782
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Disarmed\nINFO  [commander] navigation mode: Offboard\nINFO  [commander] user intended navigation mode: Offboard\nINFO  [commander] in failsafe: no\ncommander: cycle: 7430 events, 1070592us elapsed, 144.09us avg, min 5us max 1828us 71.121us rms\ncommander: preflight check: 746 events, 135152us elapsed, 181.17us avg, min 121us max 665us 50.268us rms\n",
+  "t_unix": 1790675421.6197205
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Disarmed\nINFO  [commander] navigation mode: Offboard\nINFO  [commander] user intended navigation mode: Offboard\nINFO  [commander] in failsafe: no\ncommander: cycle: 7501 events, 1079760us elapsed, 143.95us avg, min 5us max 1828us 71.401us rms\ncommander: preflight check: 753 events, 136924us elapsed, 181.84us avg, min 121us max 688us 53.380us rms\n",
+  "t_unix": 1790675422.3607054
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Disarmed\nINFO  [commander] navigation mode: Offboard\nINFO  [commander] user intended navigation mode: Offboard\nINFO  [commander] in failsafe: no\ncommander: cycle: 7503 events, 1079873us elapsed, 143.93us avg, min 5us max 1828us 71.406us rms\ncommander: preflight check: 753 events, 136924us elapsed, 181.84us avg, min 121us max 688us 53.380us rms\n",
+  "t_unix": 1790675422.3811162
+ },
+ {
+  "module": "listener",
+  "args": [
+   "vehicle_status",
+   "-n",
+   "1"
+  ],
+  "returncode": 0,
+  "combined_output": "\nTOPIC: vehicle_status\n vehicle_status\n    timestamp: 88709632330 (0.468203 seconds ago)\n    armed_time: 0\n    takeoff_time: 0\n    nav_state_timestamp: 88706681517\n    valid_nav_states_mask: 2147411327\n    can_set_nav_states_mask: 8308095\n    failure_detector_status: 0\n    arming_state: 1\n    latest_arming_reason: 4\n    latest_disarming_reason: 6\n    nav_state_user_intention: 14\n    nav_state: 14\n    executor_in_charge: 0\n    hil_state: 1\n    vehicle_type: 1\n    failsafe: False\n    failsafe_and_user_took_over: False\n    failsafe_defer_state: 0\n    gcs_connection_lost: False\n    gcs_connection_lost_counter: 0\n    high_latency_data_link_lost: False\n    is_vtol: False\n    is_vtol_tailsitter: False\n    in_transition_mode: False\n    in_transition_to_fw: False\n    system_type: 2\n    system_id: 1\n    component_id: 1\n    safety_button_available: True\n    safety_off: True\n    power_input_valid: True\n    usb_connected: False\n    open_drone_id_system_present: False\n    open_drone_id_system_healthy: False\n    parachute_system_present: False\n    parachute_system_healthy: False\n    rc_calibration_in_progress: False\n    calibration_enabled: False\n    pre_flight_checks_pass: False\n\n",
+  "t_unix": 1790675422.3974743
+ },
+ {
+  "module": "listener",
+  "args": [
+   "actuator_armed",
+   "-n",
+   "1"
+  ],
+  "returncode": 0,
+  "combined_output": "\nTOPIC: actuator_armed\n actuator_armed\n    timestamp: 88709632315 (0.483554 seconds ago)\n    armed: False\n    prearmed: False\n    ready_to_arm: False\n    lockdown: False\n    kill: False\n    termination: False\n    in_esc_calibration_mode: False\n\n",
+  "t_unix": 1790675422.4133797
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Disarmed\nINFO  [commander] navigation mode: Offboard\nINFO  [commander] user intended navigation mode: Offboard\nINFO  [commander] in failsafe: no\ncommander: cycle: 7558 events, 1081548us elapsed, 143.10us avg, min 5us max 1828us 71.829us rms\ncommander: preflight check: 759 events, 137302us elapsed, 180.90us avg, min 47us max 688us 54.213us rms\n",
+  "t_unix": 1790675422.9333112
+ },
+ {
+  "module": "commander",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Disarmed\nINFO  [commander] navigation mode: Offboard\nINFO  [commander] user intended navigation mode: Offboard\nINFO  [commander] in failsafe: no\ncommander: cycle: 7559 events, 1081605us elapsed, 143.09us avg, min 5us max 1828us 71.831us rms\ncommander: preflight check: 759 events, 137302us elapsed, 180.90us avg, min 47us max 688us 54.213us rms\n",
+  "t_unix": 1790675422.949607
+ },
+ {
+  "module": "commander",
+  "args": [
+   "check"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [commander] Preflight check: FAILED\n",
+  "t_unix": 1790675422.9631357
+ },
+ {
+  "module": "ekf2",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [ekf2] available instances: 1\nINFO  [ekf2] 0: ACC: 1310988, GYRO: 1310988, MAG: 197388, unhealthy, test ratio: 0.0504140 (0.00000) *\n\nekf2:0 EKF dt: 0.0403s, attitude: 1, local position: 1, global position: 1\nekf2: EKF update: 1837 events, 521717us elapsed, 284.00us avg, min 168us max 1555us 75.161us rms\nekf2: IMU message missed: 0 events\nWARN  [health_and_arming_checks] Preflight Fail: No valid data from Accel 0\nWARN  [health_and_arming_checks] Preflight Fail: No valid data from Baro 0\nWARN  [health_and_arming_checks] Preflight Fail: No valid data from Gyro 0\nWARN  [health_and_arming_checks] Preflight Fail: No valid data from Compass 0\n",
+  "t_unix": 1790675422.9766543
+ },
+ {
+  "module": "listener",
+  "args": [
+   "failsafe_flags",
+   "-n",
+   "1"
+  ],
+  "returncode": 0,
+  "combined_output": "\nTOPIC: failsafe_flags\n failsafe_flags\n    timestamp: 88710504763 (0.191672 seconds ago)\n    mode_req_angular_velocity: 8312190\n    mode_req_attitude: 8311166\n    mode_req_local_alt: 8257918\n    mode_req_local_position: 7995448\n    mode_req_local_position_relaxed: 262212\n    mode_req_global_position: 56\n    mode_req_global_position_relaxed: 0\n    mode_req_mission: 8\n    mode_req_offboard_signal: 16384\n    mode_req_home_position: 32\n    mode_req_wind_and_flight_time_compliance: 2621464\n    mode_req_prevent_arming: 3944480\n    mode_req_manual_control: 34119\n    mode_req_other: 2139095040\n    angular_velocity_invalid: True\n    attitude_invalid: True\n    local_altitude_invalid: True\n    local_position_invalid: True\n    local_position_invalid_relaxed: True\n    local_velocity_invalid: True\n    global_position_invalid: True\n    global_position_invalid_relaxed: True\n    auto_mission_missing: True\n    offboard_control_signal_lost: True\n    home_position_invalid: False\n    manual_control_signal_lost: True\n    gcs_connection_lost: False\n    battery_warning: 0\n    battery_low_remaining_time: False\n    battery_unhealthy: False\n    geofence_breached: False\n    mission_failure: False\n    vtol_fixed_wing_system_failure: False\n    wind_limit_exceeded: False\n    flight_time_limit_exceeded: False\n    position_accuracy_low: False\n    navigator_failure: False\n    fd_critical_failure: False\n    fd_esc_arming_failure: False\n    fd_imbalanced_prop: False\n    fd_motor_failure: False\n\n",
+  "t_unix": 1790675422.9937446
+ },
+ {
+  "module": "listener",
+  "args": [
+   "vehicle_status",
+   "-n",
+   "1"
+  ],
+  "returncode": 0,
+  "combined_output": "\nTOPIC: vehicle_status\n vehicle_status\n    timestamp: 88710677141 (0.033982 seconds ago)\n    armed_time: 0\n    takeoff_time: 0\n    nav_state_timestamp: 88706681517\n    valid_nav_states_mask: 2147411327\n    can_set_nav_states_mask: 8308095\n    failure_detector_status: 0\n    arming_state: 1\n    latest_arming_reason: 4\n    latest_disarming_reason: 6\n    nav_state_user_intention: 14\n    nav_state: 14\n    executor_in_charge: 0\n    hil_state: 1\n    vehicle_type: 1\n    failsafe: False\n    failsafe_and_user_took_over: False\n    failsafe_defer_state: 0\n    gcs_connection_lost: False\n    gcs_connection_lost_counter: 0\n    high_latency_data_link_lost: False\n    is_vtol: False\n    is_vtol_tailsitter: False\n    in_transition_mode: False\n    in_transition_to_fw: False\n    system_type: 2\n    system_id: 1\n    component_id: 1\n    safety_button_available: True\n    safety_off: True\n    power_input_valid: True\n    usb_connected: False\n    open_drone_id_system_present: False\n    open_drone_id_system_healthy: False\n    parachute_system_present: False\n    parachute_system_healthy: False\n    rc_calibration_in_progress: False\n    calibration_enabled: False\n    pre_flight_checks_pass: False\n\n",
+  "t_unix": 1790675423.0076165
+ },
+ {
+  "module": "logger",
+  "args": [
+   "status"
+  ],
+  "returncode": 0,
+  "combined_output": "INFO  [logger] Running in mode: all\nINFO  [logger] Number of subscriptions: 121 (3872 bytes)\nINFO  [logger] Not logging\n",
+  "t_unix": 1790675423.0237074
+ },
+ {
+  "module": "shutdown",
+  "args": [],
+  "returncode": 255,
+  "combined_output": "Exiting NOW.\n",
+  "t_unix": 1790675423.0411084
+ }
+]

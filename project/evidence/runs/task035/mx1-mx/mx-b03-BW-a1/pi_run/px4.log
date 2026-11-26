@@ -1,0 +1,138 @@
+INFO  [px4] instance: 28
+INFO  [px4] working directory seems to be rootfs, no symlinks needed
+
+______  __   __    ___ 
+| ___ \ \ \ / /   /   |
+| |_/ /  \ V /   / /| |
+|  __/   /   \  / /_| |
+| |     / /^\ \ \___  |
+\_|     \/   \/     |_/
+
+px4 starting.
+
+INFO  [px4] startup script: /bin/sh /home/user1/px4-build/task028-runs/task035-mx-mx-b03-BW-a1-20260929T095500Z/startup.sh 2
+INFO  [param] selected parameter default file /home/user1/px4-build/task028-runs/task035-mx-mx-b03-BW-a1-20260929T095500Z/ee
+  SYS_AUTOSTART: curr: 0 -> new: 1001
+  SYS_HITL: curr: 0 -> new: 1
+  EKF2_MULTI_IMU: curr: 0 -> new: 1
+  EKF2_PREDICT_US: curr: 10000 -> new: 40000
+  IMU_GYRO_RATEMAX: curr: 400 -> new: 800
+  SENS_IMU_MODE: curr: 1 -> new: 0
+  THR_MDL_FAC: curr: 0.0000 -> new: 1.0000
+  COM_OBL_RC_ACT: curr: 0 -> new: 4
+HW arch: SCUMAKER_PILOTPI
+PX4 git-hash: d6f12ad1c4f70ad3230afd7d86e971421e02fef4
+PX4 version: Release 1.17.0 (17891583)
+OS: Linux
+OS version: Release 5.15.0 (84869375)
+Build datetime: Sep 28 2026 22:10:57
+Build uri: localhost
+Build variant: arm64
+Toolchain: GNU GCC, 11.4.0
+PX4GUID: 100449495052303030443030303030303030
+UNKNOWN MCU
+/home/user1/px4-build/task028-runs/task035-mx-mx-b03-BW-a1-20260929T095500Z/startup.sh: 91: /home/user1/px4-build/task028-runs/task035-mx-mx-b03-BW-a1-20260929T095500Z/etc/init.d/rcS: mft: not found
+ERROR [bsondump] open '/home/user1/px4-build/task028-runs/task035-mx-mx-b03-BW-a1-20260929T095500Z/eeprom/no_caldata.bson' f
+New /home/user1/px4-build/task028-runs/task035-mx-mx-b03-BW-a1-20260929T095500Z/eeprom/no_caldata.bson size is:
+ERROR [bsondump] open '/home/user1/px4-build/task028-runs/task035-mx-mx-b03-BW-a1-20260929T095500Z/eeprom/no_caldata.bson' f
+/home/user1/px4-build/task028-runs/task035-mx-mx-b03-BW-a1-20260929T095500Z/startup.sh: 143: /home/user1/px4-build/task028-runs/task035-mx-mx-b03-BW-a1-20260929T095500Z/etc/init.d/rcS: mft: not found
+INFO  [param] selected parameter default file /home/user1/px4-build/task028-runs/task035-mx-mx-b03-BW-a1-20260929T095500Z/ee
+INFO  [param] importing from '/home/user1/px4-build/task028-runs/task035-mx-mx-b03-BW-a1-20260929T095500Z/eeprom/params.bson
+INFO  [parameters] BSON document size 161 bytes, decoded 161 bytes (INT32:7, FLOAT:1)
+/home/user1/px4-build/task028-runs/task035-mx-mx-b03-BW-a1-20260929T095500Z/startup.sh: 186: /home/user1/px4-build/task028-runs/task035-mx-mx-b03-BW-a1-20260929T095500Z/etc/init.d/rcS: mft: not found
+Board defaults: /home/user1/px4-build/task028-runs/task035-mx-mx-b03-BW-a1-20260929T095500Z/etc/init.d/rc.board_defaults
+Loading airframe: /home/user1/px4-build/task028-runs/task035-mx-mx-b03-BW-a1-20260929T095500Z/etc/init.d/airframes/1001_rc_quad_x.hil
+ERROR [param] Parameter UAVCAN_ENABLE not found.
+/home/user1/px4-build/task028-runs/task035-mx-mx-b03-BW-a1-20260929T095500Z/startup.sh: 268: /home/user1/px4-build/task028-runs/task035-mx-mx-b03-BW-a1-20260929T095500Z/etc/init.d/rcS: tone_alarm: not found
+INFO  [dataman] dataman file set to: /home/user1/px4-build/task028-runs/task035-mx-mx-b03-BW-a1-20260929T095500Z/storage/dat
+INFO  [dataman] data manager file '/home/user1/px4-build/task028-runs/task035-mx-mx-b03-BW-a1-20260929T095500Z/storage/datam
+/home/user1/px4-build/task028-runs/task035-mx-mx-b03-BW-a1-20260929T095500Z/startup.sh: 306: /home/user1/px4-build/task028-runs/task035-mx-mx-b03-BW-a1-20260929T095500Z/etc/init.d/rcS: rgbled: not found
+/home/user1/px4-build/task028-runs/task035-mx-mx-b03-BW-a1-20260929T095500Z/startup.sh: 307: /home/user1/px4-build/task028-runs/task035-mx-mx-b03-BW-a1-20260929T095500Z/etc/init.d/rcS: rgbled_ncp5623c: not found
+/home/user1/px4-build/task028-runs/task035-mx-mx-b03-BW-a1-20260929T095500Z/startup.sh: 308: /home/user1/px4-build/task028-runs/task035-mx-mx-b03-BW-a1-20260929T095500Z/etc/init.d/rcS: rgbled_lp5562: not found
+/home/user1/px4-build/task028-runs/task035-mx-mx-b03-BW-a1-20260929T095500Z/startup.sh: 309: /home/user1/px4-build/task028-runs/task035-mx-mx-b03-BW-a1-20260929T095500Z/etc/init.d/rcS: rgbled_is31fl3195: not found
+ERROR [param] Parameter GPS_1_CONFIG not found.
+/home/user1/px4-build/task028-runs/task035-mx-mx-b03-BW-a1-20260929T095500Z/startup.sh: 389: /home/user1/px4-build/task028-runs/task035-mx-mx-b03-BW-a1-20260929T095500Z/etc/init.d/rcS: px4io: not found
+INFO  [commander] LED: open /dev/led0 failed (22)
+WARN  [health_and_arming_checks] Too many arming check events (1, 14 > 14). Not reporting all
+WARN  [health_and_arming_checks] Preflight Fail: Accel Sensor 0 missing
+WARN  [health_and_arming_checks] Preflight Fail: barometer 0 missing
+WARN  [health_and_arming_checks] Preflight Fail: No CPU and RAM load information
+WARN  [health_and_arming_checks] Preflight Fail: ekf2 missing data
+WARN  [health_and_arming_checks] Preflight Fail: Gyro Sensor 0 missing
+WARN  [health_and_arming_checks] Preflight Fail: Found 0 compass (required: 1)
+INFO  [rc_input] valid device required
+ERROR [rc_input] Task start failed (-1)
+/home/user1/px4-build/task028-runs/task035-mx-mx-b03-BW-a1-20260929T095500Z/startup.sh: 578: /home/user1/px4-build/task028-runs/task035-mx-mx-b03-BW-a1-20260929T095500Z/etc/init.d/rcS: payload_deliverer: not found
+INFO  [logger] logger started (mode=all)
+INFO  [logger] log root dir created: storage/log
+INFO  [px4] Startup script returned successfully
+INFO  [mavlink] mode: Custom, data rate: 1000000 B/s on udp port 14561 remote port 14560
+
+instance #0:
+	mavlink chan: #0
+	type:		GENERIC LINK OR RADIO
+	flow control: OFF
+	rates:
+	  tx: 0.0 B/s
+	  txerr: 0.0 B/s
+	  tx rate mult: 1.000
+	  tx rate max: 1000000 B/s
+	  rx: 0.0 B/s
+	  rx loss: 0.0%
+	FTP enabled: NO, TX enabled: YES
+	mode: Custom
+	Forwarding: Off
+	MAVLink version: 2
+	transport protocol: UDP (14561, remote port: 14560)
+	Broadcast enabled: NO
+	partner IP: 192.168.50.1
+
+instance #0:
+	Name                Rate Config (current) [Hz] Message Size (if active) [B]
+	HEARTBEAT                       1.00 (1.000)    21
+	STATUSTEXT                     20.00 (20.000)   66
+	HIL_ACTUATOR_CONTROLS         200.00 (200.000)  93
+	ATTITUDE                       25.00 (25.000)   40
+	LOCAL_POSITION_NED             25.00 (25.000)   40
+	POSITION_TARGET_LOCAL_NED      10.00 (10.000) 
+	EXTENDED_SYS_STATE              2.00 (2.000)    14
+	ESTIMATOR_STATUS                1.00 (1.000)  
+	SYS_STATUS                      1.00 (1.000)    55
+WARN  [health_and_arming_checks] Preflight Fail: ekf2 missing data
+ERROR [vehicle_air_data] BARO #0 failed:  STALE!	
+INFO  [vehicle_imu] GYRO 0 (1310988) offset committed: [0.000 0.000 0.000]->[0.000 0.000 -0.000])
+INFO  [commander] Armed by external command	
+INFO  [logger] Start file log (type: full)
+INFO  [navigator] Using default takeoff altitude: 2.5 m	
+INFO  [logger] [logger] storage/log/2026-09-29/09_55_41.ulg	
+INFO  [logger] Opened full log file: storage/log/2026-09-29/09_55_41.ulg
+INFO  [commander] Takeoff detected	
+ERROR [vehicle_air_data] BARO #0 failed:  STALE!	
+ERROR [vehicle_air_data] BARO #0 failed:  STALE!	
+ERROR [vehicle_air_data] BARO #0 failed:  STALE!	
+ERROR [vehicle_air_data] BARO #0 failed:  STALE!	
+ERROR [vehicle_air_data] BARO #0 failed:  STALE!	
+ERROR [vehicle_air_data] BARO #0 failed:  STALE!	
+ERROR [vehicle_air_data] BARO #0 failed:  STALE!	
+ERROR [vehicle_air_data] BARO #0 failed:  STALE!	
+ERROR [vehicle_air_data] BARO #0 failed:  STALE!	
+ERROR [vehicle_air_data] BARO #0 failed:  STALE!	
+ERROR [vehicle_air_data] BARO #0 failed:  STALE!	
+ERROR [vehicle_air_data] BARO #0 failed:  STALE!	
+ERROR [vehicle_air_data] BARO #0 failed:  STALE!	
+INFO  [commander] Landing at current position	
+ERROR [vehicle_air_data] BARO #0 failed:  STALE!	
+INFO  [commander] Landing detected	
+INFO  [commander] Disarmed by landing	
+INFO  [logger] closed logfile, bytes written: 1930484
+ERROR [vehicle_magnetometer] MAG #0 failed:  TIMEOUT!	
+ERROR [health_and_arming_checks] angular velocity no longer valid (timeout)
+WARN  [health_and_arming_checks] Preflight Fail: No valid data from Accel 0
+WARN  [health_and_arming_checks] Preflight Fail: No valid data from Baro 0
+WARN  [health_and_arming_checks] Preflight Fail: No valid data from Gyro 0
+WARN  [health_and_arming_checks] Preflight Fail: No valid data from Compass 0
+WARN  [health_and_arming_checks] Preflight Fail: No valid data from Accel 0
+WARN  [health_and_arming_checks] Preflight Fail: No valid data from Baro 0
+WARN  [health_and_arming_checks] Preflight Fail: No valid data from Gyro 0
+WARN  [health_and_arming_checks] Preflight Fail: No valid data from Compass 0
+Exiting NOW.

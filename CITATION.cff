@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite the article and this reproduction package."
+title: "Timing isolation of core-pinned PX4 under memory-intensive co-runners: reproduction package"
+version: 1.0.0
+type: software
+license: [MIT, CC-BY-4.0]
+repository-code: "https://github.com/Ahmedhh1218/px4-multicore-timing-isolation"
+keywords: [PX4, multicore interference, timing isolation, Raspberry Pi, embedded Linux, flight control software]
+authors:
+  - given-names: Ahmed Hisham
+    family-names: Hassabou
+    affiliation: "Ain Shams University; Garraio LLC"
+  - given-names: Mohammed Ibrahim
+    family-names: Awad
+    affiliation: "Ain Shams University"
+  - given-names: Sherif Ali
+    family-names: Hammad
+    affiliation: "Ain Shams University; Garraio LLC"
+  - given-names: Diaa
+    family-names: Emad
+    affiliation: "Ain Shams University"

@@ -1,0 +1,65 @@
+{
+  "spec_version": "cw-scenario-3",
+  "scenario": {
+    "id": "S1-unarmed-hold-300s-v3",
+    "armed": false,
+    "duration_s": 300,
+    "warmup_s": 20,
+    "measure_s": 280,
+    "repetitions_required": 3,
+    "hil_sensor_hz": 100,
+    "hil_gps_hz": 5,
+    "heartbeat_hz": 1,
+    "description": "Vehicle stays disarmed on the ground; the host plant streams HIL_SENSOR/HIL_GPS and the target runs its full estimator/controller stack. V3 adds the cross-platform first-sample bootstrap correction and explicit SENS_IMU_MODE=0 routing parity; plant, rates, duration and gates are unchanged from V2."
+  },
+  "gates": {
+    "sensor_rate_tolerance_fraction": 0.02,
+    "max_sensor_send_gap_s": 0.5,
+    "max_actuator_arrival_gap_s": 0.5,
+    "max_heartbeat_arrival_gap_s": 3.0,
+    "arrival_exceedance_bounds_s": [0.1, 0.5],
+    "provenance": "Unchanged from cw-scenario-2: 0.5 s / 3.0 s / write-failure bounds reuse the hardware-qualified STM32 harness; the 2% rate tolerance accepts the preserved SS72 measured rate."
+  },
+  "workloads": {
+    "W1-bootstrap-corrected": {
+      "description": "Corrected matched workload: the STM32-qualified operating point plus the mandatory cross-platform first-sample bootstrap correction and explicit IMU routing parity.",
+      "px4_base_commit": "d6f12ad1c4f70ad3230afd7d86e971421e02fef4",
+      "airframe": "1001_rc_quad_x.hil",
+      "front_end": "mavlink_receiver_hitl",
+      "params": {
+        "SYS_AUTOSTART": 1001,
+        "SYS_HITL": 1,
+        "EKF2_MULTI_IMU": 1,
+        "EKF2_PREDICT_US": 40000,
+        "IMU_GYRO_RATEMAX": 800,
+        "SENS_IMU_MODE": 0
+      },
+      "param_notes": {
+        "IMU_GYRO_RATEMAX": "800 is PX4's own multicopter default (rc.mc_defaults); recorded, not a deviation",
+        "EKF2_PREDICT_US": "stock default is 10000; 40000 is the STM32-qualified operating-point deviation",
+        "EKF2_MULTI_IMU": "one simulated IMU and exactly one EKF2 instance",
+        "SENS_IMU_MODE": "explicit zero on both platforms so HIL vehicle_imu routing is identical"
+      },
+      "common_patch_set": ["0008", "0010", "0011"]
+    },
+    "W0-stock-predict-bootstrap-corrected": {
+      "description": "Stock 10 ms EKF prediction timing with the mandatory bootstrap correction and routing parity. This is not unmodified stock PX4 and is a Pi sensitivity profile, not an STM32 requirement.",
+      "px4_base_commit": "d6f12ad1c4f70ad3230afd7d86e971421e02fef4",
+      "airframe": "1001_rc_quad_x.hil",
+      "front_end": "mavlink_receiver_hitl",
+      "params": {
+        "SYS_AUTOSTART": 1001,
+        "SYS_HITL": 1,
+        "EKF2_MULTI_IMU": 1,
+        "EKF2_PREDICT_US": 10000,
+        "IMU_GYRO_RATEMAX": 800,
+        "SENS_IMU_MODE": 0
+      },
+      "common_patch_set": ["0011"]
+    }
+  },
+  "front_ends": {
+    "mavlink_receiver_hitl": "SYS_HITL=1: HIL_SENSOR handled by MavlinkReceiver, actuators via pwm_out_sim and the MAVLink HIL_ACTUATOR_CONTROLS stream. Identical code path on both platforms. Primary comparison path.",
+    "simulator_mavlink": "SimulatorMavlink module. Different ingest and emit code from the STM32; secondary/bring-up only and never primary-comparable with the STM32."
+  }
+}

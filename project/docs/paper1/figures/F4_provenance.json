@@ -1,0 +1,23 @@
+{
+ "attempt": "mx-b01-C0-a1",
+ "block": 1,
+ "condition": "C0",
+ "figure": "F4_mx_c0_block1_trajectory.svg",
+ "manifest_replay": "reproduces_manifest true",
+ "plotted_data_fingerprint": "edbfb04c588a7d6a8f8d8bfe075e8b3ced56741d7a7419659c39537b4cab6474",
+ "raw_log": "mx-b01-C0-a1/live/events.jsonl.gz",
+ "raw_log_sha256": "8cf762e240dca8fd3c78d953c4e28ec01d0db93679268561f126fff081f68353",
+ "renderer": "common_pil.armed_plot.make_figure (unchanged), then make_f4.journal_style (other plotted arrays unchanged), then show_full_tail (paper-specific correction of source plotter's clipping)",
+ "report": "evidence/task035/mx1/report.json",
+ "report_sha256": "30d433b891c14dc5d4032d20382647b0f3006daa18c08b635997113cdb0adb48",
+ "selection_rule": "lowest block number among C0 runs (not outcome-based)",
+ "source_plot_fingerprint": "9c2500d1f70e114f6c754664c03339837027d7f0ff6c2a3230f6619d405d7716",
+ "svg_sha256": "1f62565dd992f75cf33f1b3c1286c3fff06402b244a62df80f426c6af75bd191",
+ "tail_display": {
+  "display_timeline_ceiling_ms": 26.30284,
+  "histogram_count": 7174,
+  "interval_count": 7174,
+  "max_interval_ms": 24.814,
+  "original_timeline_ceiling_ms": 20.0
+ }
+}

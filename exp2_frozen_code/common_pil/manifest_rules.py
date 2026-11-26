@@ -1,0 +1,224 @@
+"""Semantic rules for common-workload manifests (cw-1.1.0 and cw-1.2.0).
+
+JSON Schema (schemas/common_workload_manifest.schema.json) checks shape.
+Everything here is what a schema cannot express: claim hygiene, provenance
+vs evidence-tier consistency, eligibility for primary comparison, and
+consistency of numbers. Used by scripts/validate_common_workload_manifest.py,
+the builder and the comparator, so the rules exist exactly once.
+"""
+import re
+import math
+import json
+from pathlib import Path
+from functools import lru_cache
+
+from common_pil import spec as specmod
+from common_pil.metrics import evaluate_gates, nominal_estimator_ready, METRICS_VERSION
+from common_pil import experiment
+
+LEGACY_CONTRACT_VERSION = "cw-1.1.0"
+CONTRACT_VERSION = "cw-1.2.0"
+SHARED_CONTRACT_VERSION = "cw-1.3.0"  # TASK-029: cw-1.2.0 flight side plus the experiment block
+SUPPORTED_CONTRACT_VERSIONS = (LEGACY_CONTRACT_VERSION, CONTRACT_VERSION, SHARED_CONTRACT_VERSION)
+
+REQUIRED_NOT_MEASURED = {"sensor_to_actuator_latency"}
+REQUIRED_CLAIMS_NOT_MADE = {
+    "sensor_to_actuator_latency", "control_quality", "free_flight", "physical_actuation",
+}
+# Any metric key naming a sensor/actuator latency is refused: without a
+# source-verified correlation mechanism such a number would be a guess.
+_FORBIDDEN_KEY = re.compile(r"(sensor.*actuator|actuator.*sensor|round.?trip|end.?to.?end|control.?loop).*latency|latency.*(sensor|actuator)", re.I)
+DIRECT_PATHS = ("direct_serial", "direct_lan")
+DIST_ORDER = ("min", "p50", "p95", "p99", "p99_9", "max")
+
+
+@lru_cache(maxsize=1)
+def _schema_validator():
+    import jsonschema
+    path = Path(__file__).resolve().parent.parent / "schemas/common_workload_manifest.schema.json"
+    return jsonschema.Draft7Validator(json.loads(path.read_text(encoding="utf-8")))
+
+
+def validate_manifest(m):
+    errors = [f"schema: {'/'.join(map(str, e.path)) or '<root>'}: {e.message}"
+              for e in _schema_validator().iter_errors(m)]
+    return errors or validate_semantics(m)
+
+
+def _walk(obj, path=""):
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            yield f"{path}/{k}", k, v
+            yield from _walk(v, f"{path}/{k}")
+    elif isinstance(obj, list):
+        for i, v in enumerate(obj):
+            yield from _walk(v, f"{path}[{i}]")
+
+
+def eligibility_blockers(m):
+    """Reasons this single run cannot be a *primary* comparative result."""
+    b = []
+    if m["data_provenance"] != "measured":
+        b.append(f"data_provenance={m['data_provenance']} (only freshly measured runs are primary)")
+    if m["evidence_tier"] not in ("V3", "V4"):
+        b.append(f"evidence_tier={m['evidence_tier']} (primary results need V3 or V4)")
+    t = m["transport"]
+    if t["path_class"] not in DIRECT_PATHS:
+        b.append(f"transport.path_class={t['path_class']} (primary timing results need a direct path; "
+                 "ssh_tunnel/loopback are bring-up or test only)")
+    elif t["path_class"] == "direct_lan":
+        ne = t.get("network_evidence") or {}
+        if not ne.get("pi_to_host_reachability_verified"):
+            b.append("direct_lan without network_evidence.pi_to_host_reachability_verified")
+    if m["px4"]["lockstep"]:
+        b.append("px4.lockstep=true (lockstep time is not wall-clock timing)")
+    if m["workload"]["front_end"] != "mavlink_receiver_hitl":
+        b.append(f"workload.front_end={m['workload']['front_end']} (primary path is mavlink_receiver_hitl)")
+    if t.get("bring_up_only"):
+        b.append("transport.bring_up_only=true")
+    if m["metrics"]["host_observed"].get("inbound_frame_loss", {}).get("sequence_anomalies", 0):
+        b.append("inbound sequence anomalies make ordering or target continuity ambiguous")
+    if m["px4"]["instrumentation"] != "none":
+        b.append(f"px4.instrumentation={m['px4']['instrumentation']} (diagnostic hooks add target load)")
+    if not m["plant"].get("implementation_sha256"):
+        b.append("plant implementation identity unavailable")
+    if not nominal_estimator_ready(m["metrics"]):
+        b.append("nominal estimator convergence/telemetry coverage insufficient")
+    build = m["px4"].get("build_evidence") or {}
+    if not (build.get("base_checkout_clean") and build.get("patch_membership_verified")
+            and re.fullmatch(r"[0-9a-f]{64}", build.get("artifact_sha256", ""))
+            and build.get("reference")):
+        b.append("px4.build_evidence missing clean-base, verified patches and exact artifact hash")
+    if not m["gates"].get("all_pass"):
+        b.append("protocol validity gates did not all pass")
+    if m["metrics"]["window"]["truncated"]:
+        b.append("metric window truncated")
+    b.extend(experiment.eligibility_blockers_for_experiment(m))
+    sc = m["scenario"]
+    if not sc.get("window_matches_spec", False):
+        b.append("analysis window differs from the frozen scenario spec")
+    return b
+
+
+def _check_dist(name, d, errs):
+    if not isinstance(d, dict) or "p50" not in d:  # only distribution summaries; exceedance dicts also have "count"
+        return
+    if type(d.get("count")) is not int or d["count"] < 1:
+        errs.append(f"{name}: distribution without a positive count")
+    vals = [d[k] for k in DIST_ORDER if k in d]
+    if any(isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v) for v in vals):
+        errs.append(f"{name}: percentiles must be finite numbers")
+        return
+    if any(b < a for a, b in zip(vals, vals[1:])):
+        errs.append(f"{name}: percentiles not ordered {DIST_ORDER}: {vals}")
+
+
+def validate_semantics(m):
+    errs = []
+    if m.get("contract_version") not in SUPPORTED_CONTRACT_VERSIONS:
+        return ["unsupported contract_version"]
+    if m["metrics"]["metrics_version"] != METRICS_VERSION:
+        errs.append("unsupported metrics.metrics_version")
+    for path, key, val in _walk(m):
+        if isinstance(val, float) and not math.isfinite(val):
+            errs.append(f"{path}: nonfinite number")
+    if errs:
+        return errs
+    for path, key, val in _walk(m.get("metrics", {})):
+        if _FORBIDDEN_KEY.search(key):
+            errs.append(f"metrics{path}: forbidden latency metric name {key!r} (no verified correlation mechanism)")
+        if isinstance(val, dict):
+            _check_dist(f"metrics{path}", val, errs)
+    nm = {x["metric"] for x in m.get("not_measured", [])}
+    for req in sorted(REQUIRED_NOT_MEASURED - nm):
+        errs.append(f"not_measured must list {req}")
+    for req in sorted(REQUIRED_CLAIMS_NOT_MADE - set(m.get("claims_not_made", []))):
+        errs.append(f"claims_not_made must include {req}")
+
+    errs.extend(experiment.experiment_errors(m))
+    prov, tier = m["data_provenance"], m["evidence_tier"]
+    if prov == "measured" and tier not in ("V3", "V4"):
+        errs.append("measured runs on the target must be tier V3 or V4")
+    if prov in ("replayed_preserved_evidence", "synthetic_test_fixture"):
+        if tier != "V1":
+            errs.append(f"{prov} must be evidence_tier V1 (host replay/test), not {tier}")
+        if prov == "replayed_preserved_evidence" and not m.get("source_evidence"):
+            errs.append("replayed_preserved_evidence requires source_evidence (origin tier, reference, sha256)")
+        if prov == "synthetic_test_fixture" and not m["platform"]["id"].startswith("synthetic"):
+            errs.append("synthetic_test_fixture must use a platform.id starting with 'synthetic'")
+    if m["comparison_eligibility"]["primary_comparative"] and prov != "measured":
+        errs.append("primary_comparative may not be true for non-measured provenance")
+
+    t = m["transport"]
+    if t["path_class"] == "ssh_tunnel" and not t.get("bring_up_only"):
+        errs.append("ssh_tunnel transports must be flagged bring_up_only")
+    blockers = eligibility_blockers(m)
+    declared = m["comparison_eligibility"]
+    if declared["primary_comparative"] != (not blockers):
+        errs.append(f"comparison_eligibility.primary_comparative={declared['primary_comparative']} "
+                    f"contradicts recomputed blockers {blockers}")
+    if set(declared.get("blockers", [])) != set(blockers):
+        errs.append("comparison_eligibility.blockers differ from the recomputed list")
+
+    sc = m["scenario"]
+    sp = specmod.load_scenario_for_contract(m["contract_version"])
+    expected_sc = sp["scenario"]
+    for stream, key in (("sensor", "hil_sensor_hz"), ("gps", "hil_gps_hz"),
+                        ("heartbeat", "heartbeat_hz")):
+        if m["metrics"]["plant_validity"]["input_streams"][stream]["configured_hz"] != expected_sc[key]:
+            errs.append(f"input stream {stream} configured_hz differs from frozen spec")
+    for k in ("id", "armed", "duration_s"):
+        if sc[k] != expected_sc[k]:
+            errs.append(f"scenario.{k} differs from the frozen spec")
+    wl = m["workload"]
+    expected_wl = sp["workloads"].get(wl["id"])
+    if expected_wl is None:
+        errs.append("workload.id is not in the frozen spec")
+    else:
+        if wl["spec_sha256"] != specmod.workload_sha256(sp, wl["id"]):
+            errs.append("workload.spec_sha256 differs from the frozen spec")
+        if wl["params"] != expected_wl["params"]:
+            errs.append("workload.params differ from the frozen spec")
+        if m["px4"]["base_commit"] != expected_wl["px4_base_commit"]:
+            errs.append("px4.base_commit differs from workload spec")
+        if set(m["px4"]["common_patch_set"]) != set(expected_wl["common_patch_set"]):
+            errs.append("px4.common_patch_set differs from workload spec")
+    try:
+        recomputed = evaluate_gates(m["metrics"], sp["gates"])
+        if m["gates"] != recomputed:
+            errs.append("gates differ from recomputed metric validity gates")
+        w = m["metrics"]["window"]
+        if (sc["warmup_s"], sc["measure_s"]) != (w["warmup_s"], w["measure_s"]):
+            errs.append("scenario window differs from metrics.window")
+        expected_end = min(w["warmup_s"] + w["measure_s"], w["log_duration_s"])
+        if w["effective_start_s"] != w["warmup_s"] or w["effective_end_s"] != expected_end:
+            errs.append("metrics.window effective bounds are inconsistent")
+        if w["truncated"] != (w["log_duration_s"] < w["warmup_s"] + w["measure_s"] - 0.5):
+            errs.append("metrics.window.truncated contradicts log_duration_s")
+    except (KeyError, TypeError, ValueError):
+        errs.append("gates/window cannot be recomputed: missing or malformed metrics")
+    t = m["transport"]
+    if t["kind"] == "serial" and t["path_class"] != "direct_serial":
+        errs.append("transport: serial requires direct_serial")
+    if t["kind"] != "serial" and t["path_class"] == "direct_serial":
+        errs.append("transport: direct_serial requires serial")
+    if t["kind"] == "memory" and t["path_class"] != "loopback":
+        errs.append("transport: memory requires loopback")
+    if t["path_class"] == "direct_lan" and t.get("remote_is_loopback"):
+        errs.append("transport: direct_lan cannot have a loopback remote")
+    cur = specmod.scenario_sha256(sp)
+    if sc["spec_sha256"] != cur:
+        errs.append("scenario.spec_sha256 does not match common_pil/scenario_s1.json "
+                    "(the scenario is frozen; a change needs a new scenario id)")
+    if sc["window_matches_spec"]:
+        spec = sp["scenario"]
+        w = m["metrics"]["window"]
+        if (w["warmup_s"], w["measure_s"]) != (spec["warmup_s"], spec["measure_s"]):
+            errs.append("scenario.window_matches_spec=true but the metric window differs from the spec")
+    elif (sc["warmup_s"], sc["measure_s"]) == (expected_sc["warmup_s"], expected_sc["measure_s"]):
+        errs.append("scenario.window_matches_spec=false but the window matches the frozen spec")
+
+    lock = m["metrics"]["target_reported"].get("lockstep_flag", {})
+    if lock.get("available") and lock.get("lockstep_bit_set") and not m["px4"]["lockstep"]:
+        errs.append("target reported the lockstep flag but px4.lockstep=false")
+    return errs

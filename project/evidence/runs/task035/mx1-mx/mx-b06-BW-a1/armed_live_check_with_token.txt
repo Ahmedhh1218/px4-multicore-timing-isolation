@@ -1,0 +1,10 @@
+{
+  "arm_permitted": true,
+  "confirmation_token": "CONTAIN-24aa992b0ca7498e",
+  "failures": [],
+  "gates_passed": true,
+  "live_version": "rq4-live-1",
+  "mode": "armed",
+  "platform": "pi",
+  "preflight_report_sha256": "24aa992b0ca7498e8bf955f6befa923ca283e730205b3a2d8868fedac08c76d9"
+}

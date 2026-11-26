@@ -1,0 +1,507 @@
+{
+ "vendored_problems": [],
+ "patch_0012_sha256": "32479d9d7eda3cd2cb9682e3ec636d5a98e615cdae33237c4a2751b50ad78e24",
+ "drv_hrt_sha256": {
+  "pinned": "eb826fde8a1eaae3eef98c8f37c686bc21f62ad061d9cc86c8d2fa2a1ea1ede2",
+  "upstream_only": "43a285cb0b3627a692408b1844fbf116073f1033bb1ffa31fea4f7f972dcd0e3",
+  "w11": "e837ca3280e33d9fd21c2684c79cf59acefae03f4df25600b2b43735897a2739"
+ },
+ "cases": {
+  "pinned": {
+   "cross_thread": {
+    "case": "cross_thread",
+    "variant": "pinned",
+    "invoke_returned": false,
+    "lock_free": false,
+    "queue_ok": false,
+    "helper_overlapped_callout": false,
+    "queue": "null"
+   },
+   "self_periodic": {
+    "case": "self_periodic",
+    "variant": "pinned",
+    "invoke_returned": false,
+    "lock_free": false,
+    "queue_ok": false,
+    "helper_overlapped_callout": false,
+    "queue": "null"
+   },
+   "self_periodic_same_us": {
+    "case": "self_periodic_same_us",
+    "variant": "pinned",
+    "invoke_returned": false,
+    "lock_free": false,
+    "queue_ok": false,
+    "helper_overlapped_callout": false,
+    "queue": "null"
+   },
+   "self_oneshot": {
+    "case": "self_oneshot",
+    "variant": "pinned",
+    "invoke_returned": true,
+    "lock_free": true,
+    "queue_ok": true,
+    "helper_overlapped_callout": false,
+    "queue": "[L,E,C] then [L,E,C]"
+   },
+   "self_delay": {
+    "case": "self_delay",
+    "variant": "pinned",
+    "invoke_returned": true,
+    "lock_free": true,
+    "queue_ok": true,
+    "helper_overlapped_callout": false,
+    "queue": "[L,E,C] then [L,E,C]"
+   },
+   "cancel_in_callout": {
+    "case": "cancel_in_callout",
+    "variant": "pinned",
+    "invoke_returned": true,
+    "lock_free": true,
+    "queue_ok": true,
+    "helper_overlapped_callout": false,
+    "queue": "[L,E] then [L,E]"
+   },
+   "reentry_other": {
+    "case": "reentry_other",
+    "variant": "pinned",
+    "invoke_returned": true,
+    "lock_free": true,
+    "queue_ok": true,
+    "helper_overlapped_callout": false,
+    "queue": "[E,C] then [E,C]"
+   },
+   "rearm_after_invoke": {
+    "case": "rearm_after_invoke",
+    "variant": "pinned",
+    "invoke_returned": true,
+    "lock_free": true,
+    "queue_ok": true,
+    "helper_overlapped_callout": false,
+    "queue": "[C,L,E] then [C,L,E]"
+   },
+   "self_rearm_then_cancel": {
+    "case": "self_rearm_then_cancel",
+    "variant": "pinned",
+    "invoke_returned": true,
+    "lock_free": true,
+    "queue_ok": true,
+    "helper_overlapped_callout": false,
+    "queue": "[L,E] then [L,E]"
+   },
+   "self_at_future": {
+    "case": "self_at_future",
+    "variant": "pinned",
+    "invoke_returned": true,
+    "lock_free": true,
+    "queue_ok": true,
+    "helper_overlapped_callout": false,
+    "queue": "[L,E,C] then [L,E,C]"
+   },
+   "self_at_past": {
+    "case": "self_at_past",
+    "variant": "pinned",
+    "invoke_returned": true,
+    "lock_free": true,
+    "queue_ok": true,
+    "helper_overlapped_callout": false,
+    "queue": "[L,E] then [L,E]"
+   },
+   "other_rearm_then_cancel": {
+    "case": "other_rearm_then_cancel",
+    "variant": "pinned",
+    "invoke_returned": true,
+    "lock_free": true,
+    "queue_ok": true,
+    "helper_overlapped_callout": false,
+    "queue": "[L,C] then [L,E,C]"
+   },
+   "cancel_during_callout": {
+    "case": "cancel_during_callout",
+    "variant": "pinned",
+    "invoke_returned": true,
+    "lock_free": true,
+    "queue_ok": true,
+    "helper_overlapped_callout": true,
+    "queue": "[L] then [L,E]"
+   }
+  },
+  "upstream_only": {
+   "cross_thread": {
+    "case": "cross_thread",
+    "variant": "upstream_only",
+    "invoke_returned": true,
+    "lock_free": true,
+    "queue_ok": true,
+    "helper_overlapped_callout": false,
+    "queue": "[C,L,E] then [C,L,E]"
+   },
+   "self_periodic": {
+    "case": "self_periodic",
+    "variant": "upstream_only",
+    "invoke_returned": false,
+    "lock_free": false,
+    "queue_ok": false,
+    "helper_overlapped_callout": false,
+    "queue": "null"
+   },
+   "self_periodic_same_us": {
+    "case": "self_periodic_same_us",
+    "variant": "upstream_only",
+    "invoke_returned": false,
+    "lock_free": false,
+    "queue_ok": false,
+    "helper_overlapped_callout": false,
+    "queue": "null"
+   },
+   "self_oneshot": {
+    "case": "self_oneshot",
+    "variant": "upstream_only",
+    "invoke_returned": true,
+    "lock_free": true,
+    "queue_ok": true,
+    "helper_overlapped_callout": false,
+    "queue": "[L,E,C] then [L,E,C]"
+   },
+   "self_delay": {
+    "case": "self_delay",
+    "variant": "upstream_only",
+    "invoke_returned": true,
+    "lock_free": true,
+    "queue_ok": true,
+    "helper_overlapped_callout": false,
+    "queue": "[L,E,C] then [L,E,C]"
+   },
+   "cancel_in_callout": {
+    "case": "cancel_in_callout",
+    "variant": "upstream_only",
+    "invoke_returned": true,
+    "lock_free": true,
+    "queue_ok": true,
+    "helper_overlapped_callout": false,
+    "queue": "[L,E] then [L,E]"
+   },
+   "reentry_other": {
+    "case": "reentry_other",
+    "variant": "upstream_only",
+    "invoke_returned": true,
+    "lock_free": true,
+    "queue_ok": true,
+    "helper_overlapped_callout": false,
+    "queue": "[E,C] then [E,C]"
+   },
+   "rearm_after_invoke": {
+    "case": "rearm_after_invoke",
+    "variant": "upstream_only",
+    "invoke_returned": true,
+    "lock_free": true,
+    "queue_ok": true,
+    "helper_overlapped_callout": false,
+    "queue": "[C,L,E] then [C,L,E]"
+   },
+   "self_rearm_then_cancel": {
+    "case": "self_rearm_then_cancel",
+    "variant": "upstream_only",
+    "invoke_returned": true,
+    "lock_free": true,
+    "queue_ok": true,
+    "helper_overlapped_callout": false,
+    "queue": "[L,E] then [L,E]"
+   },
+   "self_at_future": {
+    "case": "self_at_future",
+    "variant": "upstream_only",
+    "invoke_returned": true,
+    "lock_free": true,
+    "queue_ok": true,
+    "helper_overlapped_callout": false,
+    "queue": "[L,E,C] then [L,E,C]"
+   },
+   "self_at_past": {
+    "case": "self_at_past",
+    "variant": "upstream_only",
+    "invoke_returned": true,
+    "lock_free": true,
+    "queue_ok": true,
+    "helper_overlapped_callout": false,
+    "queue": "[L,E] then [L,E]"
+   },
+   "other_rearm_then_cancel": {
+    "case": "other_rearm_then_cancel",
+    "variant": "upstream_only",
+    "invoke_returned": true,
+    "lock_free": true,
+    "queue_ok": true,
+    "helper_overlapped_callout": false,
+    "queue": "[L,C] then [L,E,C]"
+   },
+   "cancel_during_callout": {
+    "case": "cancel_during_callout",
+    "variant": "upstream_only",
+    "invoke_returned": true,
+    "lock_free": true,
+    "queue_ok": true,
+    "helper_overlapped_callout": false,
+    "queue": "[L] then [L,E]"
+   }
+  },
+  "w11": {
+   "cross_thread": {
+    "case": "cross_thread",
+    "variant": "w11",
+    "invoke_returned": true,
+    "lock_free": true,
+    "queue_ok": true,
+    "helper_overlapped_callout": false,
+    "queue": "[C,L,E] then [C,L,E]"
+   },
+   "self_periodic": {
+    "case": "self_periodic",
+    "variant": "w11",
+    "invoke_returned": true,
+    "lock_free": true,
+    "queue_ok": true,
+    "helper_overlapped_callout": false,
+    "queue": "[L,E,C] then [L,E,C]"
+   },
+   "self_periodic_same_us": {
+    "case": "self_periodic_same_us",
+    "variant": "w11",
+    "invoke_returned": true,
+    "lock_free": true,
+    "queue_ok": true,
+    "helper_overlapped_callout": false,
+    "queue": "[L,E,C] then [L,E,C]"
+   },
+   "self_oneshot": {
+    "case": "self_oneshot",
+    "variant": "w11",
+    "invoke_returned": true,
+    "lock_free": true,
+    "queue_ok": true,
+    "helper_overlapped_callout": false,
+    "queue": "[L,E,C] then [L,E,C]"
+   },
+   "self_delay": {
+    "case": "self_delay",
+    "variant": "w11",
+    "invoke_returned": true,
+    "lock_free": true,
+    "queue_ok": true,
+    "helper_overlapped_callout": false,
+    "queue": "[L,E,C] then [L,E,C]"
+   },
+   "cancel_in_callout": {
+    "case": "cancel_in_callout",
+    "variant": "w11",
+    "invoke_returned": true,
+    "lock_free": true,
+    "queue_ok": true,
+    "helper_overlapped_callout": false,
+    "queue": "[L,E] then [L,E]"
+   },
+   "reentry_other": {
+    "case": "reentry_other",
+    "variant": "w11",
+    "invoke_returned": true,
+    "lock_free": true,
+    "queue_ok": true,
+    "helper_overlapped_callout": false,
+    "queue": "[E,C] then [E,C]"
+   },
+   "rearm_after_invoke": {
+    "case": "rearm_after_invoke",
+    "variant": "w11",
+    "invoke_returned": true,
+    "lock_free": true,
+    "queue_ok": true,
+    "helper_overlapped_callout": false,
+    "queue": "[C,L,E] then [C,L,E]"
+   },
+   "self_rearm_then_cancel": {
+    "case": "self_rearm_then_cancel",
+    "variant": "w11",
+    "invoke_returned": true,
+    "lock_free": true,
+    "queue_ok": true,
+    "helper_overlapped_callout": false,
+    "queue": "[L,E] then [L,E]"
+   },
+   "self_at_future": {
+    "case": "self_at_future",
+    "variant": "w11",
+    "invoke_returned": true,
+    "lock_free": true,
+    "queue_ok": true,
+    "helper_overlapped_callout": false,
+    "queue": "[L,E,C] then [L,E,C]"
+   },
+   "self_at_past": {
+    "case": "self_at_past",
+    "variant": "w11",
+    "invoke_returned": true,
+    "lock_free": true,
+    "queue_ok": true,
+    "helper_overlapped_callout": false,
+    "queue": "[L,E] then [L,E]"
+   },
+   "other_rearm_then_cancel": {
+    "case": "other_rearm_then_cancel",
+    "variant": "w11",
+    "invoke_returned": true,
+    "lock_free": true,
+    "queue_ok": true,
+    "helper_overlapped_callout": false,
+    "queue": "[L,C] then [L,E,C]"
+   },
+   "cancel_during_callout": {
+    "case": "cancel_during_callout",
+    "variant": "w11",
+    "invoke_returned": true,
+    "lock_free": true,
+    "queue_ok": true,
+    "helper_overlapped_callout": false,
+    "queue": "[L] then [L,E]"
+   }
+  }
+ },
+ "stress": [
+  {
+   "variant": "pinned",
+   "verdict": "LOST_ENTRY",
+   "seconds": 1.0,
+   "rearms": 1,
+   "hrt_ticks": 4,
+   "backup_rearms": 1,
+   "L_fires": 0,
+   "cpus": "0",
+   "repeat": 1
+  },
+  {
+   "variant": "pinned",
+   "verdict": "LOST_ENTRY",
+   "seconds": 1.01,
+   "rearms": 1,
+   "hrt_ticks": 4,
+   "backup_rearms": 1,
+   "L_fires": 0,
+   "cpus": "0",
+   "repeat": 2
+  },
+  {
+   "variant": "pinned",
+   "verdict": "STALL",
+   "seconds": 1.1,
+   "rearms": 25,
+   "hrt_ticks": 28,
+   "backup_rearms": 6,
+   "L_fires": 1,
+   "cpus": "0,1",
+   "repeat": 1
+  },
+  {
+   "variant": "pinned",
+   "verdict": "STALL",
+   "seconds": 1.1,
+   "rearms": 47,
+   "hrt_ticks": 50,
+   "backup_rearms": 10,
+   "L_fires": 3,
+   "cpus": "0,1",
+   "repeat": 2
+  },
+  {
+   "variant": "upstream_only",
+   "verdict": "NO_FAULT",
+   "seconds": 4.01,
+   "rearms": 20502,
+   "hrt_ticks": 20448,
+   "backup_rearms": 3502,
+   "L_fires": 1144,
+   "cpus": "0",
+   "repeat": 1
+  },
+  {
+   "variant": "upstream_only",
+   "verdict": "NO_FAULT",
+   "seconds": 4.01,
+   "rearms": 20520,
+   "hrt_ticks": 20470,
+   "backup_rearms": 3498,
+   "L_fires": 1147,
+   "cpus": "0",
+   "repeat": 2
+  },
+  {
+   "variant": "upstream_only",
+   "verdict": "NO_FAULT",
+   "seconds": 4.01,
+   "rearms": 18105,
+   "hrt_ticks": 18784,
+   "backup_rearms": 3418,
+   "L_fires": 1144,
+   "cpus": "0,1",
+   "repeat": 1
+  },
+  {
+   "variant": "upstream_only",
+   "verdict": "NO_FAULT",
+   "seconds": 4.01,
+   "rearms": 17896,
+   "hrt_ticks": 18697,
+   "backup_rearms": 3413,
+   "L_fires": 1144,
+   "cpus": "0,1",
+   "repeat": 2
+  },
+  {
+   "variant": "w11",
+   "verdict": "NO_FAULT",
+   "seconds": 4.01,
+   "rearms": 21073,
+   "hrt_ticks": 21007,
+   "backup_rearms": 3514,
+   "L_fires": 1145,
+   "cpus": "0",
+   "repeat": 1
+  },
+  {
+   "variant": "w11",
+   "verdict": "NO_FAULT",
+   "seconds": 4.01,
+   "rearms": 20868,
+   "hrt_ticks": 20817,
+   "backup_rearms": 3514,
+   "L_fires": 1145,
+   "cpus": "0",
+   "repeat": 2
+  },
+  {
+   "variant": "w11",
+   "verdict": "NO_FAULT",
+   "seconds": 4.01,
+   "rearms": 18201,
+   "hrt_ticks": 18921,
+   "backup_rearms": 3431,
+   "L_fires": 1145,
+   "cpus": "0,1",
+   "repeat": 1
+  },
+  {
+   "variant": "w11",
+   "verdict": "NO_FAULT",
+   "seconds": 4.01,
+   "rearms": 18123,
+   "hrt_ticks": 18790,
+   "backup_rearms": 3430,
+   "L_fires": 1144,
+   "cpus": "0,1",
+   "repeat": 2
+  }
+ ],
+ "host": {
+  "uname": "Linux host1 6.6.87.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025 x86_64",
+  "cpus": 8,
+  "gxx": "11.4.0"
+ }
+}

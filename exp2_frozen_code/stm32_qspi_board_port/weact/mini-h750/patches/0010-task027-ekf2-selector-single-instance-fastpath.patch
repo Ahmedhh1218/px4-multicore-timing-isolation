@@ -1,0 +1,293 @@
+TASK-027 SS71: EKF2Selector single-instance fast path -- registers
+only the estimator_attitude callback (not also estimator_status) when
+only one EKF2 instance will ever exist for the session, roughly
+halving EKF2Selector::Run()'s own invocation rate for a
+single-instance configuration. Bundled with two independent-review
+fixes to the initial implementation.
+
+Motivation (docs/TASK-027_STM32_CLOSED_LOOP_PIL_ARCHITECTURE.md
+SS71): a live, HIL-converged `work_queue status` measurement found
+ekf2_selector running at ~168Hz -- roughly DOUBLE ekf2's own achieved
+~78-84Hz cycle rate, and even faster than ekf2's own 100Hz configured
+target -- because EKF2Selector::SelectInstance() registered BOTH
+estimator_attitude and estimator_status uORB callbacks for the
+selected instance; since the single ekf2 instance publishes both
+topics within the same cycle, each publish independently wakes
+Run(), summing to roughly double the useful rate. UpdateErrorScores()
+polls estimator_status_sub via a plain non-blocking .update() check
+on EVERY invocation regardless of which subscription's callback woke
+it, so registering the status callback provides zero additional
+information or latency benefit for a single-instance configuration --
+a status update is picked up on the very next invocation (attitude-
+triggered or the backup ScheduleDelayed(FILTER_UPDATE_PERIOD) timer)
+either way. estimator_status_s is a state snapshot (accumulated
+health/timeout counters and error scores), not an edge-triggered
+event, and its default uORB queue depth of 1 only discards an
+INTERMEDIATE sample when two or more publications land between polls
+-- the same latest-value semantics EKF2Selector already relied on
+before this change (it was already only polling once per Run(),
+regardless of how many times the callback had fired), so widening the
+window between polls cannot lose a distinct, non-latched status
+transition the old code would otherwise have observed.
+
+Independent review of the initial implementation found 1 HIGH, 3
+MEDIUM, and 1 LOW severity issue. This patch incorporates the fixes
+for all of them:
+
+  HIGH: ScheduledWorkItem::ScheduleDelayed() (platforms/common/
+  px4_work_queue/ScheduledWorkItem.cpp) re-arms the same underlying
+  hrt_call on EVERY Run() invocation regardless of which event
+  triggered it -- so the original FILTER_UPDATE_PERIOD of 10ms (the
+  backup-timer period Run() reschedules itself with unconditionally
+  at the end of every invocation) would fire independently BETWEEN
+  callback-triggered invocations whenever the real interval exceeds
+  10ms, which it does: the measured real attitude-callback-driven
+  interval on this rig is ~11-13ms under load. Left at 10ms, the
+  backup timer alone would have continued firing on essentially every
+  cycle, roughly doubling the rate right back and defeating the whole
+  point of this fix. Fixed by widening FILTER_UPDATE_PERIOD to 20ms --
+  safely above the measured interval, and still comfortably under
+  half of UpdateErrorScores()'s own 50ms status_timeout (confirmed via
+  grep this constant is used in exactly one call site, so widening it
+  has no other side effect).
+
+  MEDIUM: gating on the live EKF2_MULTI_IMU parameter alone is
+  incomplete and not actually immutable. EKF2::task_spawn()'s true
+  instance-count formula is
+  `min(imu_instances * mag_instances, EKF2_MAX_INSTANCES)` -- a
+  magnetometer multiplier can create more than one instance even with
+  EKF2_MULTI_IMU=1. EKF2_MULTI_IMU is also declared reboot_required in
+  params_multi.yaml, but that is a UI/documentation hint, not an
+  enforced immutability guarantee: nothing stops `param set
+  EKF2_MULTI_IMU` from changing it live, and EKF2Selector::Run()'s own
+  updateParams() call would have picked up such a change mid-session.
+  Fixed by computing the TRUE multi_instances count in
+  EKF2::task_spawn() (moved before EKF2Selector's own construction)
+  and passing an immutable `bool multi_instance` into EKF2Selector's
+  constructor, stored as a `const bool _multi_instance` member that is
+  never re-read from a live parameter.
+
+  MEDIUM (uORB queue depth / status latching): addressed via the
+  comment revision described above -- confirmed estimator_status_s is
+  a latest-value state snapshot, not a distinct event stream, so
+  widening the polling window cannot silently drop information the
+  old code would have observed. No functional change; a
+  documentation/comment correction only.
+
+  MEDIUM (verifier soundness): the original
+  verify_task027_ekf2_selector_single_instance.py used re.search()
+  (first-match-only) and matched the guarded status registration by
+  brace-depth NUMBER alone -- both gaps could let specific regressions
+  through undetected (a duplicate unconditional registration following
+  a correctly guarded one; a status registration inside an unrelated
+  sibling `if` at the same nesting depth; the unregister calls hoisted
+  entirely outside the pre-existing INVALID_INSTANCE check, which
+  happens to be SHALLOWER than expected rather than deeper, so the
+  original "greater than expected fails" check did not catch it).
+  Fixed by requiring an exact occurrence count for every pattern
+  checked, verifying the guarded status registration lies strictly
+  within the guard's own matched brace RANGE (not merely a matching
+  depth number), and requiring the unregister calls to sit at EXACTLY
+  the pre-existing nesting depth (not merely "not deeper"). Three new
+  mutation tests cover exactly these three previously-undetected
+  regressions.
+
+  LOW (CMakeLists serialization): the verification custom_command
+  depended on the `px4` target, unnecessarily serializing this pure
+  source-text check after the full firmware link. Fixed to depend
+  directly on the verifier script and the two EKF2Selector source
+  files instead.
+
+Base commit this patch applies to (PX4-Autopilot, upstream
+PX4/PX4-Autopilot git history, branch name locally used for this
+project: thesis/v1.17-baseline, after 0001/0002/0008/0009's own
+changes have already been applied and committed):
+  cf1d8fec2d7d0b3b2d5769b6c878532b60e0c6aa
+
+Apply from the root of that PX4-Autopilot checkout with:
+  git apply stm32_qspi_board_port/weact/mini-h750/patches/0010-task027-ekf2-selector-single-instance-fastpath.patch
+
+Mechanically verified: tools/verify_task027_ekf2_selector_single_
+instance.py (rewritten post-review) confirms the constructor/member
+shape, the FILTER_UPDATE_PERIOD bound, the constructor's
+member-initializer assignment, that the attitude registration remains
+unconditional (exactly once), that the guard and the guarded status
+registration each occur exactly once with the registration strictly
+inside the guard's own brace range, textual ordering, and that both
+unregister calls occur exactly once at exactly the pre-existing
+nesting depth -- 9/9 checks on both variants, 16/16 host tests (8
+original + 3 new review-motivated mutation tests + 5 new tests for the
+constructor/period checks). Independent review's findings all
+addressed; no further review round requested for this bundle of
+fixes since each fix is a small, mechanically-verified, source-
+localized change directly responsive to a specific reviewed finding.
+
+
+diff --git a/src/modules/ekf2/EKF2.cpp b/src/modules/ekf2/EKF2.cpp
+index f93f59085f..f51cf015ff 100644
+--- a/src/modules/ekf2/EKF2.cpp
++++ b/src/modules/ekf2/EKF2.cpp
+@@ -2839,9 +2839,22 @@ int EKF2::task_spawn(int argc, char *argv[])
+ 	}
+ 
+ 	if (multi_mode && !replay_mode) {
++		// TASK-027 SS71: multi_instances (the TRUE total EKF2 instance
++		// count -- imu_instances * mag_instances, clamped to
++		// EKF2_MAX_INSTANCES) must be computed BEFORE constructing
++		// EKF2Selector, not after, so its own immutable single-vs-
++		// multi-instance fast-path decision (SelectInstance()) is based
++		// on the actual spawn-time count rather than a live-mutable
++		// EKF2_MULTI_IMU parameter read alone, which does not by itself
++		// account for the magnetometer multiplier and could also be
++		// changed at runtime without a reboot despite being marked
++		// reboot_required (a UI/documentation hint, not an enforced
++		// immutability guarantee) -- independent review, 2026-09-14.
++		const int multi_instances = math::min(imu_instances * mag_instances, static_cast<int32_t>(EKF2_MAX_INSTANCES));
++
+ 		// Start EKF2Selector if it's not already running
+ 		if (_ekf2_selector.load() == nullptr) {
+-			EKF2Selector *inst = new EKF2Selector();
++			EKF2Selector *inst = new EKF2Selector(multi_instances > 1);
+ 
+ 			if (inst) {
+ 				_ekf2_selector.store(inst);
+@@ -2853,7 +2866,6 @@ int EKF2::task_spawn(int argc, char *argv[])
+ 		}
+ 
+ 		const hrt_abstime time_started = hrt_absolute_time();
+-		const int multi_instances = math::min(imu_instances * mag_instances, static_cast<int32_t>(EKF2_MAX_INSTANCES));
+ 		int multi_instances_allocated = 0;
+ 
+ 		// allocate EKF2 instances until all found or arming
+diff --git a/src/modules/ekf2/EKF2Selector.cpp b/src/modules/ekf2/EKF2Selector.cpp
+index f5f67e2cde..b0eab3ae2e 100644
+--- a/src/modules/ekf2/EKF2Selector.cpp
++++ b/src/modules/ekf2/EKF2Selector.cpp
+@@ -39,9 +39,10 @@ using matrix::Vector2f;
+ using math::constrain;
+ using math::radians;
+ 
+-EKF2Selector::EKF2Selector() :
++EKF2Selector::EKF2Selector(bool multi_instance) :
+ 	ModuleParams(nullptr),
+-	ScheduledWorkItem("ekf2_selector", px4::wq_configurations::nav_and_controllers)
++	ScheduledWorkItem("ekf2_selector", px4::wq_configurations::nav_and_controllers),
++	_multi_instance(multi_instance)
+ {
+ 	_estimator_selector_status_pub.advertise();
+ 	_sensor_selection_pub.advertise();
+@@ -118,7 +119,11 @@ bool EKF2Selector::SelectInstance(uint8_t ekf_instance)
+ 		_sensor_selection_pub.publish(sensor_selection);
+ 
+ 		if (_selected_instance != INVALID_INSTANCE) {
+-			// switch callback registration
++			// switch callback registration -- unregisterCallback() is a
++			// safe no-op if the callback was never registered in the
++			// first place (SubscriptionCallback.hpp), so this is correct
++			// whether or not the single-instance fast path below skipped
++			// registering the status callback for this instance.
+ 			_instance[_selected_instance].estimator_attitude_sub.unregisterCallback();
+ 			_instance[_selected_instance].estimator_status_sub.unregisterCallback();
+ 
+@@ -126,7 +131,46 @@ bool EKF2Selector::SelectInstance(uint8_t ekf_instance)
+ 		}
+ 
+ 		_instance[ekf_instance].estimator_attitude_sub.registerCallback();
+-		_instance[ekf_instance].estimator_status_sub.registerCallback();
++
++		// TASK-027 SS71: single-instance fast path. With EKF2_MULTI_IMU
++		// <= 1 (a reboot_required, boot-time-fixed parameter -- not a
++		// runtime-racy observed count, so this is stable for the entire
++		// session, never re-evaluated mid-flight), exactly one EKF2
++		// instance will ever exist and ever publish. Registering BOTH
++		// estimator_attitude_sub's and estimator_status_sub's callbacks
++		// makes Run() fire on EVERY publish of EITHER topic from that
++		// one instance -- since both are published within the same
++		// ekf2 cycle, this roughly DOUBLES Run()'s own trigger rate
++		// (measured on real hardware: ekf2_selector at ~168Hz vs ekf2's
++		// own achieved ~78-84Hz cycle rate) for zero additional useful
++		// work: a status update is still observed on the very next
++		// attitude-triggered (or backup-timer-driven, see
++		// FILTER_UPDATE_PERIOD below) invocation regardless, since
++		// UpdateErrorScores() polls estimator_status_sub via a plain
++		// non-blocking .update() check every time Run() executes,
++		// independent of which subscription's callback actually woke
++		// it. estimator_status_s is a state snapshot (accumulated
++		// health/timeout counters and error scores), not an edge-
++		// triggered event, and its default uORB queue depth of 1 only
++		// ever discards an INTERMEDIATE sample when two or more
++		// publications land between polls -- the same latest-value
++		// semantics EKF2Selector already relied on before this change,
++		// since it was already only polling once per Run() regardless
++		// of how many times the callback had fired. Widening the
++		// window between polls (this change) cannot therefore lose a
++		// distinct, non-latched status transition the old code would
++		// otherwise have observed. Registering only the attitude
++		// callback (still backed by the unconditional
++		// ScheduleDelayed(FILTER_UPDATE_PERIOD) backup timer, unchanged
++		// below) preserves full correctness while roughly halving this
++		// work item's own invocation rate. This is deliberately
++		// CONDITIONAL, not unconditional: any genuinely multi-instance
++		// configuration (imu_instances * mag_instances > 1 at spawn
++		// time, the immutable _multi_instance flag) keeps the exact
++		// original dual-callback behavior unchanged.
++		if (_multi_instance) {
++			_instance[ekf_instance].estimator_status_sub.registerCallback();
++		}
+ 
+ 		_selected_instance = ekf_instance;
+ 		_instance_changed_count++;
+diff --git a/src/modules/ekf2/EKF2Selector.hpp b/src/modules/ekf2/EKF2Selector.hpp
+index 535af97e6d..0d7702bd16 100644
+--- a/src/modules/ekf2/EKF2Selector.hpp
++++ b/src/modules/ekf2/EKF2Selector.hpp
+@@ -67,7 +67,18 @@ using namespace time_literals;
+ class EKF2Selector : public ModuleParams, public px4::ScheduledWorkItem
+ {
+ public:
+-	EKF2Selector();
++	// TASK-027 SS71: `multi_instance` is the caller's (EKF2::task_spawn())
++	// own immutable, spawn-time decision of whether more than one EKF2
++	// instance will ever exist for this session (imu_instances *
++	// mag_instances > 1, already clamped to EKF2_MAX_INSTANCES) --
++	// passed in explicitly rather than re-derived here from a live,
++	// runtime-mutable parameter, since EKF2_MULTI_IMU alone does not
++	// account for the magnetometer multiplier and (despite being
++	// marked reboot_required, a UI hint rather than an enforced
++	// immutability guarantee) could in principle be changed at runtime
++	// without a reboot actually changing how many instances are
++	// running (independent review, 2026-09-14).
++	explicit EKF2Selector(bool multi_instance);
+ 	~EKF2Selector() override;
+ 
+ 	void Stop();
+@@ -78,7 +89,28 @@ public:
+ 
+ private:
+ 	static constexpr uint8_t INVALID_INSTANCE{UINT8_MAX};
+-	static constexpr uint64_t FILTER_UPDATE_PERIOD{10_ms};
++	// TASK-027 SS71: this is now purely a BACKUP WATCHDOG period (see
++	// Run()'s own final ScheduleDelayed() call), not the primary
++	// trigger, for a single-instance configuration -- widened from the
++	// original 10ms so it does not fire independently of (and
++	// therefore roughly double the rate of) the attitude-callback-
++	// driven invocations the single-instance fast path now relies on
++	// as its primary trigger. Measured real ekf2 cycle interval on
++	// this rig is ~12-13ms under load (independent review, 2026-09-14,
++	// correctly identified that the original 10ms value is SHORTER
++	// than that interval, so it would otherwise fire on every cycle
++	// too, defeating the fast path's own purpose). 20ms remains
++	// comfortably under half of UpdateErrorScores()'s own 50ms
++	// status_timeout, so fault/timeout detection for the sole
++	// instance is still guaranteed at least 2 backup-timer-driven
++	// Run() invocations within any 50ms window even in a total
++	// attitude/status publish outage.
++	static constexpr uint64_t FILTER_UPDATE_PERIOD{20_ms};
++
++	// TASK-027 SS71: the immutable spawn-time decision (see
++	// constructor comment above) -- NOT re-read from a live parameter
++	// on every use, so it cannot be changed mid-session.
++	const bool _multi_instance;
+ 
+ 	void Run() override;
+ 

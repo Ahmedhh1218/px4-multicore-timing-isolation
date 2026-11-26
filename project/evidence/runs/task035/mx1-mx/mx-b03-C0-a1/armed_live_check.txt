@@ -1,0 +1,12 @@
+{
+  "arm_permitted": false,
+  "confirmation_token": "CONTAIN-25e4b2a427a7672e",
+  "failures": [
+    "--i-confirm-containment token missing or does not match this exact passed report"
+  ],
+  "gates_passed": false,
+  "live_version": "rq4-live-1",
+  "mode": "armed",
+  "platform": "pi",
+  "preflight_report_sha256": "25e4b2a427a7672ebec56f753c85724c8ac22242e63493c028074cb330a4b61c"
+}

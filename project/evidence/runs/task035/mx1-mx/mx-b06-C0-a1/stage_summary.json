@@ -1,0 +1,855 @@
+{
+ "armed_live_exit_code": 0,
+ "armed_live_started_host_monotonic": 47700.780044819,
+ "attempt": 1,
+ "block": 6,
+ "clock_skew_pi_minus_host_s": 1.2071421146392822,
+ "co_runner_copied": false,
+ "condition": "C0",
+ "gates": {
+  "armed_live_check_passed": true,
+  "clock_skew_within_30s": true,
+  "containment_preflight_passed": true,
+  "mavlink_ready": true,
+  "pi_final_disarmed": true,
+  "pi_teardown_clean": true,
+  "staged_tree_matches_commit": true
+ },
+ "go_ack": {
+  "co_runner_started": false,
+  "px4_pid": 45111
+ },
+ "go_acked_host_monotonic": 47700.779997589,
+ "go_sent_host_monotonic": 47700.717975502,
+ "inert_allowances_applied": {
+  "camera_trigger": {
+   "basis": [
+    "camera_trigger.cpp:278-292: GPIO / GENERIC_PWM / SEAGULL_MAP2_PWM interface construction is compiled only #ifdef __PX4_NUTTX; on POSIX only the no-I/O MAVLink CameraInterface can be constructed",
+    "interfaces/src/gpio.cpp, pwm.cpp, seagull_map2.cpp and their headers are wholly #ifdef __PX4_NUTTX",
+    "interfaces/src/camera_interface.h: base-class trigger/power/keep-alive methods are empty",
+    "W1 patches 0008/0010/0011 touch only mavlink_receiver, EKF2/EKF2Selector and VehicleIMU; W1H patch 0012 touches only platforms/posix/src/px4/common/drv_hrt.cpp",
+    "rcS (init.d and init.d-posix) starts camera_trigger only if TRIG_MODE > 0 (default 0)"
+   ],
+   "binary_check_record": "evidence/task035/a2_l1l2_attempt2_2026-09-28/task035-w1h-a2-elfcheck.json",
+   "binary_sha256": "5ee0e11a4df267aa6d87709e99f63fbaaed2089afdc664ca9b67577af5f0fcf1",
+   "evidence_class": "source-and-config inference plus a read-only inspection of this exact ELF: boards/scumaker/pilotpi/default.px4board sets CONFIG_DRIVERS_CAMERA_TRIGGER=y and the W1 overlay (SHA-256 2151940120a8e2a7...) does not unset it; the committed pi_elf_check record (binary_check_record, ladder L2) finds only the base CameraInterface class, none of the GPIO/PWM/Seagull interface classes, no forbidden output entry points, pwm_out_sim present and W1's boardconfig",
+   "platform": "pi",
+   "runtime_conditions": "TRIG_MODE reads back 0 and `camera_trigger status` answers 'not running' (rc 1)",
+   "source_commit": "d6f12ad1c4f70ad3230afd7d86e971421e02fef4"
+  }
+ },
+ "kind": "task035_mx_stage_summary",
+ "matrix_version": "rq4-mx-1",
+ "mode": "armed",
+ "params_applied": {
+  "COM_OBL_RC_ACT": 4.0,
+  "EKF2_MULTI_IMU": 1,
+  "EKF2_PREDICT_US": 40000,
+  "IMU_GYRO_RATEMAX": 800,
+  "SENS_IMU_MODE": 0,
+  "SYS_AUTOSTART": 1001,
+  "SYS_HITL": 1,
+  "THR_MDL_FAC": 1.0
+ },
+ "pi_result": {
+  "arming_commanded_by_this_process": false,
+  "binary_sha256": "5ee0e11a4df267aa6d87709e99f63fbaaed2089afdc664ca9b67577af5f0fcf1",
+  "build_profile": "W1H",
+  "clean_exit": true,
+  "final_disarmed": true,
+  "final_no_failsafe": true,
+  "final_state": {
+   "actuator_armed": "False",
+   "actuator_armed_age_s": 0.076788,
+   "class": "disarmed",
+   "commander_alive": true,
+   "commander_cycles": [
+    7673,
+    7728
+   ],
+   "commander_in_failsafe": false,
+   "commander_line": "Disarmed",
+   "fresh_limit_s": 1.0,
+   "vehicle_status_age_s": 0.062196,
+   "vehicle_status_arming_state": "1"
+  },
+  "kind": "task035_pi_stage",
+  "l3_dry_run_elf": false,
+  "logger_status_final": "INFO  [logger] Running in mode: all\nINFO  [logger] Number of subscriptions: 121 (3872 bytes)\nINFO  [logger] Not logging\n",
+  "mode": "armed",
+  "params_applied": {
+   "COM_OBL_RC_ACT": 4.0,
+   "EKF2_MULTI_IMU": 1,
+   "EKF2_PREDICT_US": 40000,
+   "IMU_GYRO_RATEMAX": 800,
+   "SENS_IMU_MODE": 0,
+   "SYS_AUTOSTART": 1001,
+   "SYS_HITL": 1,
+   "THR_MDL_FAC": 1.0
+  },
+  "px4_running_after": false,
+  "ready": true,
+  "states": [
+   {
+    "arm_state_known": true,
+    "commander_alive": null,
+    "commander_cycles": 45,
+    "disarmed": true,
+    "failsafe_no": true,
+    "nav_mode": "Hold",
+    "t_unix": 1790676903.17696,
+    "tag": "booted",
+    "user_nav_mode": "Hold"
+   },
+   {
+    "arm_state_known": true,
+    "commander_alive": true,
+    "commander_cycles": 145,
+    "disarmed": true,
+    "failsafe_no": true,
+    "nav_mode": "Hold",
+    "t_unix": 1790676904.191844,
+    "tag": "pre_mavlink",
+    "user_nav_mode": "Hold"
+   },
+   {
+    "arm_state_known": true,
+    "commander_alive": true,
+    "commander_cycles": 311,
+    "disarmed": true,
+    "failsafe_no": true,
+    "nav_mode": "Hold",
+    "t_unix": 1790676905.8724115,
+    "tag": "running",
+    "user_nav_mode": "Hold"
+   },
+   {
+    "arm_state_known": true,
+    "commander_alive": true,
+    "commander_cycles": 460,
+    "disarmed": true,
+    "failsafe_no": true,
+    "nav_mode": "Hold",
+    "t_unix": 1790676907.3880098,
+    "tag": "running",
+    "user_nav_mode": "Hold"
+   },
+   {
+    "arm_state_known": true,
+    "commander_alive": true,
+    "commander_cycles": 610,
+    "disarmed": true,
+    "failsafe_no": true,
+    "nav_mode": "Hold",
+    "t_unix": 1790676908.90495,
+    "tag": "running",
+    "user_nav_mode": "Hold"
+   },
+   {
+    "arm_state_known": true,
+    "commander_alive": true,
+    "commander_cycles": 759,
+    "disarmed": true,
+    "failsafe_no": true,
+    "nav_mode": "Hold",
+    "t_unix": 1790676910.4204504,
+    "tag": "running",
+    "user_nav_mode": "Hold"
+   },
+   {
+    "arm_state_known": true,
+    "commander_alive": true,
+    "commander_cycles": 909,
+    "disarmed": true,
+    "failsafe_no": true,
+    "nav_mode": "Hold",
+    "t_unix": 1790676911.9351814,
+    "tag": "running",
+    "user_nav_mode": "Hold"
+   },
+   {
+    "arm_state_known": true,
+    "commander_alive": true,
+    "commander_cycles": 1059,
+    "disarmed": true,
+    "failsafe_no": true,
+    "nav_mode": "Hold",
+    "t_unix": 1790676913.4511049,
+    "tag": "running",
+    "user_nav_mode": "Hold"
+   },
+   {
+    "arm_state_known": true,
+    "commander_alive": true,
+    "commander_cycles": 1208,
+    "disarmed": true,
+    "failsafe_no": true,
+    "nav_mode": "Hold",
+    "t_unix": 1790676914.9677982,
+    "tag": "running",
+    "user_nav_mode": "Hold"
+   },
+   {
+    "arm_state_known": true,
+    "commander_alive": true,
+    "commander_cycles": 1363,
+    "disarmed": true,
+    "failsafe_no": true,
+    "nav_mode": "Hold",
+    "t_unix": 1790676916.5403087,
+    "tag": "running",
+    "user_nav_mode": "Hold"
+   },
+   {
+    "arm_state_known": true,
+    "commander_alive": null,
+    "commander_cycles": 64,
+    "disarmed": false,
+    "failsafe_no": true,
+    "nav_mode": "Takeoff",
+    "t_unix": 1790676918.0570962,
+    "tag": "running",
+    "user_nav_mode": "Takeoff"
+   },
+   {
+    "arm_state_known": true,
+    "commander_alive": true,
+    "commander_cycles": 214,
+    "disarmed": false,
+    "failsafe_no": true,
+    "nav_mode": "Takeoff",
+    "t_unix": 1790676919.572828,
+    "tag": "running",
+    "user_nav_mode": "Takeoff"
+   },
+   {
+    "arm_state_known": true,
+    "commander_alive": true,
+    "commander_cycles": 363,
+    "disarmed": false,
+    "failsafe_no": true,
+    "nav_mode": "Takeoff",
+    "t_unix": 1790676921.0879397,
+    "tag": "running",
+    "user_nav_mode": "Takeoff"
+   },
+   {
+    "arm_state_known": true,
+    "commander_alive": true,
+    "commander_cycles": 513,
+    "disarmed": false,
+    "failsafe_no": true,
+    "nav_mode": "Takeoff",
+    "t_unix": 1790676922.6057067,
+    "tag": "running",
+    "user_nav_mode": "Takeoff"
+   },
+   {
+    "arm_state_known": true,
+    "commander_alive": true,
+    "commander_cycles": 663,
+    "disarmed": false,
+    "failsafe_no": true,
+    "nav_mode": "Hold",
+    "t_unix": 1790676924.1224804,
+    "tag": "running",
+    "user_nav_mode": "Hold"
+   },
+   {
+    "arm_state_known": true,
+    "commander_alive": true,
+    "commander_cycles": 812,
+    "disarmed": false,
+    "failsafe_no": true,
+    "nav_mode": "Hold",
+    "t_unix": 1790676925.6383512,
+    "tag": "running",
+    "user_nav_mode": "Hold"
+   },
+   {
+    "arm_state_known": true,
+    "commander_alive": true,
+    "commander_cycles": 967,
+    "disarmed": false,
+    "failsafe_no": true,
+    "nav_mode": "Hold",
+    "t_unix": 1790676927.210045,
+    "tag": "running",
+    "user_nav_mode": "Hold"
+   },
+   {
+    "arm_state_known": true,
+    "commander_alive": true,
+    "commander_cycles": 1117,
+    "disarmed": false,
+    "failsafe_no": true,
+    "nav_mode": "Hold",
+    "t_unix": 1790676928.726854,
+    "tag": "running",
+    "user_nav_mode": "Hold"
+   },
+   {
+    "arm_state_known": true,
+    "commander_alive": true,
+    "commander_cycles": 1267,
+    "disarmed": false,
+    "failsafe_no": true,
+    "nav_mode": "Hold",
+    "t_unix": 1790676930.24377,
+    "tag": "running",
+    "user_nav_mode": "Hold"
+   },
+   {
+    "arm_state_known": true,
+    "commander_alive": true,
+    "commander_cycles": 1416,
+    "disarmed": false,
+    "failsafe_no": true,
+    "nav_mode": "Hold",
+    "t_unix": 1790676931.7611666,
+    "tag": "running",
+    "user_nav_mode": "Hold"
+   },
+   {
+    "arm_state_known": true,
+    "commander_alive": true,
+    "commander_cycles": 1566,
+    "disarmed": false,
+    "failsafe_no": true,
+    "nav_mode": "Hold",
+    "t_unix": 1790676933.2788258,
+    "tag": "running",
+    "user_nav_mode": "Hold"
+   },
+   {
+    "arm_state_known": true,
+    "commander_alive": true,
+    "commander_cycles": 1716,
+    "disarmed": false,
+    "failsafe_no": true,
+    "nav_mode": "Hold",
+    "t_unix": 1790676934.7966259,
+    "tag": "running",
+    "user_nav_mode": "Hold"
+   },
+   {
+    "arm_state_known": true,
+    "commander_alive": true,
+    "commander_cycles": 1866,
+    "disarmed": false,
+    "failsafe_no": true,
+    "nav_mode": "Hold",
+    "t_unix": 1790676936.3131053,
+    "tag": "running",
+    "user_nav_mode": "Hold"
+   },
+   {
+    "arm_state_known": true,
+    "commander_alive": true,
+    "commander_cycles": 2021,
+    "disarmed": false,
+    "failsafe_no": true,
+    "nav_mode": "Offboard",
+    "t_unix": 1790676937.8918498,
+    "tag": "running",
+    "user_nav_mode": "Offboard"
+   },
+   {
+    "arm_state_known": true,
+    "commander_alive": true,
+    "commander_cycles": 2171,
+    "disarmed": false,
+    "failsafe_no": true,
+    "nav_mode": "Offboard",
+    "t_unix": 1790676939.4084024,
+    "tag": "running",
+    "user_nav_mode": "Offboard"
+   },
+   {
+    "arm_state_known": true,
+    "commander_alive": true,
+    "commander_cycles": 2321,
+    "disarmed": false,
+    "failsafe_no": true,
+    "nav_mode": "Offboard",
+    "t_unix": 1790676940.9258895,
+    "tag": "running",
+    "user_nav_mode": "Offboard"
+   },
+   {
+    "arm_state_known": true,
+    "commander_alive": true,
+    "commander_cycles": 2470,
+    "disarmed": false,
+    "failsafe_no": true,
+    "nav_mode": "Offboard",
+    "t_unix": 1790676942.444695,
+    "tag": "running",
+    "user_nav_mode": "Offboard"
+   },
+   {
+    "arm_state_known": true,
+    "commander_alive": true,
+    "commander_cycles": 2620,
+    "disarmed": false,
+    "failsafe_no": true,
+    "nav_mode": "Offboard",
+    "t_unix": 1790676943.9619575,
+    "tag": "running",
+    "user_nav_mode": "Offboard"
+   },
+   {
+    "arm_state_known": true,
+    "commander_alive": true,
+    "commander_cycles": 2770,
+    "disarmed": false,
+    "failsafe_no": true,
+    "nav_mode": "Offboard",
+    "t_unix": 1790676945.4789793,
+    "tag": "running",
+    "user_nav_mode": "Offboard"
+   },
+   {
+    "arm_state_known": true,
+    "commander_alive": true,
+    "commander_cycles": 2920,
+    "disarmed": false,
+    "failsafe_no": true,
+    "nav_mode": "Offboard",
+    "t_unix": 1790676946.9964178,
+    "tag": "running",
+    "user_nav_mode": "Offboard"
+   },
+   {
+    "arm_state_known": true,
+    "commander_alive": true,
+    "commander_cycles": 3076,
+    "disarmed": false,
+    "failsafe_no": true,
+    "nav_mode": "Offboard",
+    "t_unix": 1790676948.5804265,
+    "tag": "running",
+    "user_nav_mode": "Offboard"
+   },
+   {
+    "arm_state_known": true,
+    "commander_alive": true,
+    "commander_cycles": 3225,
+    "disarmed": false,
+    "failsafe_no": true,
+    "nav_mode": "Offboard",
+    "t_unix": 1790676950.097216,
+    "tag": "running",
+    "user_nav_mode": "Offboard"
+   },
+   {
+    "arm_state_known": true,
+    "commander_alive": true,
+    "commander_cycles": 3375,
+    "disarmed": false,
+    "failsafe_no": true,
+    "nav_mode": "Offboard",
+    "t_unix": 1790676951.6165879,
+    "tag": "running",
+    "user_nav_mode": "Offboard"
+   },
+   {
+    "arm_state_known": true,
+    "commander_alive": true,
+    "commander_cycles": 3525,
+    "disarmed": false,
+    "failsafe_no": true,
+    "nav_mode": "Offboard",
+    "t_unix": 1790676953.1343915,
+    "tag": "running",
+    "user_nav_mode": "Offboard"
+   },
+   {
+    "arm_state_known": true,
+    "commander_alive": true,
+    "commander_cycles": 3675,
+    "disarmed": false,
+    "failsafe_no": true,
+    "nav_mode": "Offboard",
+    "t_unix": 1790676954.6519885,
+    "tag": "running",
+    "user_nav_mode": "Offboard"
+   },
+   {
+    "arm_state_known": true,
+    "commander_alive": true,
+    "commander_cycles": 3825,
+    "disarmed": false,
+    "failsafe_no": true,
+    "nav_mode": "Offboard",
+    "t_unix": 1790676956.1699102,
+    "tag": "running",
+    "user_nav_mode": "Offboard"
+   },
+   {
+    "arm_state_known": true,
+    "commander_alive": true,
+    "commander_cycles": 3974,
+    "disarmed": false,
+    "failsafe_no": true,
+    "nav_mode": "Offboard",
+    "t_unix": 1790676957.6876137,
+    "tag": "running",
+    "user_nav_mode": "Offboard"
+   },
+   {
+    "arm_state_known": true,
+    "commander_alive": true,
+    "commander_cycles": 4131,
+    "disarmed": false,
+    "failsafe_no": true,
+    "nav_mode": "Offboard",
+    "t_unix": 1790676959.2817693,
+    "tag": "running",
+    "user_nav_mode": "Offboard"
+   },
+   {
+    "arm_state_known": true,
+    "commander_alive": true,
+    "commander_cycles": 4281,
+    "disarmed": false,
+    "failsafe_no": true,
+    "nav_mode": "Offboard",
+    "t_unix": 1790676960.8010435,
+    "tag": "running",
+    "user_nav_mode": "Offboard"
+   },
+   {
+    "arm_state_known": true,
+    "commander_alive": true,
+    "commander_cycles": 4432,
+    "disarmed": false,
+    "failsafe_no": true,
+    "nav_mode": "Offboard",
+    "t_unix": 1790676962.319254,
+    "tag": "running",
+    "user_nav_mode": "Offboard"
+   },
+   {
+    "arm_state_known": true,
+    "commander_alive": true,
+    "commander_cycles": 4581,
+    "disarmed": false,
+    "failsafe_no": true,
+    "nav_mode": "Offboard",
+    "t_unix": 1790676963.837436,
+    "tag": "running",
+    "user_nav_mode": "Offboard"
+   },
+   {
+    "arm_state_known": true,
+    "commander_alive": true,
+    "commander_cycles": 4731,
+    "disarmed": false,
+    "failsafe_no": true,
+    "nav_mode": "Offboard",
+    "t_unix": 1790676965.3562996,
+    "tag": "running",
+    "user_nav_mode": "Offboard"
+   },
+   {
+    "arm_state_known": true,
+    "commander_alive": true,
+    "commander_cycles": 4881,
+    "disarmed": false,
+    "failsafe_no": true,
+    "nav_mode": "Offboard",
+    "t_unix": 1790676966.8746912,
+    "tag": "running",
+    "user_nav_mode": "Offboard"
+   },
+   {
+    "arm_state_known": true,
+    "commander_alive": true,
+    "commander_cycles": 5031,
+    "disarmed": false,
+    "failsafe_no": true,
+    "nav_mode": "Offboard",
+    "t_unix": 1790676968.3941128,
+    "tag": "running",
+    "user_nav_mode": "Offboard"
+   },
+   {
+    "arm_state_known": true,
+    "commander_alive": true,
+    "commander_cycles": 5187,
+    "disarmed": false,
+    "failsafe_no": true,
+    "nav_mode": "Offboard",
+    "t_unix": 1790676969.9826512,
+    "tag": "running",
+    "user_nav_mode": "Offboard"
+   },
+   {
+    "arm_state_known": true,
+    "commander_alive": true,
+    "commander_cycles": 5337,
+    "disarmed": false,
+    "failsafe_no": true,
+    "nav_mode": "Offboard",
+    "t_unix": 1790676971.5021927,
+    "tag": "running",
+    "user_nav_mode": "Offboard"
+   },
+   {
+    "arm_state_known": true,
+    "commander_alive": true,
+    "commander_cycles": 5487,
+    "disarmed": false,
+    "failsafe_no": true,
+    "nav_mode": "Offboard",
+    "t_unix": 1790676973.021635,
+    "tag": "running",
+    "user_nav_mode": "Offboard"
+   },
+   {
+    "arm_state_known": true,
+    "commander_alive": true,
+    "commander_cycles": 5637,
+    "disarmed": false,
+    "failsafe_no": true,
+    "nav_mode": "Offboard",
+    "t_unix": 1790676974.5406485,
+    "tag": "running",
+    "user_nav_mode": "Offboard"
+   },
+   {
+    "arm_state_known": true,
+    "commander_alive": true,
+    "commander_cycles": 5787,
+    "disarmed": false,
+    "failsafe_no": true,
+    "nav_mode": "Offboard",
+    "t_unix": 1790676976.060156,
+    "tag": "running",
+    "user_nav_mode": "Offboard"
+   },
+   {
+    "arm_state_known": true,
+    "commander_alive": true,
+    "commander_cycles": 5937,
+    "disarmed": false,
+    "failsafe_no": true,
+    "nav_mode": "Offboard",
+    "t_unix": 1790676977.5785701,
+    "tag": "running",
+    "user_nav_mode": "Offboard"
+   },
+   {
+    "arm_state_known": true,
+    "commander_alive": true,
+    "commander_cycles": 6087,
+    "disarmed": false,
+    "failsafe_no": true,
+    "nav_mode": "Offboard",
+    "t_unix": 1790676979.0982947,
+    "tag": "running",
+    "user_nav_mode": "Offboard"
+   },
+   {
+    "arm_state_known": true,
+    "commander_alive": true,
+    "commander_cycles": 6245,
+    "disarmed": false,
+    "failsafe_no": true,
+    "nav_mode": "Offboard",
+    "t_unix": 1790676980.6970885,
+    "tag": "running",
+    "user_nav_mode": "Offboard"
+   },
+   {
+    "arm_state_known": true,
+    "commander_alive": true,
+    "commander_cycles": 6395,
+    "disarmed": false,
+    "failsafe_no": true,
+    "nav_mode": "Offboard",
+    "t_unix": 1790676982.2174788,
+    "tag": "running",
+    "user_nav_mode": "Offboard"
+   },
+   {
+    "arm_state_known": true,
+    "commander_alive": true,
+    "commander_cycles": 6547,
+    "disarmed": false,
+    "failsafe_no": true,
+    "nav_mode": "Land",
+    "t_unix": 1790676983.7360687,
+    "tag": "running",
+    "user_nav_mode": "Land"
+   },
+   {
+    "arm_state_known": true,
+    "commander_alive": true,
+    "commander_cycles": 6697,
+    "disarmed": false,
+    "failsafe_no": true,
+    "nav_mode": "Land",
+    "t_unix": 1790676985.255112,
+    "tag": "running",
+    "user_nav_mode": "Land"
+   },
+   {
+    "arm_state_known": true,
+    "commander_alive": true,
+    "commander_cycles": 6846,
+    "disarmed": false,
+    "failsafe_no": true,
+    "nav_mode": "Land",
+    "t_unix": 1790676986.774506,
+    "tag": "running",
+    "user_nav_mode": "Land"
+   },
+   {
+    "arm_state_known": true,
+    "commander_alive": true,
+    "commander_cycles": 6997,
+    "disarmed": false,
+    "failsafe_no": true,
+    "nav_mode": "Land",
+    "t_unix": 1790676988.2938836,
+    "tag": "running",
+    "user_nav_mode": "Land"
+   },
+   {
+    "arm_state_known": true,
+    "commander_alive": true,
+    "commander_cycles": 7146,
+    "disarmed": false,
+    "failsafe_no": true,
+    "nav_mode": "Land",
+    "t_unix": 1790676989.8135805,
+    "tag": "running",
+    "user_nav_mode": "Land"
+   },
+   {
+    "arm_state_known": true,
+    "commander_alive": true,
+    "commander_cycles": 7304,
+    "disarmed": false,
+    "failsafe_no": true,
+    "nav_mode": "Land",
+    "t_unix": 1790676991.4153838,
+    "tag": "running",
+    "user_nav_mode": "Land"
+   },
+   {
+    "arm_state_known": true,
+    "commander_alive": true,
+    "commander_cycles": 7454,
+    "disarmed": true,
+    "failsafe_no": true,
+    "nav_mode": "Offboard",
+    "t_unix": 1790676992.935042,
+    "tag": "running",
+    "user_nav_mode": "Offboard"
+   },
+   {
+    "arm_state_known": true,
+    "commander_alive": true,
+    "commander_cycles": 7605,
+    "disarmed": true,
+    "failsafe_no": true,
+    "nav_mode": "Offboard",
+    "t_unix": 1790676994.456249,
+    "tag": "running",
+    "user_nav_mode": "Offboard"
+   },
+   {
+    "arm_state_known": true,
+    "commander_alive": true,
+    "commander_cycles": 7671,
+    "disarmed": true,
+    "failsafe_no": true,
+    "nav_mode": "Offboard",
+    "t_unix": 1790676995.1339154,
+    "tag": "running",
+    "user_nav_mode": "Offboard"
+   }
+  ],
+  "ulog_files": [
+   "storage/log/2026-09-29/10_15_16.ulg"
+  ]
+ },
+ "pi_run_copied": true,
+ "platform_ready": {
+  "before": {
+   "cpu_freq_khz": [
+    1300000,
+    1300000,
+    1300000,
+    1300000
+   ],
+   "governor": "ondemand",
+   "kernel": "5.15.0-1108-raspi",
+   "libc": "glibc 2.35",
+   "loadavg": [
+    "0.24",
+    "0.77",
+    "0.71"
+   ],
+   "mem_available_kb": 7484520,
+   "monotonic_s": 90187.390801286,
+   "psi_cpu": {
+    "avg10": 0.0,
+    "avg300": 0.85,
+    "avg60": 0.16
+   },
+   "psi_memory": {
+    "avg10": 0.0,
+    "avg300": 0.0,
+    "avg60": 0.0
+   },
+   "temp_c": "33.6'C",
+   "throttled": "0x0",
+   "uptime_s": 90187.39
+  },
+  "co_runner_ready": false
+ },
+ "preflight_failed_checks": [],
+ "quiet_gate": {
+  "load1": 0.24,
+  "overall_busy_fraction": 0.0006244536030972898,
+  "per_cpu_busy_fraction": {
+   "0": 0.000999000999000999,
+   "1": 0.0,
+   "2": 0.0004997501249375312,
+   "3": 0.000998502246630055
+  },
+  "quiet": true,
+  "temp_c": 33.6,
+  "temp_max_c": 45.0,
+  "top_processes": [
+   "0.5 systemd",
+   "0.1 kworker/0:3-mm_percpu_wq",
+   "0.1 kworker/1:1-events"
+  ],
+  "waited_s": 120.45980547599902,
+  "window_s": 20.0
+ },
+ "runner_started": true,
+ "slot": "mx-b06-C0",
+ "source_commit": "03d6929603ed87dfaee16ab93e2ca083639d1269",
+ "spec_sha256": "531d1c1ac0d5fbb3824bc34f3d69cb9f4a33ad43c38d55f09a26dead025bf5f8",
+ "stage": "MX",
+ "stage_hashes": {
+  "common_pil/__init__.py": "ebb006a2284916d61dda3b529eb5a98b095742889fa3e63f288b9b3d95756f22",
+  "common_pil/armed_matrix/__init__.py": "2c3d4a42d6b9ff3134b891a47c60f54e292811c079dec4fba57e9f7f3831e652",
+  "common_pil/armed_matrix/pi_session.py": "97ed29352f9f963e3238da3deae1b9fa6b562cc1b7d124c5c98d2b36b4d66419",
+  "common_pil/membw/__init__.py": "d10db2acf6bd73cfe0c9fd046d47cc9a41d852fadfa855cf13a9e9bad468cf67",
+  "common_pil/membw/mb1.c": "e140e2a213b14df1d11f9be931a708c4a79b75a91e88a5cbdcda6104059a8cd2",
+  "common_pil/membw/mb1_spec.json": "77642fe3394e677e1f0a25a2b82fde1e1bd06557370ccb1dabdb7d5ddeaa2465",
+  "common_pil/membw/mb_placements_v2.json": "6255a85b56959967430a21858a0e3db72a8bc35da229e120f66f9ecf3edbfe83",
+  "common_pil/membw/pi_membw.py": "a3e5083a8a45d18da9a683641708f448689bcb2824e6282f0022caa43230c4b4",
+  "common_pil/pi_armed_runtime.py": "8a13650c41f42a4a5209f347aeb08b50d37ebb3dca784dd514205c77328d395e",
+  "common_pil/pi_build_profiles.json": "1adc6395d6dd2782777e3b42cdf8e4c5fca247e74ef94b2d6b3e748ed02679df",
+  "common_pil/pi_runtime.py": "02c172c0750d8c057cbf815f563d6923c6b658cc0b4626e10c3fc3a9dc8f7b46"
+ },
+ "window": "W-2026-09-29-RQ4-A2-MX"
+}

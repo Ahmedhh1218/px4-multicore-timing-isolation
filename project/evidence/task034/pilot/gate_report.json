@@ -1,0 +1,97 @@
+{
+  "P1_lifecycle": {
+    "required": 10,
+    "slots": 12,
+    "status": "PASS",
+    "valid_runs": 12
+  },
+  "P2_manipulation": {
+    "bw_delivered_GBps": [
+      2.713,
+      2.705,
+      2.844
+    ],
+    "bw_min_GBps": 1.7,
+    "min_cpu_fraction_over_all_load_runs": 0.9939115473821429,
+    "status": "PASS",
+    "victim_probe": {
+      "dram": {
+        "bw_slowdown": 6.706,
+        "cpu_control_slowdown": 1.018
+      },
+      "l2": {
+        "bw_slowdown": 31.674,
+        "cpu_control_slowdown": 0.962
+      }
+    }
+  },
+  "P3a_target_timestamps_monotonic": {
+    "backward_steps": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "status": "PASS"
+  },
+  "P3b_c0_between_run_sd": {
+    "c0_values_ms": [
+      11.679,
+      11.695,
+      11.733
+    ],
+    "limit_ms": 0.5,
+    "sd_ms": 0.02773685875028644,
+    "status": "PASS"
+  },
+  "P3c_positive_control_detectable": {
+    "max_c0_ms": 11.733,
+    "note": "PC = 3 unpinned compute threads. It does not oversubscribe the 4 cores, so it does not contend with PX4 for a run queue",
+    "pc_minus_max_c0_per_block_ms": {
+      "1": 0.484,
+      "2": 1.205,
+      "3": 1.456999999999999
+    },
+    "pc_values_ms": {
+      "1": 12.217,
+      "2": 12.938,
+      "3": 13.19
+    },
+    "rule": "every PC run must exceed the largest C0 value by >= 1 ms",
+    "status": "FAIL",
+    "threshold_ms": 1.0
+  },
+  "P4_platform": {
+    "caveat": "passes the declared per-run checks; it is not evidence that the earlier abrupt reset is understood or will not recur",
+    "kernels": [
+      "5.15.0-1105-raspi"
+    ],
+    "runs": 12,
+    "runs_clean": 12,
+    "status": "PASS",
+    "teardown": {
+      "cr1": 0,
+      "mb1": 0,
+      "px4": 0
+    }
+  },
+  "overall": {
+    "consequence_as_declared": "stop and report the methodological blocker; do not scale up",
+    "failed_gates": [
+      "P3c_positive_control_detectable"
+    ],
+    "pilot_passes": false
+  },
+  "source": {
+    "accepted_runs": 12,
+    "not_accepted_attempts": []
+  }
+}

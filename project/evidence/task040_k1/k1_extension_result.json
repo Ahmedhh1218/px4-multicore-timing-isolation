@@ -1,0 +1,370 @@
+{
+ "e1_study_b": {
+  "count_ratio_actuator_over_sensor_max": 1.0037954900647466,
+  "count_ratio_actuator_over_sensor_min": 0.999325994158616,
+  "of_which_spanned_by_actuator_interval_over_15ms": 21,
+  "runs": [
+   {
+    "actuator_intervals_spanning_sensor_gaps_over_15ms_ms": [
+     24.527,
+     16.926,
+     11.543,
+     11.698,
+     9.864,
+     8.932,
+     22.4
+    ],
+    "actuator_n": 4444,
+    "actuator_over_15ms": 6,
+    "actuator_p99_9_ms": 16.926,
+    "actuator_rate_hz": 96.17650655367235,
+    "attempt": "mx-b01-BW-a1",
+    "block": 1,
+    "condition": "BW",
+    "sensor_n": 4443,
+    "sensor_over_15ms": 7,
+    "sensor_p99_9_ms": 20.034,
+    "spanning_intervals_over_15ms": 3
+   },
+   {
+    "actuator_intervals_spanning_sensor_gaps_over_15ms_ms": [],
+    "actuator_n": 4418,
+    "actuator_over_15ms": 0,
+    "actuator_p99_9_ms": 12.498,
+    "actuator_rate_hz": 99.24520616669312,
+    "attempt": "mx-b01-C0-a1",
+    "block": 1,
+    "condition": "C0",
+    "sensor_n": 4418,
+    "sensor_over_15ms": 0,
+    "sensor_p99_9_ms": 12.196,
+    "spanning_intervals_over_15ms": 0
+   },
+   {
+    "actuator_intervals_spanning_sensor_gaps_over_15ms_ms": [
+     10.122,
+     9.281,
+     10.653,
+     10.75,
+     10.816
+    ],
+    "actuator_n": 4412,
+    "actuator_over_15ms": 2,
+    "actuator_p99_9_ms": 13.722,
+    "actuator_rate_hz": 96.27123248828245,
+    "attempt": "mx-b02-BW-a1",
+    "block": 2,
+    "condition": "BW",
+    "sensor_n": 4409,
+    "sensor_over_15ms": 5,
+    "sensor_p99_9_ms": 19.904,
+    "spanning_intervals_over_15ms": 0
+   },
+   {
+    "actuator_intervals_spanning_sensor_gaps_over_15ms_ms": [
+     15.092
+    ],
+    "actuator_n": 4465,
+    "actuator_over_15ms": 1,
+    "actuator_p99_9_ms": 12.952,
+    "actuator_rate_hz": 98.00637814268077,
+    "attempt": "mx-b02-C0-a1",
+    "block": 2,
+    "condition": "C0",
+    "sensor_n": 4465,
+    "sensor_over_15ms": 1,
+    "sensor_p99_9_ms": 12.571,
+    "spanning_intervals_over_15ms": 1
+   },
+   {
+    "actuator_intervals_spanning_sensor_gaps_over_15ms_ms": [
+     10.351,
+     10.697,
+     10.658,
+     20.211,
+     17.219,
+     9.906,
+     10.479
+    ],
+    "actuator_n": 4425,
+    "actuator_over_15ms": 3,
+    "actuator_p99_9_ms": 14.168,
+    "actuator_rate_hz": 97.07773631395924,
+    "attempt": "mx-b03-BW-a1",
+    "block": 3,
+    "condition": "BW",
+    "sensor_n": 4420,
+    "sensor_over_15ms": 7,
+    "sensor_p99_9_ms": 19.887,
+    "spanning_intervals_over_15ms": 2
+   },
+   {
+    "actuator_intervals_spanning_sensor_gaps_over_15ms_ms": [
+     10.08,
+     10.171,
+     9.544,
+     10.625,
+     10.135
+    ],
+    "actuator_n": 4414,
+    "actuator_over_15ms": 0,
+    "actuator_p99_9_ms": 12.558,
+    "actuator_rate_hz": 97.41202538540163,
+    "attempt": "mx-b03-C0-a1",
+    "block": 3,
+    "condition": "C0",
+    "sensor_n": 4409,
+    "sensor_over_15ms": 5,
+    "sensor_p99_9_ms": 19.951,
+    "spanning_intervals_over_15ms": 0
+   },
+   {
+    "actuator_intervals_spanning_sensor_gaps_over_15ms_ms": [
+     14.841,
+     20.396,
+     17.304,
+     19.376,
+     10.027
+    ],
+    "actuator_n": 4406,
+    "actuator_over_15ms": 8,
+    "actuator_p99_9_ms": 17.304,
+    "actuator_rate_hz": 97.38061617280914,
+    "attempt": "mx-b04-BW-a1",
+    "block": 4,
+    "condition": "BW",
+    "sensor_n": 4407,
+    "sensor_over_15ms": 5,
+    "sensor_p99_9_ms": 15.196,
+    "spanning_intervals_over_15ms": 3
+   },
+   {
+    "actuator_intervals_spanning_sensor_gaps_over_15ms_ms": [],
+    "actuator_n": 4408,
+    "actuator_over_15ms": 0,
+    "actuator_p99_9_ms": 12.197,
+    "actuator_rate_hz": 96.99164148614435,
+    "attempt": "mx-b04-C0-a1",
+    "block": 4,
+    "condition": "C0",
+    "sensor_n": 4408,
+    "sensor_over_15ms": 0,
+    "sensor_p99_9_ms": 11.984,
+    "spanning_intervals_over_15ms": 0
+   },
+   {
+    "actuator_intervals_spanning_sensor_gaps_over_15ms_ms": [
+     10.595,
+     10.451,
+     15.333,
+     10.338,
+     16.383,
+     11.165,
+     20.73,
+     9.941
+    ],
+    "actuator_n": 4418,
+    "actuator_over_15ms": 5,
+    "actuator_p99_9_ms": 15.333,
+    "actuator_rate_hz": 96.94621614001956,
+    "attempt": "mx-b05-BW-a1",
+    "block": 5,
+    "condition": "BW",
+    "sensor_n": 4414,
+    "sensor_over_15ms": 8,
+    "sensor_p99_9_ms": 20.474,
+    "spanning_intervals_over_15ms": 3
+   },
+   {
+    "actuator_intervals_spanning_sensor_gaps_over_15ms_ms": [
+     9.928,
+     10.539,
+     10.656,
+     9.758,
+     9.819,
+     10.133,
+     11.214,
+     10.012,
+     9.902,
+     9.755
+    ],
+    "actuator_n": 4435,
+    "actuator_over_15ms": 1,
+    "actuator_p99_9_ms": 11.842,
+    "actuator_rate_hz": 97.17547025509043,
+    "attempt": "mx-b05-C0-a1",
+    "block": 5,
+    "condition": "C0",
+    "sensor_n": 4426,
+    "sensor_over_15ms": 10,
+    "sensor_p99_9_ms": 20.237,
+    "spanning_intervals_over_15ms": 0
+   },
+   {
+    "actuator_intervals_spanning_sensor_gaps_over_15ms_ms": [
+     18.337,
+     17.961,
+     10.999
+    ],
+    "actuator_n": 4458,
+    "actuator_over_15ms": 4,
+    "actuator_p99_9_ms": 14.716,
+    "actuator_rate_hz": 98.2138888718111,
+    "attempt": "mx-b06-BW-a1",
+    "block": 6,
+    "condition": "BW",
+    "sensor_n": 4457,
+    "sensor_over_15ms": 3,
+    "sensor_p99_9_ms": 13.713,
+    "spanning_intervals_over_15ms": 2
+   },
+   {
+    "actuator_intervals_spanning_sensor_gaps_over_15ms_ms": [
+     10.286,
+     10.391,
+     10.557,
+     10.271,
+     10.227,
+     11.006,
+     10.23
+    ],
+    "actuator_n": 4412,
+    "actuator_over_15ms": 0,
+    "actuator_p99_9_ms": 12.282,
+    "actuator_rate_hz": 95.6410159673446,
+    "attempt": "mx-b06-C0-a1",
+    "block": 6,
+    "condition": "C0",
+    "sensor_n": 4405,
+    "sensor_over_15ms": 7,
+    "sensor_p99_9_ms": 20.551,
+    "spanning_intervals_over_15ms": 0
+   },
+   {
+    "actuator_intervals_spanning_sensor_gaps_over_15ms_ms": [
+     9.371,
+     12.627,
+     16.0,
+     17.25,
+     23.455,
+     10.327,
+     15.447,
+     10.205
+    ],
+    "actuator_n": 4427,
+    "actuator_over_15ms": 6,
+    "actuator_p99_9_ms": 16.0,
+    "actuator_rate_hz": 97.49164096185527,
+    "attempt": "mx-b07-BW-a1",
+    "block": 7,
+    "condition": "BW",
+    "sensor_n": 4424,
+    "sensor_over_15ms": 8,
+    "sensor_p99_9_ms": 20.245,
+    "spanning_intervals_over_15ms": 4
+   },
+   {
+    "actuator_intervals_spanning_sensor_gaps_over_15ms_ms": [
+     10.357,
+     10.741,
+     10.04,
+     11.082,
+     10.585,
+     10.523,
+     10.717,
+     9.867,
+     9.798,
+     10.553,
+     9.877,
+     10.366,
+     10.403,
+     10.471,
+     10.419,
+     10.851,
+     9.456
+    ],
+    "actuator_n": 4496,
+    "actuator_over_15ms": 0,
+    "actuator_p99_9_ms": 12.263,
+    "actuator_rate_hz": 96.90428430764142,
+    "attempt": "mx-b07-C0-a1",
+    "block": 7,
+    "condition": "C0",
+    "sensor_n": 4479,
+    "sensor_over_15ms": 17,
+    "sensor_p99_9_ms": 21.503,
+    "spanning_intervals_over_15ms": 0
+   },
+   {
+    "actuator_intervals_spanning_sensor_gaps_over_15ms_ms": [
+     16.605,
+     15.546,
+     17.419,
+     10.544,
+     9.186
+    ],
+    "actuator_n": 4448,
+    "actuator_over_15ms": 12,
+    "actuator_p99_9_ms": 19.896,
+    "actuator_rate_hz": 98.09408941531025,
+    "attempt": "mx-b08-BW-a1",
+    "block": 8,
+    "condition": "BW",
+    "sensor_n": 4451,
+    "sensor_over_15ms": 5,
+    "sensor_p99_9_ms": 15.148,
+    "spanning_intervals_over_15ms": 3
+   },
+   {
+    "actuator_intervals_spanning_sensor_gaps_over_15ms_ms": [
+     9.736,
+     10.788,
+     9.962
+    ],
+    "actuator_n": 4438,
+    "actuator_over_15ms": 0,
+    "actuator_p99_9_ms": 12.333,
+    "actuator_rate_hz": 97.13416982848933,
+    "attempt": "mx-b08-C0-a1",
+    "block": 8,
+    "condition": "C0",
+    "sensor_n": 4435,
+    "sensor_over_15ms": 3,
+    "sensor_p99_9_ms": 12.924,
+    "spanning_intervals_over_15ms": 0
+   }
+  ],
+  "total_sensor_gaps_over_15ms": 91
+ },
+ "e2_study_a_proxy": {
+  "BW": {
+   "max": 10.511,
+   "min": 10.048,
+   "n_intervals_max": 27985,
+   "n_intervals_median": 27978,
+   "n_intervals_min": 27972,
+   "pi_clock_median_interval_ms_median": 10.31,
+   "runs": 15
+  },
+  "C0": {
+   "max": 10.509,
+   "min": 10.05,
+   "n_intervals_max": 27998,
+   "n_intervals_median": 27997,
+   "n_intervals_min": 27994,
+   "pi_clock_median_interval_ms_median": 10.34,
+   "runs": 15
+  },
+  "CPU": {
+   "max": 10.509,
+   "min": 10.12,
+   "n_intervals_max": 27998,
+   "n_intervals_median": 27996,
+   "n_intervals_min": 27994,
+   "pi_clock_median_interval_ms_median": 10.307,
+   "runs": 15
+  }
+ },
+ "schema": "task040-k1-ext-1",
+ "status": "post hoc, exploratory, added after k1_result.json; frozen analyses unchanged"
+}

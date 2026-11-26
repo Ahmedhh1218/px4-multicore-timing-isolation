@@ -1,0 +1,740 @@
+{
+  "accepted_runs": 45,
+  "analysis": {
+    "analysis_unit": "randomised block (paired within block)",
+    "blocks": 15,
+    "contrasts": {
+      "cpu_effect": {
+        "blocks": 15,
+        "ci_beyond_sesoi": false,
+        "ci_excludes_zero": true,
+        "ci_half_width": 0.14324999999999966,
+        "fraction_blocks_positive": 1.0,
+        "hl_ci95": [
+          0.4375,
+          0.7239999999999993
+        ],
+        "hl_ci_familywise_98_33": [
+          0.38950000000000085,
+          0.7484999999999999
+        ],
+        "hodges_lehmann_paired": 0.5757499999999998,
+        "holm_adjusted_p": 0.00018310546875,
+        "magnitude_interval": "familywise 98.33% CI",
+        "meaning": "extra CPU work (and its DVFS/thermal side effects) with no shared run queue",
+        "median_paired_difference": 0.6560000000000006,
+        "meets_evidence_rule": false,
+        "paired_differences": [
+          0.577,
+          0.7889999999999997,
+          0.8689999999999998,
+          0.35999999999999943,
+          0.661999999999999,
+          0.6560000000000006,
+          0.8109999999999999,
+          0.3730000000000011,
+          0.5469999999999988,
+          0.3280000000000012,
+          0.22299999999999898,
+          0.7409999999999997,
+          0.023000000000001464,
+          0.7560000000000002,
+          0.7859999999999996
+        ],
+        "signed_rank": {
+          "method": "exact signed-rank permutation (dynamic programme, ties by midranks)",
+          "n_dropped_zero": 0,
+          "n_nonzero": 15,
+          "p": 6.103515625e-05,
+          "w_plus": 120.0
+        },
+        "verdict": "non-zero shift detected; a magnitude of at least the SESOI is not established (familywise 98.33% CI reaches into +/-SESOI)"
+      },
+      "memory_effect": {
+        "blocks": 15,
+        "ci_beyond_sesoi": true,
+        "ci_excludes_zero": true,
+        "ci_half_width": 0.4571656249999978,
+        "fraction_blocks_positive": 1.0,
+        "hl_ci95": [
+          2.5044187500000037,
+          3.4187499999999993
+        ],
+        "hl_ci_familywise_98_33": [
+          2.3419999999999996,
+          3.6049999999999986
+        ],
+        "hodges_lehmann_paired": 3.07825,
+        "holm_adjusted_p": 0.00018310546875,
+        "magnitude_interval": "familywise 98.33% CI",
+        "meaning": "extra pressure on shared cache/DRAM beyond equal CPU demand",
+        "median_paired_difference": 3.1470000000000002,
+        "meets_evidence_rule": true,
+        "paired_differences": [
+          3.1470000000000002,
+          4.201999999999998,
+          4.292,
+          2.9239999999999995,
+          1.3930000000000007,
+          3.9189999999999987,
+          2.630000000000001,
+          3.366999999999999,
+          3.306000000000001,
+          3.2909999999999986,
+          2.2220000000000013,
+          3.0860000000000003,
+          2.266,
+          3.3180000000000014,
+          1.1509999999999998
+        ],
+        "signed_rank": {
+          "method": "exact signed-rank permutation (dynamic programme, ties by midranks)",
+          "n_dropped_zero": 0,
+          "n_nonzero": 15,
+          "p": 6.103515625e-05,
+          "w_plus": 120.0
+        },
+        "verdict": "effect of at least the SESOI supported (familywise 98.33% CI entirely beyond +/-SESOI)"
+      },
+      "total_effect": {
+        "blocks": 15,
+        "ci_beyond_sesoi": true,
+        "ci_excludes_zero": true,
+        "ci_half_width": 0.5714999999999995,
+        "fraction_blocks_positive": 1.0,
+        "hl_ci95": [
+          2.9540000000000006,
+          4.0969999999999995
+        ],
+        "hl_ci_familywise_98_33": [
+          2.8819999999999997,
+          4.208175000000001
+        ],
+        "hodges_lehmann_paired": 3.59925,
+        "holm_adjusted_p": 0.00018310546875,
+        "magnitude_interval": "familywise 98.33% CI",
+        "meaning": "total effect of the bandwidth co-runner",
+        "median_paired_difference": 3.724,
+        "meets_evidence_rule": true,
+        "paired_differences": [
+          3.724,
+          4.990999999999998,
+          5.161,
+          3.283999999999999,
+          2.0549999999999997,
+          4.574999999999999,
+          3.4410000000000007,
+          3.74,
+          3.8529999999999998,
+          3.6189999999999998,
+          2.4450000000000003,
+          3.827,
+          2.2890000000000015,
+          4.074000000000002,
+          1.9369999999999994
+        ],
+        "signed_rank": {
+          "method": "exact signed-rank permutation (dynamic programme, ties by midranks)",
+          "n_dropped_zero": 0,
+          "n_nonzero": 15,
+          "p": 6.103515625e-05,
+          "w_plus": 120.0
+        },
+        "verdict": "effect of at least the SESOI supported (familywise 98.33% CI entirely beyond +/-SESOI)"
+      }
+    },
+    "descriptives": {
+      "BW": {
+        "max": 16.714,
+        "median": 15.423,
+        "min": 13.743,
+        "sd": 0.8896544968747829
+      },
+      "C0": {
+        "max": 12.072,
+        "median": 11.85,
+        "min": 11.351,
+        "sd": 0.2167298735643936
+      },
+      "CPU": {
+        "max": 12.846,
+        "median": 12.276,
+        "min": 12.031,
+        "sd": 0.22725060636935157
+      }
+    },
+    "design": "mb-4",
+    "design_sha256": "c691bdcf88e2496e74d4c655957b7833b29253e97fa952241235e5cbd2a786e2",
+    "exploratory_perf_counter_effect_sizes": {
+      "counters": {
+        "perf_att_control_avg_us": {
+          "cpu_effect": {
+            "hl_ci95": [
+              -4.09,
+              -3.8399374999999996
+            ],
+            "hodges_lehmann_paired_us": -3.98
+          },
+          "medians": {
+            "BW": 32.21,
+            "C0": 7.31,
+            "CPU": 3.34
+          },
+          "memory_effect": {
+            "hl_ci95": [
+              28.3825,
+              28.96
+            ],
+            "hodges_lehmann_paired_us": 28.7175
+          },
+          "total_effect": {
+            "hl_ci95": [
+              24.4075,
+              25.015
+            ],
+            "hodges_lehmann_paired_us": 24.7275
+          }
+        },
+        "perf_att_control_rms_us": {
+          "cpu_effect": {
+            "hl_ci95": [
+              -3.8945,
+              -3.109
+            ],
+            "hodges_lehmann_paired_us": -3.5075000000000003
+          },
+          "medians": {
+            "BW": 15.071,
+            "C0": 5.925,
+            "CPU": 2.485
+          },
+          "memory_effect": {
+            "hl_ci95": [
+              11.852,
+              17.2685
+            ],
+            "hodges_lehmann_paired_us": 12.63725
+          },
+          "total_effect": {
+            "hl_ci95": [
+              8.3054625,
+              13.168000000000001
+            ],
+            "hodges_lehmann_paired_us": 9.651
+          }
+        },
+        "perf_commander_avg_us": {
+          "cpu_effect": {
+            "hl_ci95": [
+              -13.77,
+              -13.057500000000001
+            ],
+            "hodges_lehmann_paired_us": -13.540000000000001
+          },
+          "medians": {
+            "BW": 143.99,
+            "C0": 27.64,
+            "CPU": 14.05
+          },
+          "memory_effect": {
+            "hl_ci95": [
+              129.12,
+              130.29250000000002
+            ],
+            "hodges_lehmann_paired_us": 129.515
+          },
+          "total_effect": {
+            "hl_ci95": [
+              115.495,
+              116.93
+            ],
+            "hodges_lehmann_paired_us": 116.17999999999999
+          }
+        },
+        "perf_commander_rms_us": {
+          "cpu_effect": {
+            "hl_ci95": [
+              -13.671812500000001,
+              -12.453000000000001
+            ],
+            "hodges_lehmann_paired_us": -13.044
+          },
+          "medians": {
+            "BW": 69.773,
+            "C0": 25.792,
+            "CPU": 12.429
+          },
+          "memory_effect": {
+            "hl_ci95": [
+              55.25,
+              60.8745
+            ],
+            "hodges_lehmann_paired_us": 57.519749999999995
+          },
+          "total_effect": {
+            "hl_ci95": [
+              42.4095,
+              47.853
+            ],
+            "hodges_lehmann_paired_us": 44.15675
+          }
+        },
+        "perf_control_allocator_avg_us": {
+          "cpu_effect": {
+            "hl_ci95": [
+              -8.01,
+              -7.544999999999999
+            ],
+            "hodges_lehmann_paired_us": -7.782499999999999
+          },
+          "medians": {
+            "BW": 44.67,
+            "C0": 13.19,
+            "CPU": 5.31
+          },
+          "memory_effect": {
+            "hl_ci95": [
+              38.995000000000005,
+              39.6025
+            ],
+            "hodges_lehmann_paired_us": 39.265
+          },
+          "total_effect": {
+            "hl_ci95": [
+              31.200000000000003,
+              31.797562499999998
+            ],
+            "hodges_lehmann_paired_us": 31.5
+          }
+        },
+        "perf_control_allocator_rms_us": {
+          "cpu_effect": {
+            "hl_ci95": [
+              -12.401999999999997,
+              -11.0625
+            ],
+            "hodges_lehmann_paired_us": -11.834499999999998
+          },
+          "medians": {
+            "BW": 43.002,
+            "C0": 16.522,
+            "CPU": 4.56
+          },
+          "memory_effect": {
+            "hl_ci95": [
+              35.1365,
+              43.8795
+            ],
+            "hodges_lehmann_paired_us": 38.96875
+          },
+          "total_effect": {
+            "hl_ci95": [
+              23.8975,
+              32.2855
+            ],
+            "hodges_lehmann_paired_us": 26.9715
+          }
+        },
+        "perf_ekf2_avg_us": {
+          "cpu_effect": {
+            "hl_ci95": [
+              -53.495000000000005,
+              -51.385000000000005
+            ],
+            "hodges_lehmann_paired_us": -52.4325
+          },
+          "medians": {
+            "BW": 271.32,
+            "C0": 114.07,
+            "CPU": 61.96
+          },
+          "memory_effect": {
+            "hl_ci95": [
+              208.445,
+              210.50500000000002
+            ],
+            "hodges_lehmann_paired_us": 209.70500000000004
+          },
+          "total_effect": {
+            "hl_ci95": [
+              156.285,
+              158.1305
+            ],
+            "hodges_lehmann_paired_us": 157.20999999999998
+          }
+        },
+        "perf_ekf2_rms_us": {
+          "cpu_effect": {
+            "hl_ci95": [
+              -23.5565,
+              -22.689687499999998
+            ],
+            "hodges_lehmann_paired_us": -23.15325
+          },
+          "medians": {
+            "BW": 74.128,
+            "C0": 44.293,
+            "CPU": 20.991
+          },
+          "memory_effect": {
+            "hl_ci95": [
+              48.3445,
+              55.427
+            ],
+            "hodges_lehmann_paired_us": 52.11925
+          },
+          "total_effect": {
+            "hl_ci95": [
+              25.375,
+              32.45650625
+            ],
+            "hodges_lehmann_paired_us": 29.0775
+          }
+        },
+        "perf_rate_control_avg_us": {
+          "cpu_effect": {
+            "hl_ci95": [
+              -4.355,
+              -4.205
+            ],
+            "hodges_lehmann_paired_us": -4.28
+          },
+          "medians": {
+            "BW": 23.08,
+            "C0": 7.62,
+            "CPU": 3.38
+          },
+          "memory_effect": {
+            "hl_ci95": [
+              19.45,
+              19.8775
+            ],
+            "hodges_lehmann_paired_us": 19.6875
+          },
+          "total_effect": {
+            "hl_ci95": [
+              15.209999999999999,
+              15.620000000000001
+            ],
+            "hodges_lehmann_paired_us": 15.4375
+          }
+        },
+        "perf_rate_control_rms_us": {
+          "cpu_effect": {
+            "hl_ci95": [
+              -3.4705,
+              -2.8685
+            ],
+            "hodges_lehmann_paired_us": -3.0795000000000003
+          },
+          "medians": {
+            "BW": 12.762,
+            "C0": 4.574,
+            "CPU": 1.208
+          },
+          "memory_effect": {
+            "hl_ci95": [
+              10.474,
+              15.767
+            ],
+            "hodges_lehmann_paired_us": 12.030999999999999
+          },
+          "total_effect": {
+            "hl_ci95": [
+              7.073,
+              12.839000000000002
+            ],
+            "hodges_lehmann_paired_us": 8.835
+          }
+        },
+        "perf_sensors_avg_us": {
+          "cpu_effect": {
+            "hl_ci95": [
+              -10.13,
+              -8.530000000000001
+            ],
+            "hodges_lehmann_paired_us": -9.317499999999999
+          },
+          "medians": {
+            "BW": 35.98,
+            "C0": 13.3,
+            "CPU": 3.92
+          },
+          "memory_effect": {
+            "hl_ci95": [
+              31.78,
+              32.39
+            ],
+            "hodges_lehmann_paired_us": 32.1075
+          },
+          "total_effect": {
+            "hl_ci95": [
+              21.9675,
+              23.570312500000004
+            ],
+            "hodges_lehmann_paired_us": 22.939999999999998
+          }
+        },
+        "perf_sensors_rms_us": {
+          "cpu_effect": {
+            "hl_ci95": [
+              -21.271250000000002,
+              -16.881
+            ],
+            "hodges_lehmann_paired_us": -19.138749999999998
+          },
+          "medians": {
+            "BW": 39.108,
+            "C0": 24.812,
+            "CPU": 5.632
+          },
+          "memory_effect": {
+            "hl_ci95": [
+              32.804075,
+              50.0245
+            ],
+            "hodges_lehmann_paired_us": 40.04325
+          },
+          "total_effect": {
+            "hl_ci95": [
+              13.573499999999997,
+              29.700306250000004
+            ],
+            "hodges_lehmann_paired_us": 20.2485
+          }
+        }
+      },
+      "status": "exploratory, no p-values, not in the Holm family"
+    },
+    "fixed_design_note": "fixed 15 blocks analysed once; no outcome-dependent extension and no interim analysis",
+    "friedman": {
+      "blocks": 15,
+      "conditions": 3,
+      "df": 2,
+      "p": 3.059023205018258e-07,
+      "q": 30.0
+    },
+    "primary_outcome": "target_actuator_interval_p99_9_ms",
+    "runs": 45,
+    "secondary_paired_effect_sizes_no_inference": {
+      "frac_gt_12ms": {
+        "cpu_effect": {
+          "hl_ci95": [
+            0.0005179137562718486,
+            0.0008572819093965037
+          ],
+          "hodges_lehmann_paired": 0.0007143418412904714
+        },
+        "memory_effect": {
+          "hl_ci95": [
+            0.0031546421183411047,
+            0.0044511399407544
+          ],
+          "hodges_lehmann_paired": 0.003717515094563129
+        },
+        "total_effect": {
+          "hl_ci95": [
+            0.003752736860339072,
+            0.005076437020248601
+          ],
+          "hodges_lehmann_paired": 0.004405230566406624
+        }
+      },
+      "frac_gt_15ms": {
+        "cpu_effect": {
+          "hl_ci95": [
+            -1.7862245991470066e-05,
+            8.037021880779964e-05
+          ],
+          "hodges_lehmann_paired": 3.5716517982421476e-05
+        },
+        "memory_effect": {
+          "hl_ci95": [
+            0.0008578063158786219,
+            0.001027697545853814
+          ],
+          "hodges_lehmann_paired": 0.0009383035915609508
+        },
+        "total_effect": {
+          "hl_ci95": [
+            0.0008668744279774932,
+            0.0010722880304114115
+          ],
+          "hodges_lehmann_paired": 0.0009829400492800734
+        }
+      },
+      "host_p95_ms": {
+        "cpu_effect": {
+          "hl_ci95": [
+            -0.10462049976922572,
+            -0.025026489311130717
+          ],
+          "hodges_lehmann_paired": -0.0646439912088681
+        },
+        "memory_effect": {
+          "hl_ci95": [
+            0.08263600466307253,
+            0.11332599387969822
+          ],
+          "hodges_lehmann_paired": 0.10136124728887808
+        },
+        "total_effect": {
+          "hl_ci95": [
+            -0.009760999091668054,
+            0.06768524872313719
+          ],
+          "hodges_lehmann_paired": 0.03179124905727804
+        }
+      },
+      "host_p99_9_ms": {
+        "cpu_effect": {
+          "hl_ci95": [
+            0.35262749406683724,
+            0.6510333538699343
+          ],
+          "hodges_lehmann_paired": 0.4821880011149915
+        },
+        "memory_effect": {
+          "hl_ci95": [
+            4.333369393589237,
+            5.113633243490768
+          ],
+          "hodges_lehmann_paired": 4.771025001900853
+        },
+        "total_effect": {
+          "hl_ci95": [
+            4.81337199016707,
+            5.653631003951887
+          ],
+          "hodges_lehmann_paired": 5.274699000437977
+        }
+      },
+      "max_ms": {
+        "cpu_effect": {
+          "hl_ci95": [
+            -3.6991187499999993,
+            2.8257187500000036
+          ],
+          "hodges_lehmann_paired": -0.3302499999999986
+        },
+        "memory_effect": {
+          "hl_ci95": [
+            -5.2989999999999995,
+            4.711500000000003
+          ],
+          "hodges_lehmann_paired": -0.5927500000000006
+        },
+        "total_effect": {
+          "hl_ci95": [
+            -4.359656249999997,
+            2.535249999999998
+          ],
+          "hodges_lehmann_paired": -0.5694999999999961
+        }
+      },
+      "p99_ms": {
+        "cpu_effect": {
+          "hl_ci95": [
+            -0.13350000000000062,
+            0.015037500000000707
+          ],
+          "hodges_lehmann_paired": -0.07774999999999954
+        },
+        "memory_effect": {
+          "hl_ci95": [
+            0.4584999999999999,
+            0.6029999999999998
+          ],
+          "hodges_lehmann_paired": 0.5262499999999997
+        },
+        "total_effect": {
+          "hl_ci95": [
+            0.35599999999999987,
+            0.5847812499999994
+          ],
+          "hodges_lehmann_paired": 0.46099999999999985
+        }
+      },
+      "stdev_ms": {
+        "cpu_effect": {
+          "hl_ci95": [
+            -0.05964532966871108,
+            -0.002385896132244242
+          ],
+          "hodges_lehmann_paired": -0.032132998710745084
+        },
+        "memory_effect": {
+          "hl_ci95": [
+            0.19683258022765496,
+            0.2804534376997184
+          ],
+          "hodges_lehmann_paired": 0.2344351151165322
+        },
+        "total_effect": {
+          "hl_ci95": [
+            0.1611573998513105,
+            0.25801003844578757
+          ],
+          "hodges_lehmann_paired": 0.21071303567997032
+        }
+      }
+    },
+    "sensitivity_unpaired_not_confirmatory": {
+      "cpu_effect": {
+        "cliffs_delta": 0.9777777777777777,
+        "hl_ci95": [
+          0.3620000000000001,
+          0.7320000000000011
+        ],
+        "hodges_lehmann_shift": 0.5319999999999983,
+        "mann_whitney_p": 5.562959692526844e-06
+      },
+      "memory_effect": {
+        "cliffs_delta": 1.0,
+        "hl_ci95": [
+          2.4315500000000023,
+          3.460000000000001
+        ],
+        "hodges_lehmann_shift": 3.077,
+        "mann_whitney_p": 3.391821390825104e-06
+      },
+      "total_effect": {
+        "cliffs_delta": 1.0,
+        "hl_ci95": [
+          3.1069999999999993,
+          4.106999999999999
+        ],
+        "hodges_lehmann_shift": 3.6140000000000008,
+        "mann_whitney_p": 3.391821390825104e-06
+      }
+    }
+  },
+  "design": "mb-4",
+  "design_sha256": "c691bdcf88e2496e74d4c655957b7833b29253e97fa952241235e5cbd2a786e2",
+  "incomplete_blocks": [],
+  "raw_log_replay_verified": true,
+  "rejection_by_condition": {
+    "BW": {
+      "aborted": 0,
+      "accepted": 15,
+      "rejected_measured": 0
+    },
+    "C0": {
+      "aborted": 0,
+      "accepted": 15,
+      "rejected_measured": 0
+    },
+    "CPU": {
+      "aborted": 0,
+      "accepted": 15,
+      "rejected_measured": 0
+    }
+  },
+  "rejection_differential_fisher_p": {
+    "BW vs C0": 1.0,
+    "BW vs CPU": 1.0,
+    "C0 vs CPU": 1.0
+  },
+  "stage": "matrix4",
+  "status": "complete matrix"
+}

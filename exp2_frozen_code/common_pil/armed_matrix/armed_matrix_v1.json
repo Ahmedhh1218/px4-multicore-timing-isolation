@@ -1,0 +1,389 @@
+{
+  "matrix_version": "rq4-mx-1",
+  "design_version": "1.0",
+  "status": "FROZEN",
+  "declared": "2026-09-28, host-only, before any armed-matrix run and before any BW-armed data exists",
+  "research_question": "RQ4 / H2 (Research Plan Detailed): does interference that measurably degrades PX4's target-clock actuator cadence on the Raspberry Pi 4B (TASK-034, C1) also degrade closed-loop tracking of the frozen armed virtual-plant scenario?",
+  "hypothesis": "H-MX.1 (primary): the paired within-block BW - C0 difference in 3-D tracking RMSE (frozen scenario, whole 44 s tracking span) is non-zero. H-MX.2 (manipulation, gates the interpretation): the same contrast in the target-clock actuator-interval P99.9 is at least +1.0 ms.",
+  "scenario": {
+    "id": "A1-armed-virtual-takeoff-step-square-land-v1",
+    "spec_sha256": "798a03c1a0a80994ef1420aa6451b9c5d09d2925c82f8e7f4a1b2e3e6771fc9e",
+    "status_required": "FROZEN",
+    "armed_implementation_sha256": "41ff9eca1c2d5594826b021fa3c9c59d1b2e70ca9c30c690f2d831b3c56ba5eb"
+  },
+  "platform": "pi",
+  "pilot_run": {
+    "note": "The single Stage-1 run of 2026-09-24 (evidence/task035/stage1_attempt2_2026-09-24, D6) is a PILOT of the tooling and a source of one baseline scale only. It ran with PX4 unpinned (Cpus_allowed 0-3), no co-runner, and none of the platform evidence below. It is never pooled with this experiment.",
+    "tracking_rmse_3d_m": 0.322,
+    "sesoi_basis": "5 % of that single run's overall 3-D tracking RMSE, rounded to 0.016 m. It is a pilot-derived scale chosen before any treatment data, not a physical requirement."
+  },
+  "conditions": {
+    "C0": {
+      "mode": null,
+      "threads": 0,
+      "placement": "alone_iso",
+      "meaning": "Pi alone. PX4 (and its Pi-side runner and clients) confined to CPUs 0-1 by an inherited `taskset -c 0,1`, exactly as in TASK-034's C0. No co-runner."
+    },
+    "BW": {
+      "mode": "bw",
+      "threads": 2,
+      "placement": "iso",
+      "meaning": "TASK-034 (mb-4) bandwidth co-runner: 2 MB1 threads on CPUs 2-3 (nice 0, SCHED_OTHER) streaming 96 MiB per thread, 100 % duty, GO sent after MAVLINK_READY and before the scenario starts, running until after the scenario ends. PX4 confined to CPUs 0-1 as in C0."
+    }
+  },
+  "placement_registry": "common_pil/membw/mb_placements_v2.json",
+  "co_runner": {
+    "duration_cap_s": 240,
+    "armed_span_margin_s": 1,
+    "go_must_precede_arm_by_s": 5,
+    "note": "The frozen mb1_spec.json gates (60 % of the calibrated solo median bandwidth, >= 0.95 core per thread, footprint and page-fault bounds) are reused unchanged; only the analysis window differs (the armed span instead of TASK-034's 20-300 s window), and it is expressed in co-runner-relative whole seconds from the host-side GO timestamps. A Disarmed dry run is short (about 16 s), so its window starts 2 s after the GO acknowledgement and must span at least 5 s; an armed run needs at least 20 s and GO at least 5 s before arming.",
+    "min_window_s": {
+      "armed": 20,
+      "dry-run": 5
+    },
+    "dry_run_settle_s": 2
+  },
+  "stages": {
+    "M0": {
+      "role": "pilot",
+      "run_mode": "dry-run",
+      "conditions": [
+        "C0",
+        "BW"
+      ],
+      "fixed_blocks": 1,
+      "seed": "task035-mx1-m0-1",
+      "min_complete_blocks": 1,
+      "purpose": "Disarmed dry run of the composed lifecycle (pinning, co-runner, platform evidence, streams under load). Arm frame withheld by the guard. Gates: the frozen Stage-0 gates G0.1-G0.14 plus the matrix platform/co-runner gates."
+    },
+    "M1": {
+      "role": "pilot",
+      "run_mode": "armed",
+      "conditions": [
+        "C0",
+        "BW"
+      ],
+      "fixed_blocks": 2,
+      "seed": "task035-mx1-m1-1",
+      "min_complete_blocks": 2,
+      "purpose": "Armed shake-down under both conditions. The pilot report reports feasibility, validity, aborts and the timing manipulation only. It never computes a tracking-quality contrast, and none of its values enter the matrix analysis."
+    },
+    "MX": {
+      "role": "primary",
+      "run_mode": "armed",
+      "conditions": [
+        "C0",
+        "BW"
+      ],
+      "fixed_blocks": 8,
+      "seed": "task035-mx1-mx-1",
+      "min_complete_blocks": 7,
+      "purpose": "Confirmatory randomised complete-block comparison, 8 blocks x {C0, BW} = 16 runs, one analysis at completion, no interim look at any outcome."
+    }
+  },
+  "attempts": {
+    "max_measured_per_slot": 2,
+    "max_preflight_aborts_per_slot": 3
+  },
+  "run_hygiene": {
+    "pi_pre_run_temp_max_c": 45.0,
+    "quiet_window_s": 20,
+    "quiet_max_busy_fraction": 0.02,
+    "quiet_max_load1": 0.25,
+    "quiet_wait_max_s": 5400,
+    "throttle_now_mask": 15,
+    "no_new_throttle_bits": true,
+    "vehicle_state": "PX4 software-armed with pwm_out_sim virtual actuators on a host-simulated plant only; nothing physical is actuated (TASK-035 protocol 2, 7.1). Every run goes through armed_live's containment preflight and arm guard unchanged.",
+    "power_safety": "inherited from TASK-034: no condition loads all four cores (BW uses 2 threads on CPUs 2-3; PX4 is confined to CPUs 0-1).",
+    "covariates_recorded_not_gated": "temperature and per-core frequency at GO (after the BW arm's MB1 build, self-test and page-in) are recorded for both conditions, and kernel, libc and the MB1 binary hash are compared across the campaign; none is gated. The Pi 4B has one shared clock domain under an uncontrolled `ondemand` governor, so the primary contrast bundles DVFS, thermal and memory effects (the 'total effect')."
+  },
+  "outcomes": {
+    "primary": {
+      "name": "tracking_rmse_3d_m",
+      "definition": "overall.rmse_3d_m of armed_metrics.tracking_metrics: RMS of the 3-D norm of (host ground truth position minus the commanded reference evaluated at the same host time) over the whole tracking span (TRACK phase start to LAND, abort or log end). Recomputed by the analysis from the raw armed log, not read from the manifest; the tracking span must be untruncated.",
+      "contrast": "BW - C0, paired within block",
+      "sesoi_m": 0.016
+    },
+    "manipulation_check": {
+      "name": "actuator_interval_p99_9_ms",
+      "definition": "interval_ms.p99_9 of armed_metrics.actuator_timing (HIL_ACTUATOR_CONTROLS.time_usec differences on PX4's own clock, armed span)",
+      "contrast": "BW - C0, paired within block",
+      "reproduced_if": "Hodges-Lehmann shift >= +1.0 ms and at least 75 % of complete blocks positive and exact signed-rank p < 0.05 (two-sided)",
+      "min_shift_ms": 1.0,
+      "min_fraction_positive": 0.75
+    },
+    "secondary_descriptive": [
+      "per-window 3-D tracking RMSE (hold, step, square, final_hold)",
+      "step response: overshoot %, rise time 10-90 %, settling time, steady-state error",
+      "estimate-vs-truth RMSE (3-D) and PX4-view error RMSE (3-D)",
+      "actuator interval P99, stdev, fraction above 10 ms and 15 ms, deadline-miss rate, host arrival P99.9",
+      "control effort over the armed span",
+      "per-condition frequency-at-minimum from the Pi's read-only per-core frequency samples (uncontrolled governor)"
+    ],
+    "exploratory_association": "Spearman rank correlation between each valid run's actuator P99.9 and tracking RMSE, pooled over both conditions. Descriptive; it does not identify mediation.",
+    "not_measured": [
+      "sensor-to-actuator latency",
+      "control-loop execution time (PX4 perf counters are not reduced in this design)",
+      "any STM32 result",
+      "any physical actuation or flight"
+    ]
+  },
+  "analysis": {
+    "seed": "task035-mx1-analysis-1",
+    "seed_derivation": "each bootstrap uses the integer formed by the first 8 bytes (big-endian) of the SHA-256 of '<seed>/<contrast name>'",
+    "resamples": 10000,
+    "primary_test": "exact two-sided Wilcoxon signed-rank on the within-block differences (zeros dropped, ties by midranks), Hodges-Lehmann estimate, 95 % percentile bootstrap CI resampling whole blocks. One primary contrast, so no Holm correction.",
+    "label_rule": "the TASK-034/TASK-036 rule on the 95 % CI (one primary contrast, so it is also the familywise CI): p < 0.05 and CI entirely beyond +/- SESOI -> 'effect of at least the SESOI supported'; p < 0.05, CI excludes 0 and lies within +/- SESOI -> 'non-zero shift detected, smaller than the SESOI'; p < 0.05 and CI excludes 0 otherwise -> 'non-zero shift detected; a magnitude of at least the SESOI is not established'; CI within +/- SESOI (not significant) -> 'no effect larger than the SESOI detected (a CI bound, not an equivalence test)'; otherwise 'inconclusive'.",
+    "secondary_treatment": "same paired HL and 95 % CI, without labels and without correction, marked descriptive",
+    "interpretation_table": {
+      "manipulation_not_reproduced": "the BW condition did not reproduce the timing degradation under armed flight; the tracking contrast is not interpretable as a timing effect, whatever its label",
+      "when_manipulation_reproduced": {
+        "supported": {
+          "positive": "timing interference degraded tracking (larger RMSE under BW) by at least the SESOI on this Pi and scenario",
+          "negative": "BW tracked better than C0 by at least the SESOI; unexpected, reported as found, and no mechanism is claimed"
+        },
+        "small": {
+          "positive": "a non-zero BW - C0 shift smaller than the declared SESOI (BW worse)",
+          "negative": "a non-zero BW - C0 shift smaller than the declared SESOI (BW better)"
+        },
+        "nonzero": {
+          "positive": "a non-zero shift with BW worse; whether it reaches the SESOI is not established",
+          "negative": "a non-zero shift with BW better; whether it reaches the SESOI is not established"
+        },
+        "within": "no tracking effect larger than the SESOI detected despite a reproduced timing degradation; this does not show the metric could detect a smaller timing-induced change (no instrument positive control is part of this design)",
+        "inconclusive": "inconclusive: the interval is too wide to exclude an effect of the SESOI size in either direction; no claim either way"
+      },
+      "label_to_id": {
+        "effect of at least the SESOI supported": "supported",
+        "non-zero shift detected, smaller than the SESOI": "small",
+        "non-zero shift detected; a magnitude of at least the SESOI is not established": "nonzero",
+        "no effect larger than the SESOI detected (a CI bound, not an equivalence test)": "within",
+        "inconclusive": "inconclusive"
+      },
+      "zero_shift": "the Hodges-Lehmann shift is exactly zero: no direction to report"
+    },
+    "planning": {
+      "note": "Standardised only; the absolute detectable shift depends on the paired SD, which is unknown before the matrix. Simulation, no data: exact signed-rank + 600-resample block bootstrap, 300 campaigns per cell, paired differences ~ N(delta*sd, sd^2) (t3 noise checked at delta=0 and 1.5).",
+      "power_to_detect_a_non_zero_shift_p_lt_0.05_and_ci_excludes_0": {
+        "n_blocks=6": {
+          "delta=0": 0.033,
+          "delta=1.0sd": 0.323,
+          "delta=1.5sd": 0.657,
+          "delta=2.0sd": 0.853
+        },
+        "n_blocks=8": {
+          "delta=0": 0.03,
+          "delta=1.0sd": 0.653,
+          "delta=1.5sd": 0.917,
+          "delta=2.0sd": 1.0
+        },
+        "n_blocks=10": {
+          "delta=0": 0.033,
+          "delta=1.0sd": 0.787,
+          "delta=1.5sd": 0.983,
+          "delta=2.0sd": 1.0
+        },
+        "n_blocks=12": {
+          "delta=0": 0.043,
+          "delta=1.0sd": 0.84,
+          "delta=1.5sd": 0.997,
+          "delta=2.0sd": 1.0
+        }
+      },
+      "choice": "8 blocks: the smallest of {6, 8, 10, 12} with roughly 90 % power at a 1.5 sd paired shift (0.917 here; 0.912 in an independent re-simulation; Monte Carlo error about +/- 0.03), and about 3 % type I error. A smaller true effect can return 'inconclusive', which is a reportable outcome, not a failure."
+    },
+    "selection_risk_flag": "the exact Fisher test compares accepted against unusable attempts (INVALID plus measured STOPPED) between the arms; the report sets selection_risk_flag when p < 0.10. Independently, whenever any block is missing from the analysis because of a STOPPED or exhausted slot, the report lists them under `exclusions` and the interpretation carries a mandatory caveat that a treatment-caused outcome may be among the excluded slots and the contrast is conditional on completion. There is no correction, only disclosure.",
+    "ci_caveat": "a 95 % percentile bootstrap on 8 blocks under-covers the nominal level; the exact signed-rank p is the primary evidence, the CI is descriptive of precision and used only in the label rule"
+  },
+  "validity": {
+    "flight_gates": "armed_stage0.evaluate_stage1 (G1.1-G1.10, mechanically, unchanged) for armed stages; armed_stage0.evaluate (G0.1-G0.14, unchanged) for M0",
+    "platform_gates": "quiet gate passed before the run; pre-run temperature <= 45 C; throttle state readable before and after and no new or active bit (mask 0xF); Pi uptime did not decrease; PX4 threads observed and every group's Cpus_allowed_list equals 0-1; kernel, libc and governor recorded",
+    "co_runner_gates_bw_only": "selftest passed; clean exit and teardown; final array checksums equal the independent reference (all threads); source and build flags equal the committed files (the spec and reference hashes are pinned in this spec and re-checked at run start and at analysis, not per attempt); mode, threads and affinity read from the raw MB1 log header; GO acknowledged at least 5 s before arming (armed runs); co-runner log covers the run span; over that span min per-thread CPU fraction >= 0.95, aggregate delivered bandwidth >= 1.7 GB/s (calibrated minimum for 2 threads), footprint <= 768 MiB, minor faults <= 200 and major faults = 0",
+    "c0_gates": "no co-runner process or log may exist for a C0 run",
+    "differential_invalidity": "attempts are reported by condition with an exact Fisher test on differential invalid incidence, because differential rejection would itself bias the valid-run comparison",
+    "retryable_invalid_note": "INVALID (retryable) includes flight gates a starved PX4 could influence (for example an unacknowledged non-abort command); it is counted in the differential-invalidity test, together with STOPs and exhausted slots."
+  },
+  "stop_rules": {
+    "stop_campaign": [
+      "the vehicle is reported armed at the end of a run, or armed_live exits 3",
+      "PX4 teardown not confirmed, a px4 or mb1 process remains on the Pi, or the final state is not Disarmed",
+      "the containment preflight fails, or the arm guard refuses anything other than the deliberately withheld dry-run arm frame",
+      "any throttle or under-voltage flag becomes active or new during a run, or the Pi uptime decreases (reset)",
+      "a control-outcome abort occurs in any run (the virtual vehicle broke a truth-based safety limit, tracking or estimate diverged, the estimator went unhealthy or silent, actuators went silent, a failsafe was active, or the navigation state was unexpected): reported by condition, diagnosed, never silently retried",
+      "a slot is exhausted (two measured attempts, both INVALID)",
+      "a measured attempt has no terminal status, or the platform session evidence is missing for a run that started",
+      "a scenario outcome other than 'completed' without a classified harness abort, or any failsafe activation in a completed run",
+      "armed_live was started but left no exit code (a timeout, crash or interrupt), or left no usable run_summary or raw log: an armed flight of unknown outcome may have happened",
+      "the Pi runner started but reported no RESULT, or the platform session reports a teardown error",
+      "the attempt's files do not belong to its slot (slot, condition, stage, attempt or spec hash disagree)",
+      "the Pi's post-run throttle/uptime state is unreadable"
+    ],
+    "control_outcome_abort_codes": [
+      "attitude_tilt",
+      "body_rate",
+      "speed",
+      "altitude_high",
+      "horizontal_radius",
+      "tracking_error",
+      "estimate_divergence",
+      "estimator_unhealthy",
+      "estimator_silent",
+      "actuator_silent",
+      "failsafe_active",
+      "unexpected_nav_state",
+      "heartbeat_lost",
+      "command_rejected",
+      "command_ack_timeout",
+      "phase_timeout",
+      "armed_deadline",
+      "run_deadline"
+    ],
+    "harness_abort_codes": [
+      "host_stall",
+      "operator_abort"
+    ],
+    "continue_after_stop": "only via a written diagnosis that names each STOPPED or INVALID attempt directory (never relabelled) AND a human-typed approval token bound to that exact text and those attempts (`stage diagnose` prints it, `stage clear --approve` records it); clearing never runs an attempt. A STOPPED slot is closed permanently and its block stays incomplete: it is never re-run. A slot exhausted by two INVALID attempts is closed likewise. A slot exhausted by three pre-measurement aborts is cleared and closed the same way. The diagnosis file must live outside the campaign root. The approval token is a friction device, not authentication: after clearing a safety STOP (armed at end, unconfirmed teardown, throttle or reset, surviving process) a human checks the Pi by hand before the next attempt.",
+    "minimum_complete_blocks": "below the stage's minimum the confirmatory analysis is reported 'incomplete' and no inference is made",
+    "extension": "none: the block count is fixed, and no outcome-dependent extension exists",
+    "harness_abort_note": "Only host-side causes (a stalled host loop, a human abort) are retryable. Every other abort code, including the ones a starved PX4 could plausibly cause under BW (silent heartbeat, unacknowledged or rejected command, phase or deadline overrun), is a STOP, so no treatment-plausible outcome can be replaced by a retry that happens to survive (informative censoring).",
+    "orphaned_attempt": "if the orchestrator dies mid-attempt, `stage recover` classifies the orphaned directory from its files (a started armed_live with no exit code is a STOP); until then every command refuses the root"
+  },
+  "pilot_decision": {
+    "proceed_to_MX_only_if": [
+      "P1 every M0 gate and at least 3 of the 4 M1 slots reach ACCEPTED within budget, with no STOP",
+      "P2 every accepted BW run passes the co-runner gates",
+      "P3 no abort of any kind and no failsafe in any M1 run",
+      "P4 the timing manipulation appears in every complete M1 block: BW actuator P99.9 - C0 actuator P99.9 >= +1.0 ms",
+      "P5 every accepted M1 run has an untruncated tracking span",
+      "P6 Ahmed confirms the hardware safety gates before the MX window (a human decision, not a computed gate)"
+    ],
+    "pilot_report_excludes": "any tracking-quality contrast or effect size; P4 uses the actuator manipulation only",
+    "c0_replicate_spread": "the pilot report may also print the spread between the two M1 C0 runs' tracking RMSE, a variance-feasibility figure. It reads only C0 runs, is descriptive, is not a gate, and no BW tracking value is read. If the spread is large relative to the SESOI the matrix is still run and may return 'inconclusive'; that is a reported outcome.",
+    "blinding_note": "the raw M1 manifests contain tracking RMSE, so pilot blinding is by tooling (`analysis pilot`) and by this declaration only.",
+    "stage_order": "`stage` refuses M1 unless every M0 slot is ACCEPTED, and refuses MX unless the pilot report is RECOMPUTED from the M0 and M1 roots (not trusted from a file), passes its computed gates for this spec, equals the supplied report, and Ahmed's P6 token for that exact report is supplied"
+  },
+  "replay": {
+    "per_run": "python3 -m common_pil.armed_replay <attempt>/live/events.jsonl.gz --check-manifest <attempt>/live/manifest.json reproduces the manifest; evidence.verify_attempt additionally replays the co-runner log (SHA-256, independent-reference checksums, span metrics) and every gate from the raw files",
+    "campaign": "python3 -m common_pil.armed_matrix.analysis report --root evidence/runs/task035/mx1-mx --out evidence/task035/mx1/report.json regenerates the schedule, re-verifies every attempt's hash chain (every file in the attempt directory is hashed) and gates from raw files, recomputes every outcome from the raw armed logs, refuses to run while any slot is open, and writes the one report"
+  },
+  "vendored_from": {
+    "note": "TASK-034's memory-bandwidth co-runner files are vendored byte-identically at the same paths (git treats an identical add on both branches as no conflict when PR #19 merges). Their SHA-256 are pinned here and checked against the TASK-034 commit when available.",
+    "commit": "b32a631bfcdee4295e64a20cb4ebdbe4dade2139",
+    "files": {
+      "common_pil/membw/__init__.py": "d10db2acf6bd73cfe0c9fd046d47cc9a41d852fadfa855cf13a9e9bad468cf67",
+      "common_pil/membw/mb1.c": "e140e2a213b14df1d11f9be931a708c4a79b75a91e88a5cbdcda6104059a8cd2",
+      "common_pil/membw/mb1_spec.json": "77642fe3394e677e1f0a25a2b82fde1e1bd06557370ccb1dabdb7d5ddeaa2465",
+      "common_pil/membw/mb_placements_v2.json": "6255a85b56959967430a21858a0e3db72a8bc35da229e120f66f9ecf3edbfe83",
+      "common_pil/membw/metrics.py": "83b8121896d42c9a422e3783a5bd04e27e85f63792244567aa20819a8eef6f12",
+      "common_pil/membw/reference.py": "c4369629f7e71864ba7d21e30e2b93e20e26cd17ed2003571f5f3c287446bbf9",
+      "common_pil/membw/stats.py": "c50a3aa3eda5f4feaa0982d44ac859decd75e79f5ef9bb64fdd6f5733056b513",
+      "common_pil/membw/pi_membw.py": "a3e5083a8a45d18da9a683641708f448689bcb2824e6282f0022caa43230c4b4"
+    }
+  },
+  "code_sha256": {
+    "common_pil/armed_matrix/__init__.py": "2c3d4a42d6b9ff3134b891a47c60f54e292811c079dec4fba57e9f7f3831e652",
+    "common_pil/armed_matrix/design.py": "1101fccf46bea20d47d51fca1f33f1c8c353e0ebace4b14f417e9b508a697970",
+    "common_pil/armed_matrix/evidence.py": "921dca4090473a3b4021e53ae3ab4a7104f6a4328f1a2ae4f59fb0b55148b9b5",
+    "common_pil/armed_matrix/analysis.py": "36d90661875647c466c1a6d5104233c21e7504a5919b80fe3e694124cf6b5ed9",
+    "common_pil/armed_matrix/stage.py": "0c3d375522b0318d9fec2a3466be65ab0cb04b3b918c18bd260ac9b67de1de87",
+    "common_pil/armed_matrix/pi_session.py": "97ed29352f9f963e3238da3deae1b9fa6b562cc1b7d124c5c98d2b36b4d66419",
+    "common_pil/armed_scenario_r1.json": "3cf3682410723369f6c99096ffe695e3fae4cde084b6f1a59664895e2537f74c",
+    "common_pil/armed_live.py": "61da63d699cdbc9fd8b004c325f67832c432228dffbf27f5dca520419da2198e",
+    "common_pil/armed_pi_stage.py": "4dbb374c976a108706bc01d304e4c68a1e295316ab50e45dc005bb2754705252",
+    "common_pil/pi_armed_runtime.py": "8a13650c41f42a4a5209f347aeb08b50d37ebb3dca784dd514205c77328d395e",
+    "common_pil/armed_stage0.py": "bfc71e5f068d4c74713a92ff30d8663020f751f7bb03e0935ebf4908ce850d45",
+    "common_pil/armed_preflight.py": "340ad6b4a21425876f7ab29dab1930320ebc7cd92022f55ef48f6b22a3da9f15",
+    "common_pil/armed_metrics.py": "90e8548a3f41fa1ab09ca0e25d85ad6a04b20c65eb0bb85204865c17d540f726",
+    "common_pil/armed_manifest.py": "733a81dde5aa39fe54c43ded98de8f49143782e27cc03a8350795a62a438dfcc",
+    "common_pil/armed_events.py": "8ac3a40e2f97cbde877127aa6c10731eca2c0d2749a0702ac0016305e2ea26dc",
+    "common_pil/armed_session.py": "b15e1e838457d9f6fd21ee3c6455c82ca34d353e68799ecb34e1e3a5733b519d",
+    "common_pil/armed_spec.py": "2cf83fcd61b42ec192b23e1c0dc74b213ad96284912044b3e86e820868942a30",
+    "common_pil/armed_replay.py": "b16758ae2a2737fd63d3724c46449e2f13ecce0a8ad5a46e03a61a23d661ac5a",
+    "common_pil/pi_runtime.py": "02c172c0750d8c057cbf815f563d6923c6b658cc0b4626e10c3fc3a9dc8f7b46",
+    "common_pil/pi_build_profiles.json": "1adc6395d6dd2782777e3b42cdf8e4c5fca247e74ef94b2d6b3e748ed02679df",
+    "common_pil/__init__.py": "ebb006a2284916d61dda3b529eb5a98b095742889fa3e63f288b9b3d95756f22",
+    "common_pil/transport.py": "19ece0784c51b7350dc309bb8e3bdab194f55ab38546df107afbe9c63097ddca",
+    "common_pil/spec.py": "94a2b232aed3999d7bfb32b4894e3d77cb9652fca67a7e178155c865565542a0",
+    "common_pil/telemetry.py": "040d5b50cc99811b1970fc626581ed89a238f7ef2a8651c549fb2b69efa63eb4",
+    "common_pil/events.py": "cd1f2a289be8dac30bf83a360a81a754e09379da6705b814eda0a08cf3e61b0a",
+    "common_pil/metrics.py": "f55e390052191e7a7b9766ef4efcfeb8dc66c79fc90ee1292dbbebb7b6dc0956",
+    "common_pil/manifest_rules.py": "cae6a4527428c0d0b9eb228ae087c5758e935b850d4ed37f73a0be93f22fcdfe",
+    "stm32_pil_harness/mavlink_profile.py": "310317c444fdc91315141108818d03b09cad31f47f63babcfbf84ac31c5e823d",
+    "common_pil/experiment.py": "3eeaad7c5bfdbee148b1795c1e6ff01f2eb0ae5d1615c7c4c44ab5677a37764f",
+    "common_pil/co_runner/__init__.py": "502d1f22beded0d7e5934a99daee608a522dd12ea744e55ec5956f1ecc115464",
+    "common_pil/co_runner/metrics.py": "4d39d4590c4bc68e9cff34eccf26080d1b5154de1b80f6593e31950ce173d0ec",
+    "common_pil/co_runner/reference.py": "8b77d67a3abcf19c0571307df305dbaedd85e0cea9388f89737752a2941873d8",
+    "common_pil/px4_patches/0012-posix-hrt-recursive-lock-across-callout.patch": "32479d9d7eda3cd2cb9682e3ec636d5a98e615cdae33237c4a2751b50ad78e24",
+    "common_pil/pi_build_w1h.py": "611ad5f1d1d36fbffbef0e678365ea87844ec9884b2c8b82433f0b5ba1f12e28",
+    "common_pil/pi_prepare.py": "1d828ab0b57203241adf29918b2af9518f5d67b28b505fc22e2c2bd940e315be",
+    "common_pil/pi_arm64_hitl.px4board": "2151940120a8e2a7af054547f5667112fab435b40be7ab0469101a4e6c946d97",
+    "common_pil/pi_elf_check.py": "c159b1c74703650eb7035b141438859a0469e528dec5bad9fff4decef9b4bfe2",
+    "stm32_qspi_board_port/weact/mini-h750/patches/0008-task027-battery-status-throttle.patch": "b718faafff7deeadf79ea6c6222b215957547bdca89a8f0d444af3976e614065",
+    "stm32_qspi_board_port/weact/mini-h750/patches/0010-task027-ekf2-selector-single-instance-fastpath.patch": "61ee10db12950433f35437378b6b893ad7dd91bb29cf7efebc110810c3c54528",
+    "stm32_qspi_board_port/weact/mini-h750/patches/0011-vehicle-imu-first-sample-bootstrap.patch": "3a96bdd02c8e2bc7306e0754dfbb627f8c5fb0e463cf092d0d6a1cdbe95f15ff"
+  },
+  "amendments": [
+    {
+      "id": "A1",
+      "date": "2026-09-28",
+      "supersedes_spec_sha256": "4c97e33e77b8ba65ceedfe7248531b04e3c3ce9685b34fab334e13fa4328f361",
+      "supersedes_freeze_commit": "d44c3d5",
+      "reason": "the first live M0 found a host harness defect: armed_pi_stage.PiRunner.expect (select plus a buffered readline) strands a second line that arrived in the same read, so the host never saw the C0 platform session's READY, never started its keepalive, and the Pi session aborted on its 10 s host-silence limit; deterministic for every C0 attempt",
+      "code_change": "stage.LineRunner (raw-fd line reader with a full, idempotent cleanup in close()/finish()) replaces aps.PiRunner for both Pi sessions; the ready-to-run gate, design, stop rules, gates, outcomes and analysis are unchanged",
+      "rule_changes": "none",
+      "preserved_unpooled_attempts": {
+        "root": "evidence/runs/task035/mx1-m0 (git-ignored); committed summaries evidence/task035/mx1_m0_2026-09-28/; hash-verified copy D:/.../evidence-backups/2026-09-28/task035-mx1-m0/task035-mx1-m0.tar.gz sha256 d52a6891bb7927ec1595c92324948c0990b7c3c82ea714995f90808674111742",
+        "attempts": {
+          "m0-b01-BW-a1": "ACCEPTED under the superseded digest",
+          "m0-b01-C0-a1": "ABORTED (the defect above), nothing armed"
+        },
+        "treatment": "bound to the superseded digest, unreadable by any campaign root under this spec, never pooled; M0 is re-run from a fresh root under this spec"
+      }
+    },
+    {
+      "id": "A2",
+      "date": "2026-09-29",
+      "supersedes_spec_sha256": "07dcbbc2a005ad2310a7293403de192a096826909148e8683efde6db511f4196",
+      "supersedes_freeze_commit": "2b39bfc",
+      "reason": "the first A1 M1 slot (m1-b01-BW-a1) STOPPED: PX4 v1.17.0 (d6f12ad) POSIX drv_hrt.cpp releases _hrt_lock around each callout and then re-enters periodic entries, so MagBiasEstimator/GyroCalibration re-arming their own periodic timer on the arm edge double-inserted a node, tore the callout queue and left the HRT thread spinning with the lock held; every ScheduleDelayed caller (the gyro -> rate -> actuator chain, EKF2, load_mon) and every HRT timer (logger) stopped within ms of arming, the target went to Termination, and the commander stalled after an internal auto-disarm it never published. Diagnosis: evidence/task035/mx1_m1_a1_stop_diagnosis_2026-09-28/REPORT.md; host reproduction on the unpatched W1 source: wkr_hrt at ~100 % CPU on the first arm edges (evidence/task035/a2_host_validation_2026-09-28/). Upstream fixed it in PX4 9b62a1701d (v1.18 betas only).",
+      "code_change": {
+        "firmware": "Pi build profile W1H = W1 (d6f12ad + 0008 + 0010 + 0011) + patch 0012 (common_pil/px4_patches/0012-posix-hrt-recursive-lock-across-callout.patch, sha256 32479d9d7eda3cd2cb9682e3ec636d5a98e615cdae33237c4a2751b50ad78e24): the HRT-lock part of upstream 9b62a1701d (recursive pthread mutex held across the callout), the drv_hrt.cpp part of upstream a74f1da74c (the whole tick and hrt_called() under the lock), a checked mutex initialisation that aborts rather than continue, and a guard so a callout that re-arms its own periodic entry is entered once. Part 1 of 9b62a1701d (WorkItem _run_in_progress) is not ported: no cross-thread Deinit happens in the run window, and as written it stores to a WorkItem after Run() may have deleted it (exit_and_cleanup). Built natively on the Pi into ~/px4-build/task035-w1h-a2 by common_pil/pi_build_w1h.py --venv ~/px4-build/venv (the recorded PX4 build virtualenv: Python 3.10.12, pip-freeze 1b3dff4a...; CMake must select its interpreter), which first proves the tree before 0012 reproduces W1's recorded source digest 2c58ecd2... (host reproduction: W1H source digest 934b3a463fa7634a435b4f8851916cd0617b2d7cad9cc816424aa9190ced450b); the W1 tree is untouched.",
+        "binary_sha256": "5ee0e11a4df267aa6d87709e99f63fbaaed2089afdc664ca9b67577af5f0fcf1",
+        "harness": "pi_armed_runtime: --profile; final_disarmed only from fresh published vehicle_status AND actuator_armed disarmed, a commander loop that advanced between two reads and a consistent commander line (stale or stalled = unknown, never safe); every state sample records commander liveness and a stalled sample has an unknown arm state (dry run: abort); bounded per-thread /proc, top -H, work_queue status and perf diagnostics at abort. armed_preflight/armed_live/armed_pi_stage/stage: one Pi identity (armed_preflight.PI_PROFILE = W1H); the camera_trigger inert allowance needs its own read-only ELF proof for W1H (pi_elf_check). Liveness is a strict increase of the commander perf count (a decrease is a perf_reset_all and is not judged). design.PINNED_CODE additionally pins 0012, pi_build_w1h.py, pi_prepare.py, pi_arm64_hitl.px4board, pi_elf_check.py and patches 0008/0010/0011."
+      },
+      "rule_changes": "none: the design, stop rules, gates, outcomes, analysis, seeds and schedules are unchanged. The Pi final-state gate is stricter (it can only turn a previous 'Disarmed' into 'unknown'), which feeds the existing stop rules 'PX4 teardown not confirmed ... or the final state is not Disarmed' and 'the target itself reported a failsafe or an unknown arm state'.",
+      "fresh_roots": {
+        "M0": "evidence/runs/task035/mx1-m0-a2",
+        "M1": "evidence/runs/task035/mx1-m1-a2"
+      },
+      "preserved_unpooled_attempts": {
+        "roots": {
+          "evidence/runs/task035/mx1-m0-a1": {
+            "raw_sha256_list": "evidence/task035/a2_preserved_a1_attempts_2026-09-28/RAW_SHA256SUMS_mx1-m0-a1.txt",
+            "attempts": {
+              "m0-b01-BW-a1": "ACCEPTED under the A1 digest",
+              "m0-b01-C0-a1": "ACCEPTED under the A1 digest"
+            }
+          },
+          "evidence/runs/task035/mx1-m1-a1": {
+            "raw_sha256_list": "evidence/task035/a2_preserved_a1_attempts_2026-09-28/RAW_SHA256SUMS_mx1-m1-a1.txt",
+            "attempts": {
+              "m1-b01-BW-a1": "STOPPED under the A1 digest (the STOP stands; it is the reason for A2)"
+            }
+          }
+        },
+        "recovery_archive": "D:/Ahmed/Study/ASU MSc/Thesis/evidence-backups/2026-09-28/task035-mx1-a1/m0-m1-stopped.tar.gz sha256 179f9ec1be7578fdcebff60dcf0562c2d8e781a0d399f406569d6891dc895cd5 (same-machine copy)",
+        "earlier": "the pre-A1 attempts (evidence/runs/task035/mx1-m0) stay as recorded by A1",
+        "treatment": "bound to the A1 digest, unreadable by any campaign root under the A2 spec, never pooled or analysed; the A1 W1 binary is not accepted by any A2 identity check"
+      },
+      "review": "evidence/task035/a2_host_validation_2026-09-28/REVIEW.md (independent review, 3 rounds: rounds 1-2 SAFE-WITH-FIXES; round 3 BLOCK driven by N1, a reviewer misread that was made explicit with tests; N1-N5 fixed in 27fdc5c, and the readiness check after it found no firmware, gate or STOP-rule defect); L3 procedure: evidence/task035/a2_l3_prep_2026-09-28/REVIEW.md (independent review, 5 rounds, final PASS-WITH-FIXES, all fixed); L4 freeze guard: independent review, 4 rounds, final PASS (1bcb0ff); this freeze candidate: independent review PASS-WITH-FIXES (provenance wording, fixed), summary evidence/task035/a2_freeze_candidate_2026-09-29/README.md",
+      "validation": {
+        "L1_L2": "evidence/task035/a2_l1l2_attempt2_2026-09-28/ (window W-2026-09-28-RQ4-A2-BUILD-2): L1 ok (W1 digest 2c58ecd2 reproduced, W1H digest 934b3a46, venv exact, boardconfig b2a109da = W1), ELF sha256 5ee0e11a4df267aa6d87709e99f63fbaaed2089afdc664ca9b67577af5f0fcf1; L2 pi_elf_check passed (task035-w1h-a2-elfcheck.json)",
+        "L3": "evidence/task035/a2_l3_run_2026-09-29/ (window W-2026-09-29-RQ4-A2-L3): procedure rq4-l3-5 (reviewed in 5 rounds, evidence/task035/a2_l3_prep_2026-09-28/REVIEW.md), verdict PASSED, all 21 gates; a 360 s Disarmed soak under the BW placement with both HRT-scheduled canaries, the sensor path, the commander and the downlink live, the plant-pause control discriminated, teardown verified. L3 never arms: on-target evidence of the fix under arm edges can only come from M1 under this amendment."
+      }
+    }
+  ],
+  "identity_evidence_sha256": {
+    "evidence/task035/a2_l1l2_attempt2_2026-09-28/task035-w1h-a2-elfcheck.json": "721623fecd8ae3223d8a17c91f571280adfe3dd2ee4eb130760ade84373402ae"
+  }
+}

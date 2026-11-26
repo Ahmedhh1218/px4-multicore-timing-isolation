@@ -1,0 +1,237 @@
+{
+  "matrix_version": "mb-3",
+  "design_version": "3.0",
+  "supersedes": "mb-2 (mb_matrix_v2.json, frozen; pilot v2 stopped after its first slot, BW block 1 attempt 1, was rejected by the frozen MAVLink sequence-anomaly gate; v1 and v2 evidence stays where it is and is not pooled)",
+  "declared_before_any_v2_run": "2026-09-21",
+  "contract_version": "cw-1.5.0",
+  "scenario": "S1-unarmed-hold-300s-v3",
+  "workload": "W1-bootstrap-corrected",
+  "co_runner": {
+    "id": "MB1",
+    "spec_version": "mb-spec-1"
+  },
+  "research_question": "RQ2 (Research Plan Detailed): which shared-resource interference pattern affects critical PX4 timing on a multicore platform, and does it beyond extra CPU work? This task isolates shared cache/DRAM pressure from CPU demand on the Raspberry Pi 4B.",
+  "amendments_from_v1": [
+    "positive control PC (3 unpinned compute threads) replaced by PC2 (the same compute-matched threads on PX4's own cores); pilot v1's failed P3c stays on record and is not re-scored",
+    "confirmatory analysis is block-aware (paired within randomised blocks): Friedman omnibus, exact Wilcoxon signed-rank on within-block differences, Hodges-Lehmann estimate of the paired differences with a block bootstrap that resamples whole blocks, Holm across the three contrasts; the unpaired analysis becomes a sensitivity view",
+    "the >= 0.5 ms evidence label requires a familywise 98.33 % CI (Bonferroni across three contrasts) entirely beyond +/- 0.5 ms as well as Holm-adjusted p < 0.05; individual 95 % CIs are descriptive only",
+    "the outcome-dependent extension rule is dropped: the matrix is a fixed 15 blocks (45 runs) with one analysis at completion",
+    "resume and analysis fail closed on stale, duplicate, mismatched or incomplete slots; every v2 manifest is bound to its design hash, stage, seed, block and scheduled run order",
+    "per-condition manipulation-gate overrides are declared here (PC2 only), because mb1_spec.json is frozen by hash and cannot carry them"
+  ],
+  "conditions": {
+    "C0": {
+      "mode": null,
+      "threads": 0,
+      "placement": "alone_iso",
+      "meaning": "Pi alone: PX4 confined to CPUs 0-1, no co-runner (interleaved control in every block)."
+    },
+    "CPU": {
+      "mode": "cpu",
+      "threads": 2,
+      "placement": "iso",
+      "meaning": "Compute-matched control: 2 threads on CPUs 2-3 running the identical triad kernel on a 12 KiB (L1d-resident) working set, 100 % duty."
+    },
+    "BW": {
+      "mode": "bw",
+      "threads": 2,
+      "placement": "iso",
+      "meaning": "Bandwidth co-runner: 2 threads on CPUs 2-3 running the identical triad kernel streaming 96 MiB per thread (far above the shared 1 MiB L2), 100 % duty."
+    },
+    "PC2": {
+      "mode": "cpu",
+      "threads": 2,
+      "placement": "contended",
+      "meaning": "Positive control, pilot only: the CPU condition's threads pinned to PX4's own CPUs 0-1 so PX4 shares both run queues with 100 % duty spinners. Expected, by scheduler mechanism, to lengthen PX4's tail; if it cannot be seen the instrument cannot support a null result."
+    }
+  },
+  "stages": {
+    "pilot3": {
+      "role": "pilot",
+      "seed": "task034-pilot3-1",
+      "conditions": [
+        "C0",
+        "CPU",
+        "BW",
+        "PC2"
+      ],
+      "fixed_blocks": 3,
+      "purpose": "Fresh pilot for design v3 under the sequence-integrity contract. Reported separately from pilot v1 and pilot v2 and never pooled into the confirmatory analysis."
+    },
+    "matrix3": {
+      "role": "primary",
+      "seed": "task034-matrix3-1",
+      "conditions": [
+        "C0",
+        "CPU",
+        "BW"
+      ],
+      "fixed_blocks": 15,
+      "purpose": "Confirmatory randomised complete-block comparison: BW vs compute-matched CPU control vs Pi alone, 15 blocks, one analysis at completion."
+    }
+  },
+  "positive_control": "PC2",
+  "manipulation_gate_overrides": {
+    "PC2": {
+      "cpu_demand_min_fraction_per_thread": 0.5,
+      "cpu_control_min_aggregate_GBps": {
+        "2": 15.0
+      },
+      "rationale": "On PX4's own cores the spinners legitimately share CPU with PX4 (PX4 used about 0.25 of each core), so the 0.95-of-a-core matching gate of mb1_spec.json cannot apply. The requirement is that each spinner is genuinely running (at least half a core, delivering at least about 40 % of the clean two-core calibrated rate of 39 GB/s)."
+    }
+  },
+  "run_hygiene": {
+    "pi_pre_run_temp_max_c": 45.0,
+    "pi_cooldown_wait_max_s": 900,
+    "quiet_gate": "before every run the whole SoC must be at most 2 % busy over a 20 s window and the 1-minute load average at most 0.25, i.e. no background service (for example unattended-upgrades) is competing",
+    "quiet_window_s": 20,
+    "quiet_wait_max_s": 5400,
+    "no_new_throttle_bits": true,
+    "vehicle_state": "Disarmed throughout; no arming command, no motor/ESC/servo/propeller; the plant is simulated; the STM32 is not used",
+    "os_identity_recorded_per_run": [
+      "kernel",
+      "libc",
+      "uptime_s",
+      "governor"
+    ],
+    "power_safety": "precaution against an UNRESOLVED platform-stability risk: the Pi hard-reset (no orderly shutdown logged) about 15 s into the first run that held all four cores at 100 % on 2026-09-21, shortly after a backlog of OS/kernel/firmware updates was installed. The cause is not established (supply, the updates and other hypotheses are all untested). No condition may load all four cores; co-runner threads are capped at 3; any throttle or under-voltage flag ends a run's validity and stops the campaign for diagnosis"
+  },
+  "outcomes": {
+    "primary": {
+      "name": "target_actuator_interval_p99_9_ms",
+      "definition": "99.9th percentile (nearest-rank) of the inter-frame interval of consecutive HIL_ACTUATOR_CONTROLS on PX4's own clock (time_usec, 1 us resolution), computed by common_pil/metrics.py over the frozen 20-300 s window of each run",
+      "why": "RQ2 is about tail timing (P99/P99.9), not means; the target clock is free of host polling and transport jitter (host-observed arrival has ~1 ms polling resolution and 1.8 ms extra spread)."
+    },
+    "secondary_not_confirmatory": [
+      "target_actuator_interval_p99_ms",
+      "target_actuator_interval_stdev_ms",
+      "fraction of target intervals above 12 ms and above 15 ms (20 % and 50 % over the 10 ms period), recomputed from the raw log",
+      "host-observed arrival p95/p99.9 (transport-inclusive, 1 ms resolution)",
+      "PX4 per-task perf counters listed in secondary_perf_counters (mean, rms and max cycle time, restarted at the start of the window)",
+      "PX4 SYS_STATUS CPU load (informational; Linux accounting)"
+    ],
+    "descriptive_only": [
+      "max target interval and max host arrival gap (a single worst sample; heavy-tailed)"
+    ],
+    "manipulation_checks": [
+      "delivered stream bandwidth (kernel-visible bytes, not a hardware count)",
+      "co-runner CPU fraction per thread",
+      "temperature, frequency, throttling, per-CPU busy fraction, PSI, memory available"
+    ],
+    "secondary_perf_counters": {
+      "source": "PX4 `perf` counters, reset ~20 s after GO (start of the frozen window) and dumped at STOP; whole-window mean/rms/max of each task's execution time on the target, 1 us resolution",
+      "counters": {
+        "ekf2": "ekf2: EKF update",
+        "rate_control": "mc_rate_control: cycle",
+        "att_control": "mc_att_control: cycle",
+        "control_allocator": "control_allocator: cycle",
+        "sensors": "sensors",
+        "commander": "commander: cycle"
+      },
+      "fields": [
+        "avg_us",
+        "rms_us",
+        "max_us"
+      ],
+      "status": "declared secondary and exploratory: effect sizes with bootstrap CIs, no significance claim and no Holm inclusion. Motivation: these are the 'critical PX4 tasks' of RQ2 and cache pressure should appear in task execution time before it appears in the 10 ms publication interval."
+    }
+  },
+  "confirmatory_contrasts": [
+    {
+      "id": "memory_effect",
+      "a": "BW",
+      "b": "CPU",
+      "meaning": "extra pressure on shared cache/DRAM beyond equal CPU demand"
+    },
+    {
+      "id": "cpu_effect",
+      "a": "CPU",
+      "b": "C0",
+      "meaning": "extra CPU work (and its DVFS/thermal side effects) with no shared run queue"
+    },
+    {
+      "id": "total_effect",
+      "a": "BW",
+      "b": "C0",
+      "meaning": "total effect of the bandwidth co-runner"
+    }
+  ],
+  "statistics": {
+    "unit_of_analysis": "the randomised block: each block contains every condition exactly once, so contrasts are formed within blocks (paired) and blocks are the resampling unit",
+    "omnibus": "Friedman test across C0, CPU, BW (reported, not gating); chi-square approximation with tie correction, exact closed form for 3 conditions",
+    "pairwise_test": "two-sided exact Wilcoxon signed-rank test on the within-block differences (zeros dropped, ties by midranks, exact null distribution by dynamic programme)",
+    "multiplicity": "Holm step-down correction across the three confirmatory contrasts (family-wise alpha 0.05)",
+    "effect_size": "Hodges-Lehmann estimate of the paired differences (median of Walsh averages, ms) with percentile bootstrap 95 % descriptive and Bonferroni familywise 98.33 % decision CIs that resample whole blocks (10000 resamples, seed 20260921); also the median paired difference and the fraction of blocks with a positive difference",
+    "sensitivity_unpaired": "the unpaired analysis of v1 (exact/asymptotic Mann-Whitney, Hodges-Lehmann shift, Cliff's delta, bootstrap over runs) is reported as a sensitivity view and never replaces the blocked result",
+    "normality": "Shapiro-Wilk is not needed for the nonparametric analysis; paired differences are plotted/reported in full",
+    "smallest_effect_of_interest_ms": 0.5,
+    "sesoi_rationale": "5 % of the 10 ms actuator period",
+    "labels": {
+      "effect_at_least_sesoi": "Holm-adjusted p < 0.05 AND the Bonferroni familywise 98.33 % CI of the paired Hodges-Lehmann estimate lies entirely beyond the SESOI (lower bound >= +0.5 ms, or upper bound <= -0.5 ms). Only then may the text say the effect is at least 0.5 ms",
+      "nonzero_shift_only": "Holm-adjusted p < 0.05 AND the familywise CI excludes 0 but reaches into +/- 0.5 ms: a shift is detected, its magnitude is not shown to reach 0.5 ms",
+      "no_effect_larger_than_sesoi": "the familywise CI lies entirely within +/- 0.5 ms (a CI-based bound, not a formal equivalence test)",
+      "inconclusive": "anything else"
+    },
+    "range_overlap_is_never_evidence": true
+  },
+  "sample_size": {
+    "fixed_blocks": 15,
+    "total_runs": 45,
+    "rule": "exactly 15 valid complete blocks, no outcome-dependent extension and no interim analysis. If fewer than 15 complete blocks exist the analysis reports the matrix as incomplete and produces no confirmatory inference",
+    "why_15": "the upper end of the plan's 10-15 runs per key condition; chosen before the matrix and independent of any result"
+  },
+  "exclusions_and_attempts": {
+    "run_valid": "cw-1.5.0 manifest validates and comparison_eligibility.primary_comparative is true: every frozen flight gate of cw-1.2.0 (incl. the sequence_integrity rules above in place of the frozen no-anomaly rule, healthy estimator coverage) plus platform rules (quiet gate, no throttling, PX4 placement observed, perf window captured) plus co-runner rules (self-test, independent-reference checksums, window coverage, CPU-demand match, delivered-load minimum, bounded resources, placement observed, identity pinned to committed files)",
+    "slot_filled": "a slot is filled by exactly one valid run bound to that slot (design hash, stage, seed, block, condition and scheduled run order); at most 2 measured attempts per slot; an attempt aborted before any target interaction or measurement is recorded but does not use the budget",
+    "fail_closed": "resume refuses to continue and analysis refuses to run if any slot has more than one accepted run, an accepted run bound to a different design or schedule, an unreadable or hash-mismatched manifest, or an incomplete block",
+    "rejected_attempts": "kept, diagnosed and reported per condition; the rejection incidence by condition is analysed (Fisher exact) because differential rejection would itself bias the valid-run comparison",
+    "sensitivity_analysis": "the confirmatory contrasts are also computed on all measured runs that pass the flight gates even if a manipulation check failed (complete blocks only)"
+  },
+  "pilot_gates": {
+    "P1_lifecycle": "all 12 pilot slots reach a valid run within the attempt budget and no unexplained harness failure remains; the matrix prerequisite requires this same complete pilot",
+    "P2_manipulation": "in every valid BW pilot run the delivered stream bandwidth is at least the calibrated minimum and CPU fraction per thread >= 0.95; in every valid CPU pilot run CPU fraction per thread >= 0.95; and the calibration victim probe showed BW slowing an L2-resident victim by >= 10 % and the CPU control by <= 3 % relative to alone (else the method cannot separate memory pressure from CPU demand: STOP)",
+    "P3_instrument": "target timestamps are monotonic in every run; the C0 between-run standard deviation of the primary outcome <= 0.5 ms; and in every pilot block the positive control PC2 exceeds the largest C0 value of the same pilot by >= 1 ms (the threshold is unchanged from v1 and is not loosened)",
+    "P4_platform": "no throttling, temperature within limit, quiet gate passed, no orphaned process, PX4 and co-runner confined as declared in every valid run",
+    "on_failure": "stop and report the methodological blocker; do not scale up"
+  },
+  "claims_not_made": [
+    "sensor_to_actuator_latency (host-observed and target-clock actuator intervals are not sensor-to-actuator latency)",
+    "control quality or free flight (unarmed S1; RQ4 needs armed/dynamic scenarios and timing-to-error models)",
+    "security overhead (RQ3: no signing, AEAD or KEM here)",
+    "hardware-counted DRAM traffic or cache misses (no unprivileged PMU on this Pi)",
+    "generalisation beyond the Pi 4B, this OS/kernel/governor and this PX4 workload",
+    "an MCU (STM32) result: the STM32 is not used",
+    "publication readiness",
+    "that the v3 positive control will pass: that is what pilot v3 is for",
+    "that the sequence irregularities are proven to be caused by the same-channel sequence-counter race"
+  ],
+  "declared_before_any_v3_run": "2026-09-21",
+  "amendments_from_v2": [
+    "ONLY the MAVLink sequence-integrity validity contract changes (cw-1.5.0, events schema cw-events-3, metrics cw-metrics-1.2.0). Conditions, co-runner, placements (mb_placements_v2.json), outcomes, statistics, SESOI, fixed 15 blocks, hygiene and the pilot P1-P4 gates are copied from mb-2 unchanged",
+    "the frozen rule 'any inbound sequence anomaly invalidates the run' is replaced for cw-1.5.0 by the sequence_integrity rules below; the frozen rule is still computed and reported (metrics.host_observed.sequence_integrity.frozen_rule_in_window) as a sensitivity count, and mb-1/mb-2 manifests keep validating under it",
+    "fresh stages pilot3 and matrix3 with new seeds; pilot2's rejected BW block-1 attempt 1 is not re-scored, relabelled, or pooled, and pilot2 is not resumed",
+    "the target-clock primary outcome is computed on frames ordered by the PX4 time_usec stamp; arrival-order inversions are reported separately, so a datagram reordered on the host cannot create or hide an interval"
+  ],
+  "sequence_integrity": {
+    "why": "PX4 v1.17 numbers MAVLink packets with a per-channel counter that is read-modified-written without atomics; the main-thread streams and the MavlinkReceiver thread (PARAM_VALUE, MISSION_CURRENT, ...) send on the same channel of the single instance, so a reordered value or a value shared by two different packets is expected without any packet loss. The frozen tracker cannot tell that from loss or duplication (no channel identity on the wire, no message identity kept). See docs/TASK-034 section 9.4.",
+    "tracker": "rt-1: reorder-tolerant, message-digest-aware, horizon 0.5 s (common_pil/seqtrack.py)",
+    "run_valid_requires": [
+      "the event log is closed (seq_close written) so no pending gap is silently dropped",
+      "zero byte-identical duplicate datagrams",
+      "zero unresolved backward sequence values (not a late arrival of a reported gap, not a shared value of a distinct message)",
+      "zero lost sequence values (a gap not filled within the 0.5 s horizon, over the whole log including the warm-up)",
+      "zero duplicate target time_usec stamps among HIL_ACTUATOR_CONTROLS frames in the window",
+      "zero late-arrival or shared-value events not explained by the documented two-sender race (at least one of the two messages must be a receiver-thread message type)",
+      "target evidence of a single MAVLink instance: exactly one `mavlink start`, `mavlink status` reporting one instance on channel 0 with Forwarding Off, UDP transport, remote port and partner IP equal to the host plant endpoint"
+    ],
+    "benign_and_only_counted": "reordered late arrivals and shared values of distinct messages that satisfy the rules above; their counts, partner types and delays are recorded",
+    "frozen_rule_sensitivity": "the count of frozen-rule anomalies in the window is recorded and never hidden",
+    "limits": "this establishes that observed sequence irregularities are consistent with the documented same-channel race and contain no lost, duplicated-datagram or unexplained event; it does not prove the race is the cause and does not identify the emitting thread",
+    "expected_endpoint": {
+      "transport": "UDP",
+      "local_port": 14561,
+      "remote_port": 14560,
+      "partner_ip": "192.168.50.1"
+    }
+  }
+}

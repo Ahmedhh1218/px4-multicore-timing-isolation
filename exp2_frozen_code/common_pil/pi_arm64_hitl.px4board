@@ -1,0 +1,10 @@
+CONFIG_BOARD_TOOLCHAIN="aarch64-linux-gnu"
+CONFIG_EXAMPLES_FAKE_IMU=y
+CONFIG_EXAMPLES_FAKE_MAGNETOMETER=y
+CONFIG_MODULES_SIMULATION_PWM_OUT_SIM=y
+CONFIG_MODULES_SIMULATION_SIMULATOR_MAVLINK=n
+CONFIG_MODULES_SIMULATION_SIMULATOR_SIH=n
+CONFIG_DRIVERS_PCA9685_PWM_OUT=n
+# POSIX -w selects a fresh run root before startup; compiled storage stays
+# underneath that owned working directory rather than global /fs/microsd.
+CONFIG_BOARD_ROOT_PATH="storage"

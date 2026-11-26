@@ -1,0 +1,131 @@
+diff --git a/platforms/posix/src/px4/common/drv_hrt.cpp b/platforms/posix/src/px4/common/drv_hrt.cpp
+index b510229bc0..9876802769 100644
+--- a/platforms/posix/src/px4/common/drv_hrt.cpp
++++ b/platforms/posix/src/px4/common/drv_hrt.cpp
+@@ -46,6 +46,8 @@
+ #include <drivers/drv_hrt.h>
+ 
+ #include <semaphore.h>
++#include <pthread.h>
++#include <stdlib.h>
+ #include <time.h>
+ #include <string.h>
+ #include <errno.h>
+@@ -81,7 +83,10 @@ const uint16_t latency_bucket_count = LATENCY_BUCKET_COUNT;
+ const uint16_t latency_buckets[LATENCY_BUCKET_COUNT] = { 1, 2, 5, 10, 20, 50, 100, 1000 };
+ __EXPORT uint32_t latency_counters[LATENCY_BUCKET_COUNT + 1];
+ 
+-static px4_sem_t 	_hrt_lock;
++// TASK-035 W1.1 (backport of PX4 9b62a1701d, HRT-lock part only): a recursive mutex held across the
++// callout in hrt_call_invoke(). Releasing the lock around the callout let another thread re-insert
++// the entry being invoked, so the periodic re-entry below inserted it twice and tore the queue.
++static pthread_mutex_t	_hrt_lock;
+ static struct work_s	_hrt_work;
+ 
+ static void hrt_latency_update();
+@@ -91,13 +96,12 @@ static void hrt_call_invoke();
+ 
+ static void hrt_lock()
+ {
+-	// loop as the wait may be interrupted by a signal
+-	do {} while (px4_sem_wait(&_hrt_lock) != 0);
++	pthread_mutex_lock(&_hrt_lock);
+ }
+ 
+ static void hrt_unlock()
+ {
+-	px4_sem_post(&_hrt_lock);
++	pthread_mutex_unlock(&_hrt_lock);
+ }
+ 
+ /*
+@@ -157,7 +161,11 @@ void hrt_store_absolute_time(volatile hrt_abstime *t)
+  */
+ bool	hrt_called(struct hrt_call *entry)
+ {
+-	return (entry->deadline == 0);
++	// TASK-035 W1.1 (from upstream a74f1da74c): deadline is written under _hrt_lock, so read it under the lock too
++	hrt_lock();
++	const bool called = (entry->deadline == 0);
++	hrt_unlock();
++	return called;
+ }
+ 
+ /*
+@@ -221,10 +229,23 @@ void	hrt_init()
+ {
+ 	sq_init(&callout_queue);
+ 
+-	int sem_ret = px4_sem_init(&_hrt_lock, 0, 1);
++	// A non-recursive or uninitialised lock would deadlock the first callout that re-enters hrt_call_*: never continue.
++	pthread_mutexattr_t attr;
++	int ret = pthread_mutexattr_init(&attr);
++
++	if (ret == 0) {
++		ret = pthread_mutexattr_settype(&attr, PTHREAD_MUTEX_RECURSIVE);
++
++		if (ret == 0) {
++			ret = pthread_mutex_init(&_hrt_lock, &attr);
++		}
++
++		pthread_mutexattr_destroy(&attr);
++	}
+ 
+-	if (sem_ret) {
+-		PX4_ERR("SEM INIT FAIL: %s", strerror(errno));
++	if (ret != 0) {
++		PX4_ERR("hrt mutex init failed: %s", strerror(ret));
++		abort();
+ 	}
+ 
+ 	memset(&_hrt_work, 0, sizeof(_hrt_work));
+@@ -264,6 +285,10 @@ hrt_call_enter(struct hrt_call *entry)
+ static void
+ hrt_tim_isr(void *p)
+ {
++	// TASK-035 W1.1 (from upstream a74f1da74c): hold the (recursive) lock for the whole tick; latency_actual and
++	// latency_baseline are also written by hrt_call_reschedule() under this lock from other threads.
++	hrt_lock();
++
+ 	/* grab the timer for latency tracking purposes */
+ 	latency_actual = hrt_absolute_time();
+ 
+@@ -273,8 +298,6 @@ hrt_tim_isr(void *p)
+ 	/* run any callouts that have met their deadline */
+ 	hrt_call_invoke();
+ 
+-	hrt_lock();
+-
+ 	/* and schedule the next interrupt */
+ 	hrt_call_reschedule();
+ 
+@@ -440,13 +463,10 @@ hrt_call_invoke()
+ 
+ 		/* invoke the callout (if there is one) */
+ 		if (call->callout) {
+-			// Unlock so we don't deadlock in callback
+-			hrt_unlock();
+-
++			// _hrt_lock stays held (recursive): a callout may re-enter hrt_call_* on this thread,
++			// but no other thread can touch the queue while this entry is out of it.
+ 			//PX4_INFO("call %p: %p(%p)", call, call->callout, call->arg);
+ 			call->callout(call->arg);
+-
+-			hrt_lock();
+ 		}
+ 
+ 		/* if the callout has a non-zero period, it has to be re-entered */
+@@ -454,6 +474,13 @@ hrt_call_invoke()
+ 			// re-check call->deadline to allow for
+ 			// callouts to re-schedule themselves
+ 			// using hrt_call_delay()
++			// TASK-035 W1.1 guard (not in upstream): a callout that re-armed its own entry with
++			// hrt_call_every()/hrt_call_at() has already queued it; take it out so it is entered once.
++			// deadline is still 0 here unless the callout re-armed or delayed the entry.
++			if (call->deadline != 0) {
++				sq_rem(&call->link, &callout_queue);
++			}
++
+ 			if (call->deadline <= now) {
+ 				call->deadline = deadline + call->period;
+ 				//PX4_INFO("call deadline set to %lu now=%lu", call->deadline,  now);

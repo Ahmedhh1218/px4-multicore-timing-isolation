@@ -1,0 +1,24 @@
+# Doxygen configuration (Doxygen 1.12 or later): doxygen Doxyfile -> build/html/index.html
+PROJECT_NAME           = "PX4 multicore timing isolation"
+PROJECT_BRIEF          = "Reproduction package: core-pinned PX4 under memory-intensive co-runners"
+PROJECT_NUMBER         = 1.0.0
+OUTPUT_DIRECTORY       = build
+INPUT                  = README.md reproduce.py project/common_pil project/stm32_pil_harness project/docs/paper1 project/evidence/task040_k1 project/evidence/task037_results_package/make_results_package.py
+USE_MDFILE_AS_MAINPAGE = README.md
+FILE_PATTERNS          = *.py *.c *.cpp *.h *.md
+RECURSIVE              = YES
+EXCLUDE_PATTERNS       = */__pycache__/* */pinned_d6f12ad/* */stub/* */px4_patches/README.md
+EXTRACT_ALL            = YES
+EXTRACT_STATIC         = YES
+PYTHON_DOCSTRING       = YES
+OPTIMIZE_OUTPUT_JAVA   = YES
+MARKDOWN_SUPPORT       = YES
+SOURCE_BROWSER         = YES
+INLINE_SOURCES         = NO
+GENERATE_TREEVIEW      = YES
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+HAVE_DOT               = NO
+QUIET                  = YES
+WARNINGS               = YES
+WARN_IF_UNDOCUMENTED   = NO

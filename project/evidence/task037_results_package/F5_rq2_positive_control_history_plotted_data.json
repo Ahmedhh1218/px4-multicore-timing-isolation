@@ -1,0 +1,38 @@
+{
+ "metric": "positive-control P99.9 minus the largest C0 P99.9 (ms), per block",
+ "pilots": [
+  {
+   "per_block_ms": {
+    "1": 0.484,
+    "2": 1.205,
+    "3": 1.456999999999999
+   },
+   "pilot": "v1\nPC: 3 unpinned threads",
+   "rule": "every PC run must exceed the largest C0 value by >= 1 ms",
+   "status": "FAIL",
+   "threshold_ms": 1.0
+  },
+  {
+   "per_block_ms": {
+    "1": -0.5990000000000002,
+    "2": -0.019000000000000128,
+    "3": -0.07199999999999918
+   },
+   "pilot": "v3\nPC2: matched threads\npinned to PX4 cores",
+   "rule": "every PC2 run must exceed the largest C0 value of the same pilot by >= 1 ms",
+   "status": "FAIL",
+   "threshold_ms": 1.0
+  },
+  {
+   "per_block_ms": {
+    "1": 19.772,
+    "2": 19.945,
+    "3": 19.837000000000003
+   },
+   "pilot": "v4\nPC3: supervised\n20 ms pauses",
+   "rule": "every PC3 run must exceed the largest C0 value of the same pilot by >= 1 ms",
+   "status": "PASS",
+   "threshold_ms": 1.0
+  }
+ ]
+}

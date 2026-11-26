@@ -1,0 +1,7 @@
+# Versions used to produce the frozen outputs (Python 3.10.12). Byte-identical figures need this Matplotlib version.
+numpy==2.2.6
+matplotlib==3.10.8
+pymavlink==2.4.49
+pyulog==1.2.2
+jsonschema==3.2.0
+pyserial==3.5

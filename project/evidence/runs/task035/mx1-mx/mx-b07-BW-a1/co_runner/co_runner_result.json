@@ -1,0 +1,130 @@
+{
+  "argv": [
+    "taskset",
+    "-c",
+    "2,3",
+    "/home/user1/task035/mx-03d6929603ed/common_pil/membw/mb1",
+    "--mode",
+    "bw",
+    "--threads",
+    "2",
+    "--duration-s",
+    "240",
+    "--out",
+    "/home/user1/px4-build/task028-runs/task035-mx-mx-b07-BW-a1-20260929T101913Z-platform/co_runner/mb_events.jsonl"
+  ],
+  "build": {
+    "binary_sha256": "0b52786306d1f8db0682e9df560fcabd6f13f64b9e04a29ad3079be8685395b9",
+    "compiler": "gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+    "flags": [
+      "-O3",
+      "-std=c11",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-pthread"
+    ],
+    "source_sha256": "e140e2a213b14df1d11f9be931a708c4a79b75a91e88a5cbdcda6104059a8cd2"
+  },
+  "clean_exit": true,
+  "cpu_busy_fraction_per_cpu": {
+    "0": 0.22581796549672814,
+    "1": 0.2655729909652877,
+    "2": 0.9985698569856986,
+    "3": 0.9990097920563318
+  },
+  "cpu_stat_before": {
+    "0": [
+      109835,
+      9042832
+    ],
+    "1": [
+      113696,
+      9043278
+    ],
+    "2": [
+      186078,
+      9051266
+    ],
+    "3": [
+      190530,
+      9055039
+    ]
+  },
+  "freq_samples_khz": [],
+  "go_monotonic_s": 90571.151491843,
+  "health_after": {
+    "cpu_freq_khz": [
+      1500000,
+      1500000,
+      1700000,
+      1700000
+    ],
+    "governor": "ondemand",
+    "kernel": "5.15.0-1108-raspi",
+    "libc": "glibc 2.35",
+    "loadavg": [
+      "2.56",
+      "1.34",
+      "0.95"
+    ],
+    "mem_available_kb": 7468688,
+    "monotonic_s": 90662.061096803,
+    "psi_cpu": {
+      "avg10": 2.04,
+      "avg300": 1.2,
+      "avg60": 1.71
+    },
+    "psi_memory": {
+      "avg10": 0.0,
+      "avg300": 0.0,
+      "avg60": 0.0
+    },
+    "temp_c": "42.8'C",
+    "throttled": "0x0",
+    "uptime_s": 90662.06
+  },
+  "health_before": {
+    "cpu_freq_khz": [
+      1100000,
+      1100000,
+      1100000,
+      1100000
+    ],
+    "governor": "ondemand",
+    "kernel": "5.15.0-1108-raspi",
+    "libc": "glibc 2.35",
+    "loadavg": [
+      "0.21",
+      "0.74",
+      "0.74"
+    ],
+    "mem_available_kb": 7480756,
+    "monotonic_s": 90566.110557508,
+    "psi_cpu": {
+      "avg10": 0.0,
+      "avg300": 0.85,
+      "avg60": 0.16
+    },
+    "psi_memory": {
+      "avg10": 0.0,
+      "avg300": 0.0,
+      "avg60": 0.0
+    },
+    "temp_c": "34.0'C",
+    "throttled": "0x0",
+    "uptime_s": 90566.11
+  },
+  "log_present": true,
+  "log_sha256": "bdc74150a0edeae057194918e8a0bacc54ec871e2be14a673d5aaaea79be928e",
+  "mode": "bw",
+  "placement": "iso",
+  "ready": true,
+  "returncode": 0,
+  "selftest_pass": true,
+  "spec_version": "mb-spec-1",
+  "started": true,
+  "stdout": "MB_READY\nMB_STARTED 90571251002375\nMB_DONE 182\n",
+  "stopped": true,
+  "threads": 2
+}

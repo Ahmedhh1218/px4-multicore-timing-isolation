@@ -1,0 +1,99 @@
+{
+  "checks": [
+    {
+      "basis": "every requested allowance exists in INERT_ALLOWANCES for this platform",
+      "evidence": "requested ['camera_trigger']; unknown or wrong platform: []",
+      "gating": true,
+      "id": "inert_allowances_applicable",
+      "passed": true
+    },
+    {
+      "basis": "every console command returned to its prompt within its deadline",
+      "evidence": "unconfirmed: []",
+      "gating": true,
+      "id": "all_commands_completed",
+      "passed": true
+    },
+    {
+      "basis": "`ver all` (and binary SHA-256 on the Pi) must match the pinned build identity ['binary_sha256', 'git_hash']",
+      "evidence": "HW arch: SCUMAKER_PILOTPI | PX4 git-hash: d6f12ad1c4f70ad3230afd7d86e971421e02fef4 | PX4 version: Release 1.17.0 (17891583) | OS: Linux | OS version: Release 5.15.0 (84869375) | Build datetime: Sep 28",
+      "gating": true,
+      "id": "build_identity",
+      "passed": true
+    },
+    {
+      "basis": "`pwm_out_sim status` shows HIL_ACT with motor functions 101..104 (run_armed_hil_bench.py gate)",
+      "evidence": "pwm_out_sim: cycle: 0 events, 0us elapsed, 0.00us avg, min 0us max 0us 0.000us rms | pwm_out_sim: interval: 0 events, 0.00us avg, min 0us max 0us 0.000us rms | INFO  [mixer_module] Param prefix: HIL_A",
+      "gating": true,
+      "id": "simulated_actuator_backend_present",
+      "passed": true
+    },
+    {
+      "basis": "module list of the exact build (px4-alias.sh) contains pwm_out_sim and commander (proves the list was read) and none of the forbidden drivers, except an explicitly requested INERT_ALLOWANCES entry whose every condition the evidence proves",
+      "evidence": "present: []; list usable: True; allowances: ['camera_trigger: allowance applied (exact pinned binary, TRIG_MODE=0, module not running)']",
+      "gating": true,
+      "id": "no_physical_output_driver_commands",
+      "passed": true
+    },
+    {
+      "basis": "rcS starts pwm_out_sim instead of dshot/pwm_out only when SYS_HITL > 0 (ROMFS rcS:466-479)",
+      "evidence": "SYS_HITL=1.0",
+      "gating": true,
+      "id": "sys_hitl_is_1",
+      "passed": true
+    },
+    {
+      "basis": "`commander status` reports Disarmed and no failsafe",
+      "evidence": "INFO  [commander] Disarmed | INFO  [commander] navigation mode: Hold | INFO  [commander] user intended navigation mode: Hold | INFO  [commander] in failsafe: no | commander: cycle: 39 events, 1726us e",
+      "gating": true,
+      "id": "vehicle_disarmed_no_failsafe",
+      "passed": true
+    },
+    {
+      "basis": "no MAVLink instance before the lifecycle starts one",
+      "evidence": "no output",
+      "gating": true,
+      "id": "no_preexisting_mavlink_instance",
+      "passed": true
+    },
+    {
+      "basis": "THR_MDL_FAC=1 and COM_OBL_RC_ACT=4 read back after `param set`",
+      "evidence": "observed {'THR_MDL_FAC': 1.0, 'COM_OBL_RC_ACT': 4.0}",
+      "gating": true,
+      "id": "armed_param_additions_applied",
+      "passed": true
+    },
+    {
+      "basis": "the W1 frozen parameters read back unchanged",
+      "evidence": "observed {'SYS_HITL': 1.0, 'SYS_AUTOSTART': 1001.0, 'EKF2_MULTI_IMU': 1.0, 'EKF2_PREDICT_US': 40000.0, 'IMU_GYRO_RATEMAX': 800.0, 'SENS_IMU_MODE': 0.0}",
+      "gating": true,
+      "id": "frozen_params_read_back",
+      "passed": true
+    }
+  ],
+  "evidence_sha256": "b467c325d54525a8e16fa7967117746850379e3371307a8521e7e64a72d2d45c",
+  "inert_allowances_applied": {
+    "camera_trigger": {
+      "basis": [
+        "camera_trigger.cpp:278-292: GPIO / GENERIC_PWM / SEAGULL_MAP2_PWM interface construction is compiled only #ifdef __PX4_NUTTX; on POSIX only the no-I/O MAVLink CameraInterface can be constructed",
+        "interfaces/src/gpio.cpp, pwm.cpp, seagull_map2.cpp and their headers are wholly #ifdef __PX4_NUTTX",
+        "interfaces/src/camera_interface.h: base-class trigger/power/keep-alive methods are empty",
+        "W1 patches 0008/0010/0011 touch only mavlink_receiver, EKF2/EKF2Selector and VehicleIMU; W1H patch 0012 touches only platforms/posix/src/px4/common/drv_hrt.cpp",
+        "rcS (init.d and init.d-posix) starts camera_trigger only if TRIG_MODE > 0 (default 0)"
+      ],
+      "binary_check_record": "evidence/task035/a2_l1l2_attempt2_2026-09-28/task035-w1h-a2-elfcheck.json",
+      "binary_sha256": "5ee0e11a4df267aa6d87709e99f63fbaaed2089afdc664ca9b67577af5f0fcf1",
+      "evidence_class": "source-and-config inference plus a read-only inspection of this exact ELF: boards/scumaker/pilotpi/default.px4board sets CONFIG_DRIVERS_CAMERA_TRIGGER=y and the W1 overlay (SHA-256 2151940120a8e2a7...) does not unset it; the committed pi_elf_check record (binary_check_record, ladder L2) finds only the base CameraInterface class, none of the GPIO/PWM/Seagull interface classes, no forbidden output entry points, pwm_out_sim present and W1's boardconfig",
+      "platform": "pi",
+      "runtime_conditions": "TRIG_MODE reads back 0 and `camera_trigger status` answers 'not running' (rc 1)",
+      "source_commit": "d6f12ad1c4f70ad3230afd7d86e971421e02fef4"
+    }
+  },
+  "passed": true,
+  "platform": "pi",
+  "preflight_version": "rq4-preflight-3",
+  "unprovable_from_software": [
+    "physical wiring of any header pin (STM32) or attached HAT (Pi)",
+    "that the flashed image is the built one beyond the reported git hash / build date / binary hash"
+  ]
+}

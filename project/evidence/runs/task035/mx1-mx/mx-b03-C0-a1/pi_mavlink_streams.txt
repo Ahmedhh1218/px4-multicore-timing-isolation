@@ -1,0 +1,12 @@
+
+instance #0:
+	Name                Rate Config (current) [Hz] Message Size (if active) [B]
+	HEARTBEAT                       1.00 (1.000)    21
+	STATUSTEXT                     20.00 (20.000)   66
+	HIL_ACTUATOR_CONTROLS         200.00 (200.000)  93
+	ATTITUDE                       25.00 (25.000)   40
+	LOCAL_POSITION_NED             25.00 (25.000)   40
+	POSITION_TARGET_LOCAL_NED      10.00 (10.000) 
+	EXTENDED_SYS_STATE              2.00 (2.000)    14
+	ESTIMATOR_STATUS                1.00 (1.000)  
+	SYS_STATUS                      1.00 (1.000)    55

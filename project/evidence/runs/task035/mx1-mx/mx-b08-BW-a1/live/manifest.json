@@ -1,0 +1,576 @@
+{
+  "claims_not_made": [
+    "airframe_equivalence",
+    "disarmed_timing_is_control_quality",
+    "free_flight",
+    "physical_actuation",
+    "sensor_to_actuator_latency",
+    "statistical_performance"
+  ],
+  "containment": {
+    "evidence_sha256": "f0d19d3f23dfe70d40c487d713707fb1ac976c820c4bf4f6886ecbd7f6b38d35",
+    "inert_allowances_applied": [
+      "camera_trigger"
+    ],
+    "passed": true,
+    "preflight_sha256": "1107210031113c38f73b7eeaa32d28869ed1447beec591946b75494d27e7e99a",
+    "preflight_version": "rq4-preflight-3",
+    "unprovable_from_software": [
+      "physical wiring of any header pin (STM32) or attached HAT (Pi)",
+      "that the flashed image is the built one beyond the reported git hash / build date / binary hash"
+    ]
+  },
+  "data_provenance": "measured",
+  "evidence_tier": "V3",
+  "gates": {
+    "all_pass": true,
+    "gps_rate_within_2pct": true,
+    "host_late_ticks_le_20": true,
+    "log_matches_plant_config": true,
+    "log_matches_scenario_hash": true,
+    "logged_reference_matches_spec": true,
+    "max_sensor_gap_le_0p5s_while_armed": true,
+    "no_unacknowledged_commands": true,
+    "scenario_end_recorded": true,
+    "sensor_rate_within_2pct": true,
+    "truth_logged_every_sensor_tick": true,
+    "vehicle_disarmed_at_end": true,
+    "write_or_read_failures_le_1pct": true
+  },
+  "identity": {
+    "log_name": "events.jsonl.gz",
+    "log_schema": "cw-armed-events-1",
+    "log_sha256": "ed59821088bfd896eab5fdac83d8a25e28bd1a1a3e3c2dab0d64f11bf88de65a",
+    "metrics_version": "rq4-metrics-1",
+    "repo_commit": "03d6929603ed87dfaee16ab93e2ca083639d1269"
+  },
+  "manifest_version": "rq4-manifest-1",
+  "metrics": {
+    "actuator_timing": {
+      "achieved_rate_hz": 98.52720214730478,
+      "available": true,
+      "backward_or_zero_steps": 0,
+      "caveat": "frames are emitted by PX4's MAVLink stream when actuator_outputs_sim updates; the interval is the observable output cadence of the control chain, not the execution time of one control iteration",
+      "clock": "HIL_ACTUATOR_CONTROLS.time_usec = target hrt timestamp of actuator_outputs_sim",
+      "deadline_miss": {
+        "definition": "an interval longer than 1.5 control periods (at least one 10 ms control update did not appear); missed_periods = sum(max(0, round(dt/10 ms) - 1))",
+        "intervals_over_1p5_periods": 15,
+        "miss_rate": 0.0023438577140493587,
+        "missed_periods": 17
+      },
+      "exceedance": {
+        "1.5x": {
+          "count": 15,
+          "fraction": 0.0020729684908789387
+        },
+        "1x": {
+          "count": 4340,
+          "fraction": 0.599778883360973
+        },
+        "2x": {
+          "count": 5,
+          "fraction": 0.0006909894969596462
+        },
+        "5x": {
+          "count": 0,
+          "fraction": 0.0
+        }
+      },
+      "frames": 7237,
+      "host_arrival_interval_ms": {
+        "count": 7236,
+        "max": 42.25621400109958,
+        "mean": 10.014016288695714,
+        "min": 2.3006269984762184,
+        "p50": 9.994175998144783,
+        "p95": 11.646143997495528,
+        "p99": 12.758371995005291,
+        "p99_9": 19.259305998275522,
+        "stdev": 1.3240251320908745
+      },
+      "interval_ms": {
+        "count": 7236,
+        "max": 43.313,
+        "mean": 10.14948134328358,
+        "min": 2.388,
+        "p50": 10.141,
+        "p95": 11.194,
+        "p99": 11.922,
+        "p99_9": 19.443,
+        "stdev": 0.8891406681517721
+      },
+      "period_ms": 10.0,
+      "target_to_host_span_ratio": 1.0135275448613745
+    },
+    "control_effort_armed": {
+      "available": true,
+      "collective_max": 0.7557500451803207,
+      "collective_mean": 0.6646871159300496,
+      "collective_min": 0.0,
+      "definition": "controls[0..3] of armed HIL_ACTUATOR_CONTROLS frames inside the stated window; motor signal domain",
+      "differential_rms": 0.004868787315573659,
+      "frames": 7237,
+      "lower_clip_fraction": 0.02722122426419787,
+      "mean_abs_frame_delta": 0.0004898417293675339,
+      "upper_saturation_fraction": 0.0
+    },
+    "control_effort_tracking": {
+      "available": true,
+      "collective_max": 0.7270000278949738,
+      "collective_mean": 0.7073767553417349,
+      "collective_min": 0.7010000348091125,
+      "definition": "controls[0..3] of armed HIL_ACTUATOR_CONTROLS frames inside the stated window; motor signal domain",
+      "differential_rms": 0.005104221959675748,
+      "frames": 4395,
+      "lower_clip_fraction": 0.0,
+      "mean_abs_frame_delta": 0.00033613934970520604,
+      "upper_saturation_fraction": 0.0
+    },
+    "estimate": {
+      "attitude_max_abs_deg": {
+        "pitch": 1.6530674959382732,
+        "roll": 0.3788524523641412,
+        "yaw": 0.3239830828753359
+      },
+      "attitude_rmse_deg": {
+        "pitch": 0.19380473782470758,
+        "roll": 0.060370433320817096,
+        "yaw": 0.10872219186028059
+      },
+      "attitude_samples": 1837,
+      "available": true,
+      "definition": "estimate minus truth interpolated at the host arrival time of the estimate; includes stream period and transport delay",
+      "local_position_rate_hz": 24.91146689696033,
+      "position": {
+        "available": true,
+        "max_3d_m": 0.5482631723260281,
+        "max_abs_m": {
+          "down": 0.548248,
+          "east": 0.06402805825181823,
+          "north": 0.30470689982986254
+        },
+        "max_horizontal_m": 0.3047075398920625,
+        "mean_3d_m": 0.05639595645628316,
+        "rmse_3d_m": 0.12514312689580537,
+        "rmse_horizontal_m": 0.041925463804551616,
+        "rmse_m": {
+          "down": 0.11791122802359785,
+          "east": 0.016021776670532062,
+          "north": 0.038743350236477514
+        },
+        "samples": 1806
+      },
+      "velocity_rmse_mps": {
+        "down": 0.10741747611146646,
+        "east": 0.012215679885400238,
+        "north": 0.04443884762341963
+      }
+    },
+    "log_schema": "cw-armed-events-1",
+    "metrics_version": "rq4-metrics-1",
+    "outcome": {
+      "abort": null,
+      "outcome": "completed",
+      "reason": "landed and disarmed by PX4"
+    },
+    "px4_view": {
+      "available": true,
+      "definition": "PX4 estimate minus commanded reference",
+      "max_3d_m": 2.003717987169103,
+      "max_abs_m": {
+        "down": 0.031397999999999815,
+        "east": 0.29151910899865396,
+        "north": 2.003706
+      },
+      "max_horizontal_m": 2.003717983982776,
+      "mean_3d_m": 0.12471917212313441,
+      "rmse_3d_m": 0.3152281154214162,
+      "rmse_horizontal_m": 0.31516817807134556,
+      "rmse_m": {
+        "down": 0.006146892168106206,
+        "east": 0.08336039632812457,
+        "north": 0.3039441145882404
+      },
+      "samples": 1094
+    },
+    "step_response": {
+      "available": true,
+      "delay_to_10_percent_s": 0.6697365189975244,
+      "direction_ned": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "max_cross_track_m": 0.04688913491417799,
+      "overshoot_percent": 11.450099999999996,
+      "peak_along_step_m": 2.229002,
+      "rise_time_10_90_s": 1.8001020640003844,
+      "settle_band_m": 0.15,
+      "settled": true,
+      "settling_time_s": 6.23971033700218,
+      "steady_state_error_m": 0.009087566666666684,
+      "step_size_m": 2.0,
+      "window_s": [
+        6.0,
+        24.0
+      ]
+    },
+    "timeline_host_s": {
+      "armed": 48606.506123212,
+      "armed_duration_s": 72.47050812800444,
+      "disarmed": 48678.97663134,
+      "log_end": 48680.374100254,
+      "phases": {
+        "ARM_CMD": 48606.49147678,
+        "CLIMB": 48606.52153672,
+        "DONE": 48679.364233116,
+        "ENGAGE": 48625.644512242,
+        "HOLD1": 48615.64153693,
+        "LAND": 48670.184434618,
+        "PRESTREAM": 48623.644322994,
+        "SETTLE": 48594.501688104,
+        "TAKEOFF_CMD": 48606.471494896,
+        "TRACK": 48626.174391251
+      },
+      "run_start": 48594.501056779,
+      "track_end": 48670.184434618,
+      "track_start": 48626.174391251
+    },
+    "tracking": {
+      "available": true,
+      "definition": "host ground truth position minus the commanded reference evaluated at the same host time",
+      "logged_setpoints": {
+        "count": 960,
+        "max_abs_diff_to_spec_m": 4.960007511378706e-07
+      },
+      "overall": {
+        "available": true,
+        "max_3d_m": 2.0035052280323606,
+        "max_abs_m": {
+          "down": 0.0434549999999998,
+          "east": 0.30131748149938553,
+          "north": 2.003464
+        },
+        "max_horizontal_m": 2.0035045763104713,
+        "mean_3d_m": 0.14981170525831208,
+        "rmse_3d_m": 0.333570933572665,
+        "rmse_horizontal_m": 0.3332737742837871,
+        "rmse_m": {
+          "down": 0.014076899487408286,
+          "east": 0.0904929361876613,
+          "north": 0.32075292223999546
+        },
+        "samples": 4401
+      },
+      "span_s": 44.010043367001344,
+      "truncated": false,
+      "windows": {
+        "final_hold": {
+          "available": true,
+          "max_3d_m": 0.2592046736075567,
+          "max_abs_m": {
+            "down": 0.0037889999999998203,
+            "east": 0.25901,
+            "north": 0.029123
+          },
+          "max_horizontal_m": 0.2591865162310725,
+          "mean_3d_m": 0.07087501731003895,
+          "rmse_3d_m": 0.09879796554868299,
+          "rmse_horizontal_m": 0.09878099723841119,
+          "rmse_m": {
+            "down": 0.001831005500742699,
+            "east": 0.09680501974679567,
+            "north": 0.01965893097901053
+          },
+          "samples": 800
+        },
+        "hold": {
+          "available": true,
+          "max_3d_m": 0.035501047843690466,
+          "max_abs_m": {
+            "down": 0.009265000000000079,
+            "east": 0.022282,
+            "north": 0.03198
+          },
+          "max_horizontal_m": 0.035353037281116315,
+          "mean_3d_m": 0.026615464014247112,
+          "rmse_3d_m": 0.02800060988939943,
+          "rmse_horizontal_m": 0.027769662382925484,
+          "rmse_m": {
+            "down": 0.0035888724297008083,
+            "east": 0.013544831986530262,
+            "north": 0.02424235292454784
+          },
+          "samples": 600
+        },
+        "square": {
+          "available": true,
+          "max_3d_m": 0.3962429889661614,
+          "max_abs_m": {
+            "down": 0.009151999999999827,
+            "east": 0.30131748149938553,
+            "north": 0.2746758440002228
+          },
+          "max_horizontal_m": 0.39623808684153206,
+          "mean_3d_m": 0.16060739952183317,
+          "rmse_3d_m": 0.19167889162158266,
+          "rmse_horizontal_m": 0.19163984786998842,
+          "rmse_m": {
+            "down": 0.0038686175368118515,
+            "east": 0.15291524745982762,
+            "north": 0.1155108583031569
+          },
+          "samples": 1201
+        },
+        "step": {
+          "available": true,
+          "max_3d_m": 2.0035052280323606,
+          "max_abs_m": {
+            "down": 0.0434549999999998,
+            "east": 0.0222,
+            "north": 2.003464
+          },
+          "max_horizontal_m": 2.0035045763104713,
+          "mean_3d_m": 0.21886437540934855,
+          "rmse_3d_m": 0.4930262796094717,
+          "rmse_horizontal_m": 0.4925504300138898,
+          "rmse_m": {
+            "down": 0.021656091029760464,
+            "east": 0.013927330253996674,
+            "north": 0.49235348640876286
+          },
+          "samples": 1799
+        }
+      }
+    },
+    "vehicle": {
+      "aborts": [],
+      "commands": [
+        {
+          "ack_latency_s": 0.003563735001080204,
+          "ack_result": 0,
+          "name": "takeoff",
+          "note": "",
+          "t_rel_arm_s": -0.024317295996297617
+        },
+        {
+          "ack_latency_s": 0.004364695996628143,
+          "ack_result": 0,
+          "name": "arm",
+          "note": "",
+          "t_rel_arm_s": -0.004364695996628143
+        },
+        {
+          "ack_latency_s": 0.002370838999922853,
+          "ack_result": 0,
+          "name": "offboard",
+          "note": "",
+          "t_rel_arm_s": 19.148725304003165
+        },
+        {
+          "ack_latency_s": 0.003423407004447654,
+          "ack_result": 0,
+          "name": "land",
+          "note": "",
+          "t_rel_arm_s": 63.6881169929984
+        }
+      ],
+      "failsafe_activations": 0,
+      "failsafe_max_duration_s": 0.0,
+      "nav_state_transitions": [
+        {
+          "armed": false,
+          "main": 4,
+          "sub": 3,
+          "system_status": 0,
+          "t_rel_arm_s": -11.447604674998729
+        },
+        {
+          "armed": true,
+          "main": 4,
+          "sub": 2,
+          "system_status": 4,
+          "t_rel_arm_s": 0.8012943330031703
+        },
+        {
+          "armed": true,
+          "main": 4,
+          "sub": 3,
+          "system_status": 4,
+          "t_rel_arm_s": 6.662287446000846
+        },
+        {
+          "armed": true,
+          "main": 6,
+          "sub": 0,
+          "system_status": 4,
+          "t_rel_arm_s": 19.659271971002454
+        },
+        {
+          "armed": true,
+          "main": 4,
+          "sub": 6,
+          "system_status": 4,
+          "t_rel_arm_s": 63.856291509000584
+        },
+        {
+          "armed": false,
+          "main": 6,
+          "sub": 0,
+          "system_status": 0,
+          "t_rel_arm_s": 72.8540113650015
+        }
+      ],
+      "statustext": {
+        "count": 22,
+        "warnings_or_worse": [
+          {
+            "severity": 2,
+            "text": "Preflight Fail: Found 0 compass (required: 1)"
+          },
+          {
+            "severity": 2,
+            "text": "Preflight Fail: ekf2 missing data"
+          },
+          {
+            "severity": 0,
+            "text": "BARO #0 failed:  STALE!\t"
+          },
+          {
+            "severity": 0,
+            "text": "BARO #0 failed:  STALE!\t"
+          },
+          {
+            "severity": 0,
+            "text": "BARO #0 failed:  STALE!\t"
+          },
+          {
+            "severity": 0,
+            "text": "BARO #0 failed:  STALE!\t"
+          },
+          {
+            "severity": 0,
+            "text": "BARO #0 failed:  STALE!\t"
+          },
+          {
+            "severity": 0,
+            "text": "BARO #0 failed:  STALE!\t"
+          },
+          {
+            "severity": 0,
+            "text": "BARO #0 failed:  STALE!\t"
+          },
+          {
+            "severity": 0,
+            "text": "BARO #0 failed:  STALE!\t"
+          },
+          {
+            "severity": 0,
+            "text": "BARO #0 failed:  STALE!\t"
+          },
+          {
+            "severity": 0,
+            "text": "BARO #0 failed:  STALE!\t"
+          },
+          {
+            "severity": 0,
+            "text": "BARO #0 failed:  STALE!\t"
+          },
+          {
+            "severity": 0,
+            "text": "BARO #0 failed:  STALE!\t"
+          },
+          {
+            "severity": 0,
+            "text": "BARO #0 failed:  STALE!\t"
+          }
+        ]
+      }
+    }
+  },
+  "not_measured": [
+    {
+      "metric": "sensor_to_actuator_latency",
+      "reason": "no correlation mechanism; see common_pil/metrics.py"
+    },
+    {
+      "metric": "control_loop_execution_time",
+      "reason": "no target-side instrumentation in this run"
+    },
+    {
+      "metric": "statistical_performance",
+      "reason": "one run yields point values, not a distribution"
+    }
+  ],
+  "notes": "rq4-live-1; arm frames sent 1; guard refusals 0",
+  "params": {
+    "armed_additions": {
+      "COM_OBL_RC_ACT": {
+        "reason": "offboard-loss action = Land; the default 0 (Position mode) needs a manual-control source that does not exist here, so a lost host must produce a defined action",
+        "value": 4
+      },
+      "THR_MDL_FAC": {
+        "reason": "the host plant produces thrust proportional to u squared (hil_plant_dynamics.py); THR_MDL_FAC=1 makes PX4's thrust-to-signal model quadratic and therefore consistent with it (src/lib/mixer_module/motor_params.c)",
+        "value": 1.0
+      }
+    },
+    "frozen_workload": "W1-bootstrap-corrected (common_pil/scenario_s1_v3.json): SYS_AUTOSTART=1001, SYS_HITL=1, EKF2_MULTI_IMU=1, EKF2_PREDICT_US=40000, IMU_GYRO_RATEMAX=800, SENS_IMU_MODE=0",
+    "observed": {
+      "COM_OBL_RC_ACT": 4.0,
+      "EKF2_MULTI_IMU": 1.0,
+      "EKF2_PREDICT_US": 40000.0,
+      "IMU_GYRO_RATEMAX": 800.0,
+      "SENS_IMU_MODE": 0.0,
+      "SYS_AUTOSTART": 1001.0,
+      "SYS_HITL": 1.0,
+      "THR_MDL_FAC": 1.0
+    }
+  },
+  "plant": {
+    "armed_implementation_sha256": "41ff9eca1c2d5594826b021fa3c9c59d1b2e70ca9c30c690f2d831b3c56ba5eb",
+    "config_overrides": {
+      "thrust_scale_n_per_ct_unit": 0.754358
+    },
+    "config_sha256": "ea3304fe9b8f8dc7c2e3ef5a4b05e743035398e0f11f0f6a19d2cc1cde924ed6",
+    "model": "stm32_pil_harness.hil_plant_dynamics.QuadrotorPlant (unmodified)",
+    "s1_implementation_sha256": "026d5a51cecf2285152c4cb62540946ede5ad1fbf20bd0345e4666146d1cffcf"
+  },
+  "platform": "pi",
+  "profile": "armed_virtual_plant",
+  "px4": {
+    "base_commit": "d6f12ad1c4f70ad3230afd7d86e971421e02fef4",
+    "pinned_identity": {
+      "binary_sha256": "5ee0e11a4df267aa6d87709e99f63fbaaed2089afdc664ca9b67577af5f0fcf1",
+      "git_hash": "d6f12ad1c4f70ad3230afd7d86e971421e02fef4"
+    }
+  },
+  "replay": {
+    "command": "python3 -m common_pil.armed_replay events.jsonl.gz --check-manifest manifest.json"
+  },
+  "run_id": "pi-armed-20260929T103019Z",
+  "scenario": {
+    "armed": true,
+    "free_flight": false,
+    "id": "A1-armed-virtual-takeoff-step-square-land-v1",
+    "spec_sha256": "798a03c1a0a80994ef1420aa6451b9c5d09d2925c82f8e7f4a1b2e3e6771fc9e",
+    "spec_version": "rq4-scenario-1",
+    "virtual_actuators_only": true
+  },
+  "source_artifacts": [
+    "events.jsonl.gz",
+    "preflight_evidence.json",
+    "preflight_report.json"
+  ],
+  "transport": {
+    "arm_guard": {
+      "arm_permitted": true,
+      "mode": "armed",
+      "preflight_report_sha256": "1107210031113c38f73b7eeaa32d28869ed1447beec591946b75494d27e7e99a",
+      "version": "rq4-live-1"
+    },
+    "bring_up_only": false,
+    "kind": "udp",
+    "path_class": "direct_lan",
+    "remote_is_loopback": false
+  }
+}

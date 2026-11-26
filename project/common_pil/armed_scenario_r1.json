@@ -1,0 +1,194 @@
+{
+  "spec_version": "rq4-scenario-1",
+  "status": "FROZEN",
+  "scenario": {
+    "id": "A1-armed-virtual-takeoff-step-square-land-v1",
+    "armed": true,
+    "virtual_actuators_only": true,
+    "free_flight": false,
+    "description": "Armed closed-loop control-quality run against the deterministic host rigid-body plant. PX4 arms via the checked path, takes off with its own Takeoff mode to MIS_TAKEOFF_ALT, holds, is then commanded in Offboard position mode by the host through a 2 m step and a 2 m x 2 m square, holds, lands and disarms. Simulated plant and VIRTUAL actuators (pwm_out_sim -> HIL_ACTUATOR_CONTROLS) only.",
+    "hil_sensor_hz": 100,
+    "hil_gps_hz": 5,
+    "heartbeat_hz": 1,
+    "setpoint_hz": 25,
+    "truth_log_decimation": 1,
+    "rx_poll_period_s": 0.001,
+    "control_period_s": 0.01
+  },
+  "bounds": {
+    "settle_max_s": 60,
+    "armed_max_s": 110,
+    "run_max_s": 190,
+    "phase_timeouts_s": {
+      "command_ack": 4,
+      "armed_confirm": 4,
+      "climb": 25,
+      "offboard_engage": 5,
+      "land": 35,
+      "disarm_confirm": 6
+    },
+    "notes": "armed_max_s is measured from the arm acknowledgement; the nominal armed duration is about 75 s (climb ~10-15 s, hold 8 s, tracking 44 s, landing ~10-15 s). run_max_s includes the disarmed settle phase and is the host deadline."
+  },
+  "settle_gate": {
+    "consecutive_healthy_estimator_samples": 3,
+    "estimator_status_max_age_s": 4.0,
+    "local_position_max_age_s": 1.0,
+    "heartbeat_max_age_s": 3.0,
+    "vehicle_disarmed": true,
+    "cpu_percent_max": 85.0,
+    "cpu_gate_platforms": ["stm32"],
+    "note": "Same readiness gate as run_armed_hil_bench.py (three fresh healthy samples, fresh CPU under 85 percent, disarmed). Local position must be streaming."
+  },
+  "reference": {
+    "frame": "MAV_FRAME_LOCAL_NED (PX4 EKF local origin = plant start point)",
+    "yaw_rad": 0.0,
+    "hold_altitude_ned_m": -2.5,
+    "note": "Absolute NED waypoints, independent of any measured value: identical on both targets. The hold point equals MIS_TAKEOFF_ALT (default 2.5 m) above the plant start.",
+    "events": [
+      {"t_s": 0.0, "kind": "hold", "pos": [0.0, 0.0, -2.5]},
+      {"t_s": 6.0, "kind": "step", "pos": [2.0, 0.0, -2.5]},
+      {"t_s": 24.0, "kind": "line", "pos": [2.0, 2.0, -2.5], "speed_m_s": 0.5},
+      {"t_s": 28.0, "kind": "line", "pos": [0.0, 2.0, -2.5], "speed_m_s": 0.5},
+      {"t_s": 32.0, "kind": "line", "pos": [0.0, 0.0, -2.5], "speed_m_s": 0.5},
+      {"t_s": 36.0, "kind": "hold", "pos": [0.0, 0.0, -2.5]}
+    ],
+    "end_s": 44.0,
+    "type_mask_position_hold": 2552,
+    "type_mask_position_velocity": 2496,
+    "mask_note": "POSITION_TARGET_TYPEMASK: hold/step = position + yaw (ignore velocity, acceleration, yaw rate = 8+16+32+64+128+256+2048); line = position + velocity feedforward + yaw (ignore acceleration, yaw rate = 64+128+256+2048)."
+  },
+  "step_metrics": {
+    "step_event_index": 1,
+    "settle_band_m": 0.15,
+    "settle_band_note": "5 percent of the 2 m step size, rounded up to 0.15 m",
+    "rise_fractions": [0.1, 0.9],
+    "steady_state_window_s": 3.0
+  },
+  "phases_expected_nav": {
+    "SETTLE": [{"main": 4, "sub": 3}],
+    "CLIMB": [{"main": 4, "sub": 2}, {"main": 4, "sub": 3}],
+    "HOLD1": [{"main": 4, "sub": 3}],
+    "PRESTREAM": [{"main": 4, "sub": 3}],
+    "TRACK": [{"main": 6, "sub": 0}],
+    "LAND": [{"main": 4, "sub": 6}, {"main": 4, "sub": 3}],
+    "note": "HEARTBEAT.custom_mode = main_mode<<16 | sub_mode<<24 (px4_custom_mode.h). main 4=AUTO, 6=OFFBOARD; auto sub 2=TAKEOFF, 3=LOITER(Hold), 6=LAND."
+  },
+  "abort": {
+    "dwell_s": 0.5,
+    "conditions": [
+      {"id": "attitude_tilt", "metric": "truth_tilt_deg", "max": 40.0, "severity": "critical"},
+      {"id": "body_rate", "metric": "truth_rate_rad_s", "max": 10.0, "severity": "critical"},
+      {"id": "speed", "metric": "truth_speed_m_s", "max": 5.0, "severity": "critical"},
+      {"id": "altitude_high", "metric": "truth_altitude_m", "max": 6.0, "severity": "critical"},
+      {"id": "horizontal_radius", "metric": "truth_horizontal_radius_m", "max": 6.0, "severity": "critical"},
+      {"id": "tracking_error", "metric": "truth_tracking_error_3d_m", "max": 3.5, "severity": "graceful", "phases": ["PRESTREAM", "TRACK"]},
+      {"id": "estimate_divergence", "metric": "estimate_truth_error_3d_m", "max": 1.5, "severity": "graceful"},
+      {"id": "estimator_unhealthy", "metric": "estimator_unhealthy_s", "max": 3.0, "severity": "graceful", "armed_only": true},
+      {"id": "estimator_silent", "metric": "estimator_silent_s", "max": 6.0, "severity": "graceful", "armed_only": true},
+      {"id": "heartbeat_lost", "metric": "heartbeat_silent_s", "max": 3.0, "severity": "graceful"},
+      {"id": "actuator_silent", "metric": "actuator_silent_s", "max": 1.0, "severity": "graceful", "armed_only": true},
+      {"id": "failsafe_active", "metric": "failsafe_s", "max": 0.5, "severity": "graceful", "armed_only": true, "note": "HEARTBEAT.system_status == MAV_STATE_CRITICAL while armed"},
+      {"id": "unexpected_nav_state", "metric": "unexpected_nav_s", "max": 1.0, "severity": "graceful", "armed_only": true},
+      {"id": "command_rejected", "metric": "event", "severity": "graceful"},
+      {"id": "command_ack_timeout", "metric": "event", "severity": "graceful"},
+      {"id": "phase_timeout", "metric": "event", "severity": "graceful"},
+      {"id": "host_stall", "metric": "host_late_ticks", "max": 20, "severity": "graceful"},
+      {"id": "armed_deadline", "metric": "event", "severity": "critical"},
+      {"id": "run_deadline", "metric": "event", "severity": "critical"},
+      {"id": "operator_abort", "metric": "event", "severity": "critical"}
+    ],
+    "ladder": [
+      "graceful: send MAV_CMD_NAV_LAND, wait for landed and disarm (bounded by phase_timeouts_s.land)",
+      "critical, or graceful landing not complete in time: send MAV_CMD_COMPONENT_ARM_DISARM param1=0 param2=21196 (force disarm) and repeat until the heartbeat reports disarmed, at most 3 sends 1 s apart",
+      "end of run in all cases: stop HIL sensor stream only after disarm is confirmed or the deadline expires; record outcome"
+    ],
+    "note": "Truth-based limits (attitude, rate, speed, altitude, radius) are evaluated on the host plant state, which is independent of the DUT. They are safety limits of the virtual plant, not pass/fail performance thresholds."
+  },
+  "commands": {
+    "source_system": 255,
+    "source_component": 190,
+    "target_system": 1,
+    "target_component": 1,
+    "sequence": [
+      {"name": "takeoff", "message": "COMMAND_LONG", "command": 22, "command_name": "MAV_CMD_NAV_TAKEOFF", "params": ["NaN", "NaN", "NaN", "NaN", "NaN", "NaN", "NaN"], "cite": "identical to `commander takeoff` (Commander.cpp:335-347): all params NaN, Takeoff mode at MIS_TAKEOFF_ALT"},
+      {"name": "arm", "message": "COMMAND_LONG", "command": 400, "command_name": "MAV_CMD_COMPONENT_ARM_DISARM", "params": [1, 0, 0, 0, 0, 0, 0], "cite": "checked arm (param2=0), never the force magic 21196"},
+      {"name": "offboard", "message": "COMMAND_LONG", "command": 176, "command_name": "MAV_CMD_DO_SET_MODE", "params": [1, 6, 0, 0, 0, 0, 0], "cite": "Commander.cpp:800-: base_mode CUSTOM_MODE_ENABLED, custom main mode 6 = PX4_CUSTOM_MAIN_MODE_OFFBOARD"},
+      {"name": "land", "message": "COMMAND_LONG", "command": 21, "command_name": "MAV_CMD_NAV_LAND", "params": ["NaN", "NaN", "NaN", "NaN", "NaN", "NaN", "NaN"], "cite": "Commander.cpp NAV_LAND: forced mode change to Land at current position, always allowed"},
+      {"name": "disarm", "message": "COMMAND_LONG", "command": 400, "command_name": "MAV_CMD_COMPONENT_ARM_DISARM", "params": [0, 0, 0, 0, 0, 0, 0]},
+      {"name": "force_disarm", "message": "COMMAND_LONG", "command": 400, "command_name": "MAV_CMD_COMPONENT_ARM_DISARM", "params": [0, 21196, 0, 0, 0, 0, 0], "cite": "abort ladder only"}
+    ],
+    "setpoint_message": "SET_POSITION_TARGET_LOCAL_NED (id 84), MAV_FRAME_LOCAL_NED; accepted only while MAV_FWDEXTSP=1 (default) and published to the trajectory setpoint only while nav_state==OFFBOARD (mavlink_receiver.cpp:1034-1130)",
+    "why_not_reposition": "MAV_CMD_DO_REPOSITION needs global coordinates and PX4's internal planner would define the reference; host-defined local setpoints make the commanded reference identical and logged on both targets",
+    "identity_note": "The plant's own frames use sysid 1/compid 1 (equal to PX4's own ids). mavlink_receiver.cpp:727 IGNORES commands from the vehicle's own sysid/compid, so commands must use a different source id; the receiver acknowledges only sources it has seen, so the host also sends a 1 Hz HEARTBEAT from 255/190."
+  },
+  "params": {
+    "frozen_workload": "W1-bootstrap-corrected (common_pil/scenario_s1_v3.json): SYS_AUTOSTART=1001, SYS_HITL=1, EKF2_MULTI_IMU=1, EKF2_PREDICT_US=40000, IMU_GYRO_RATEMAX=800, SENS_IMU_MODE=0",
+    "armed_additions": {
+      "THR_MDL_FAC": {"value": 1.0, "reason": "the host plant produces thrust proportional to u squared (hil_plant_dynamics.py); THR_MDL_FAC=1 makes PX4's thrust-to-signal model quadratic and therefore consistent with it (src/lib/mixer_module/motor_params.c)"},
+      "COM_OBL_RC_ACT": {"value": 4, "reason": "offboard-loss action = Land; the default 0 (Position mode) needs a manual-control source that does not exist here, so a lost host must produce a defined action"}
+    },
+    "apply_note": "Applied with `param set` before arming, verified with `param show`, NOT saved on the STM32 (FlashFS store is fragile) and reset with `param reset` at teardown. On the Pi they are part of the per-run startup wrapper.",
+    "unchanged_defaults_relied_on": {
+      "MIS_TAKEOFF_ALT": 2.5,
+      "MPC_THR_HOVER": 0.5,
+      "COM_RC_IN_MODE": 3,
+      "NAV_DLL_ACT": 0,
+      "COM_OF_LOSS_T": 1.0,
+      "COM_DISARM_LAND": 2.0,
+      "MAV_FWDEXTSP": 1
+    }
+  },
+  "plant": {
+    "model": "stm32_pil_harness.hil_plant_dynamics.QuadrotorPlant (unmodified)",
+    "config_overrides": {"thrust_scale_n_per_ct_unit": 0.754358},
+    "override_reason": "hover match: with THR_MDL_FAC=1 and MPC_THR_HOVER=0.5, four rotors at relative thrust 0.5 must sum to m*g: 4 * 6.5 * 0.5 * s = 9.80665 N for the 1 kg vehicle, s = 0.754358. With the default s=0.62 and the quadratic plant a motor signal of 0.78 is needed to hover, while PX4 assumes 0.5; in the TASK-027 SS73 bounded takeoff the peak command was 0.252 and the plant stayed on its ground plane.",
+    "known_simplifications": "rigid ground plane at NED z=0 with inelastic contact, no wind, no ground effect, linear drag, no sensor noise except the small magnetometer noise; not a validated airframe."
+  },
+  "streams": {
+    "note": "Explicit mavlink stream inventory for the armed profile. HEARTBEAT, STATUSTEXT and HIL_ACTUATOR_CONTROLS are automatic under -m custom + SYS_HITL. Rates in Hz.",
+    "requested": {
+      "ATTITUDE": 25.0,
+      "LOCAL_POSITION_NED": 25.0,
+      "POSITION_TARGET_LOCAL_NED": 10.0,
+      "EXTENDED_SYS_STATE": 2.0,
+      "ESTIMATOR_STATUS": 1.0,
+      "SYS_STATUS": 1.0
+    },
+    "zeroed": ["COMMAND_LONG", "HIL_STATE_QUATERNION"],
+    "automatic": ["HEARTBEAT", "STATUSTEXT", "HIL_ACTUATOR_CONTROLS"]
+  },
+  "metrics": {
+    "version": "rq4-metrics-1",
+    "tracking_windows": {
+      "hold": "first 6 s of tracking (hold at the start point)",
+      "step": "step event to the start of the square",
+      "square": "square legs including the return, ends 8 s before the end of tracking",
+      "final_hold": "last 8 s of tracking"
+    },
+    "actuator_timing": {
+      "clock": "HIL_ACTUATOR_CONTROLS.time_usec = target hrt timestamp of actuator_outputs_sim",
+      "period_ms": 10.0,
+      "deadline_miss_definition": "an interval longer than 1.5 control periods (at least one 10 ms control update did not appear); missed_periods = sum(max(0, round(dt/10 ms) - 1))",
+      "exceedance_multiples": [1.0, 1.5, 2.0, 5.0],
+      "caveat": "frames are emitted by PX4's MAVLink stream when actuator_outputs_sim updates; the interval is the observable output cadence of the control chain, not the execution time of one control iteration"
+    },
+    "error_definitions": {
+      "tracking_error": "host ground truth position minus the commanded reference evaluated at the same host time",
+      "estimate_error": "PX4 LOCAL_POSITION_NED minus host ground truth, truth taken at the host arrival time of the estimate (no lag compensation; the estimate lags by stream period plus transport)",
+      "px4_view_error": "PX4 estimate minus commanded reference"
+    }
+  },
+  "platforms": {
+    "pi": {"id": "raspberry_pi4_linux", "px4_base_commit": "d6f12ad1c4f70ad3230afd7d86e971421e02fef4", "profile": "W1", "transport": "udp_direct_lan", "host_port": 14560, "target_port": 14561},
+    "stm32": {"id": "stm32h750_nuttx", "px4_base_commit": "d6f12ad1c4f70ad3230afd7d86e971421e02fef4", "profile": "W1", "transport": "usb_cdc_acm", "usb_ids": {"cdc": "0525:a4a7", "console": "1a86:7523"}, "st_link": "0483:3748 must stay detached"}
+  },
+  "outcomes": ["completed", "aborted", "invalid"],
+  "claims_not_made": [
+    "free flight or any physical vehicle behaviour",
+    "physical motor, ESC, propeller or servo operation",
+    "sensor-to-actuator latency",
+    "statistical performance: a single run is a first reproducible result, not a distribution",
+    "equivalence of the virtual plant with any real airframe",
+    "that Disarmed TASK-028/029/034 timing results are control-quality evidence"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+ "contrasts": [
+  {
+   "ci95": [
+    0.4375,
+    0.7239999999999993
+   ],
+   "ci_familywise": [
+    0.38950000000000085,
+    0.7484999999999999
+   ],
+   "hl": 0.5757499999999998,
+   "key": "cpu_effect",
+   "label": "CPU \u2212 C0",
+   "verdict": "non-zero shift detected; a magnitude of at least the SESOI is not established (familywise 98.33% CI reaches into +/-SESOI)"
+  },
+  {
+   "ci95": [
+    2.5044187500000037,
+    3.4187499999999993
+   ],
+   "ci_familywise": [
+    2.3419999999999996,
+    3.6049999999999986
+   ],
+   "hl": 3.07825,
+   "key": "memory_effect",
+   "label": "BW \u2212 CPU",
+   "verdict": "effect of at least the SESOI supported (familywise 98.33% CI entirely beyond +/-SESOI)"
+  },
+  {
+   "ci95": [
+    2.9540000000000006,
+    4.0969999999999995
+   ],
+   "ci_familywise": [
+    2.8819999999999997,
+    4.208175000000001
+   ],
+   "hl": 3.59925,
+   "key": "total_effect",
+   "label": "BW \u2212 C0",
+   "verdict": "effect of at least the SESOI supported (familywise 98.33% CI entirely beyond +/-SESOI)"
+  }
+ ],
+ "sesoi_ms": 0.5
+}

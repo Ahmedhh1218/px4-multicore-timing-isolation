@@ -1,0 +1,1719 @@
+{
+  "claims_not_made": [
+    "control_quality",
+    "free_flight",
+    "physical_actuation",
+    "sensor_to_actuator_latency"
+  ],
+  "comparison_eligibility": {
+    "blockers": [],
+    "primary_comparative": true
+  },
+  "contract_version": "cw-1.5.0",
+  "data_provenance": "measured",
+  "evidence_tier": "V3",
+  "experiment": {
+    "block": 9,
+    "co_runner": {
+      "binary_sha256": "0b52786306d1f8db0682e9df560fcabd6f13f64b9e04a29ad3079be8685395b9",
+      "compiler": "gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+      "compiler_flags": "-O3 -std=c11 -Wall -Wextra -Werror -pthread",
+      "correctness": {
+        "mismatched_threads": [],
+        "mismatches": 0,
+        "reference_impl_sha256": "c4369629f7e71864ba7d21e30e2b93e20e26cd17ed2003571f5f3c287446bbf9",
+        "threads_checked": 2
+      },
+      "id": "MB1",
+      "lifecycle": {
+        "clean_exit": true,
+        "returncode": 0,
+        "selftest_pass": true,
+        "teardown_error": null
+      },
+      "log_sha256": "86001b21b83a270f12a9f5cb9a2228191906396eb95175a965a62219772fe912",
+      "metrics": {
+        "cpu_demand": {
+          "mean_fraction": 0.9968207548678572,
+          "min_fraction": 0.9939365519321429,
+          "per_thread_fraction": [
+            0.9939365519321429,
+            0.9997049578035714
+          ],
+          "total_cores": 1.9936415097357143
+        },
+        "footprint": {
+          "bytes_per_thread": 100663296,
+          "major_faults_during_run": 0,
+          "minor_faults_during_run": 11,
+          "threads": 2,
+          "total_bytes": 201326592,
+          "vm_hwm_kb": 197940
+        },
+        "metrics_version": "mb-metrics-1.0.0",
+        "placement_reported_by_process": {
+          "affinity": [
+            2,
+            3
+          ],
+          "nice": 0,
+          "online_cpus": 4,
+          "policy": "SCHED_OTHER"
+        },
+        "stream_bandwidth_GBps": {
+          "aggregate_cv_1s": 0.004474894448136675,
+          "aggregate_mean": 2.7059552256000003,
+          "aggregate_min_1s": 2.680160256,
+          "aggregate_p05_1s": 2.680160256,
+          "basis": "bytes touched by the triad kernel (12 B per element); not hardware-counted DRAM traffic",
+          "per_thread": [
+            1.2141161910857143,
+            1.4918390345142858
+          ]
+        },
+        "window": {
+          "covered": true,
+          "log_end_s": 308.369352106,
+          "measure_s": 280,
+          "stopped_early": true,
+          "warmup_s": 20
+        }
+      },
+      "mode": "bw",
+      "placement": {
+        "co_runner_cpus_expected": "2,3",
+        "co_runner_nice_expected": 0,
+        "co_runner_observed": {
+          "affinity": [
+            2,
+            3
+          ],
+          "nice": 0,
+          "online_cpus": 4,
+          "policy": "SCHED_OTHER"
+        }
+      },
+      "source_artifacts": [
+        {
+          "name": "co_runner/mb_events.jsonl",
+          "role": "raw MB1 per-second log",
+          "sha256": "86001b21b83a270f12a9f5cb9a2228191906396eb95175a965a62219772fe912"
+        },
+        {
+          "name": "co_runner/co_runner_result.json",
+          "role": "MB1 lifecycle and placement record",
+          "sha256": "06e3b90874f58d9d2a10439c674c466be3e325b2a73ea47bb9f053c2fb586d5b"
+        }
+      ],
+      "source_sha256": "e140e2a213b14df1d11f9be931a708c4a79b75a91e88a5cbdcda6104059a8cd2",
+      "spec_sha256": "77642fe3394e677e1f0a25a2b82fde1e1bd06557370ccb1dabdb7d5ddeaa2465",
+      "spec_version": "mb-spec-1",
+      "threads": 2
+    },
+    "condition": "BW",
+    "kind": "mb1",
+    "matrix_id": "mb-4",
+    "matrix_sha256": "c691bdcf88e2496e74d4c655957b7833b29253e97fa952241235e5cbd2a786e2",
+    "platform": {
+      "cpu_busy_fraction_per_cpu": {
+        "0": 0.17846628850434407,
+        "1": 0.21147235749069035,
+        "2": 1.0,
+        "3": 1.0
+      },
+      "cpu_freq_khz_after": [
+        1800000,
+        1800000,
+        1800000,
+        1800000
+      ],
+      "cpu_freq_khz_before": [
+        1800000,
+        1800000,
+        1800000,
+        1800000
+      ],
+      "cpu_freq_khz_samples_during": [
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ],
+        [
+          1800000,
+          1800000,
+          1800000,
+          1800000
+        ]
+      ],
+      "governor": "ondemand",
+      "kernel": "5.15.0-1106-raspi",
+      "libc": "glibc 2.35",
+      "loadavg_before": [
+        "0.33",
+        "1.03",
+        "1.25"
+      ],
+      "mavlink": {
+        "channels": [
+          0
+        ],
+        "forwarding": "Off",
+        "instances_reported": 1,
+        "local_port": 14561,
+        "mavlink_start_commands": 1,
+        "partner_ip": "192.168.50.1",
+        "received_streams": [
+          {
+            "compid": 1,
+            "lost": 0,
+            "sysid": 1,
+            "total": 31799
+          }
+        ],
+        "remote_port": 14560,
+        "status_reads": 2,
+        "transport": "UDP"
+      },
+      "mem_available_kb_after": 7303528,
+      "mem_available_kb_before": 7308388,
+      "perf_window": {
+        "counters": {
+          "DatamanClient: sync": {
+            "avg_us": 0.0,
+            "events": 0,
+            "max_us": 0,
+            "min_us": 0,
+            "rms_us": 0.0
+          },
+          "commander: cycle": {
+            "avg_us": 144.5,
+            "events": 27690,
+            "max_us": 1881,
+            "min_us": 66,
+            "rms_us": 68.014
+          },
+          "commander: preflight check": {
+            "avg_us": 182.5,
+            "events": 2769,
+            "max_us": 1602,
+            "min_us": 125,
+            "rms_us": 66.634
+          },
+          "control latency": {
+            "avg_us": 2634.21,
+            "events": 27907,
+            "max_us": 2414037,
+            "min_us": 140,
+            "rms_us": 58662.117
+          },
+          "control_allocator: cycle": {
+            "avg_us": 43.99,
+            "events": 27907,
+            "max_us": 1454,
+            "min_us": 19,
+            "rms_us": 37.806
+          },
+          "dataman: read": {
+            "avg_us": 0.0,
+            "events": 0,
+            "max_us": 0,
+            "min_us": 0,
+            "rms_us": 0.0
+          },
+          "dataman: write": {
+            "avg_us": 0.0,
+            "events": 0,
+            "max_us": 0,
+            "min_us": 0,
+            "rms_us": 0.0
+          },
+          "ekf2: EKF update": {
+            "avg_us": 272.47,
+            "events": 6962,
+            "max_us": 3776,
+            "min_us": 158,
+            "rms_us": 84.336
+          },
+          "flight_mode_manager: cycle": {
+            "avg_us": 81.65,
+            "events": 6962,
+            "max_us": 1324,
+            "min_us": 35,
+            "rms_us": 24.435
+          },
+          "gyro_calibration: interval": {
+            "avg_us": 19998.61,
+            "events": 14348,
+            "max_us": 37252,
+            "min_us": 2993,
+            "rms_us": 690.095
+          },
+          "land_detector: cycle": {
+            "avg_us": 23.98,
+            "events": 7545,
+            "max_us": 378,
+            "min_us": 1,
+            "rms_us": 11.621
+          },
+          "load_mon: cycle": {
+            "avg_us": 323.05,
+            "events": 574,
+            "max_us": 688,
+            "min_us": 244,
+            "rms_us": 39.407
+          },
+          "logger_sd_fsync": {
+            "avg_us": 0.0,
+            "events": 0,
+            "max_us": 0,
+            "min_us": 0,
+            "rms_us": 0.0
+          },
+          "logger_sd_fsync_mission": {
+            "avg_us": 0.0,
+            "events": 0,
+            "max_us": 0,
+            "min_us": 0,
+            "rms_us": 0.0
+          },
+          "logger_sd_write": {
+            "avg_us": 0.0,
+            "events": 0,
+            "max_us": 0,
+            "min_us": 0,
+            "rms_us": 0.0
+          },
+          "logger_sd_write_mission": {
+            "avg_us": 0.0,
+            "events": 0,
+            "max_us": 0,
+            "min_us": 0,
+            "rms_us": 0.0
+          },
+          "mag_bias_estimator: cycle": {
+            "avg_us": 25.03,
+            "events": 14348,
+            "max_us": 1114,
+            "min_us": 1,
+            "rms_us": 18.576
+          },
+          "manual_control: cycle": {
+            "avg_us": 25.81,
+            "events": 1432,
+            "max_us": 577,
+            "min_us": 9,
+            "rms_us": 19.427
+          },
+          "manual_control: interval": {
+            "avg_us": 200283.67,
+            "events": 1432,
+            "max_us": 218994,
+            "min_us": 200110,
+            "rms_us": 801.501
+          },
+          "mavlink: create file": {
+            "avg_us": 0.0,
+            "events": 0,
+            "max_us": 0,
+            "min_us": 0,
+            "rms_us": 0.0
+          },
+          "mavlink: listing": {
+            "avg_us": 0.0,
+            "events": 0,
+            "max_us": 0,
+            "min_us": 0,
+            "rms_us": 0.0
+          },
+          "mavlink: tx run elapsed": {
+            "avg_us": 90.39,
+            "events": 158041,
+            "max_us": 12728,
+            "min_us": 6,
+            "rms_us": 138.737
+          },
+          "mavlink: tx run interval": {
+            "avg_us": 1815.74,
+            "events": 158041,
+            "max_us": 17858,
+            "min_us": 1566,
+            "rms_us": 273.523
+          },
+          "mc_att_control: cycle": {
+            "avg_us": 32.3,
+            "events": 27830,
+            "max_us": 1330,
+            "min_us": 10,
+            "rms_us": 17.171
+          },
+          "mc_hover_thrust_estimator: cycle time": {
+            "avg_us": 2.29,
+            "events": 6962,
+            "max_us": 489,
+            "min_us": 1,
+            "rms_us": 6.144
+          },
+          "mc_pos_control: cycle time": {
+            "avg_us": 46.83,
+            "events": 6986,
+            "max_us": 690,
+            "min_us": 1,
+            "rms_us": 17.619
+          },
+          "mc_rate_control: cycle": {
+            "avg_us": 23.18,
+            "events": 27859,
+            "max_us": 3471,
+            "min_us": 9,
+            "rms_us": 25.551
+          },
+          "navigator": {
+            "avg_us": 67.61,
+            "events": 5822,
+            "max_us": 493,
+            "min_us": 4,
+            "rms_us": 20.355
+          },
+          "param: export": {
+            "avg_us": 0.0,
+            "events": 0,
+            "max_us": 0,
+            "min_us": 0,
+            "rms_us": 0.0
+          },
+          "param: set": {
+            "avg_us": 0.0,
+            "events": 0,
+            "max_us": 0,
+            "min_us": 0,
+            "rms_us": 0.0
+          },
+          "pwm_out_sim: cycle": {
+            "avg_us": 0.0,
+            "events": 0,
+            "max_us": 0,
+            "min_us": 0,
+            "rms_us": 0.0
+          },
+          "pwm_out_sim: interval": {
+            "avg_us": 0.0,
+            "events": 0,
+            "max_us": 0,
+            "min_us": 0,
+            "rms_us": 0.0
+          },
+          "rc_update: cycle": {
+            "avg_us": 0.0,
+            "events": 0,
+            "max_us": 0,
+            "min_us": 0,
+            "rms_us": 0.0
+          },
+          "rc_update: cycle interval": {
+            "avg_us": 0.0,
+            "events": 0,
+            "max_us": 0,
+            "min_us": 0,
+            "rms_us": 0.0
+          },
+          "rc_update: valid data interval": {
+            "avg_us": 0.0,
+            "events": 0,
+            "max_us": 0,
+            "min_us": 0,
+            "rms_us": 0.0
+          },
+          "sensors": {
+            "avg_us": 35.91,
+            "events": 32501,
+            "max_us": 1230,
+            "min_us": 1,
+            "rms_us": 37.615
+          },
+          "vehicle_air_data: cycle": {
+            "avg_us": 24.03,
+            "events": 27906,
+            "max_us": 9380,
+            "min_us": 6,
+            "rms_us": 61.576
+          },
+          "vehicle_angular_velocity: gyro filter": {
+            "avg_us": 46.15,
+            "events": 31884,
+            "max_us": 1671,
+            "min_us": 1,
+            "rms_us": 93.154
+          },
+          "vehicle_gps_position: cycle": {
+            "avg_us": 16.75,
+            "events": 1401,
+            "max_us": 440,
+            "min_us": 8,
+            "rms_us": 19.83
+          },
+          "vehicle_magnetometer: cycle": {
+            "avg_us": 44.71,
+            "events": 27906,
+            "max_us": 1099,
+            "min_us": 12,
+            "rms_us": 38.243
+          }
+        },
+        "dump_offset_s": 307.75450960599846,
+        "reset_offset_s": 20.829793980999966
+      },
+      "placement_id": "iso",
+      "positive_control": null,
+      "psi_cpu_after": {
+        "avg10": 1.72,
+        "avg300": 1.01,
+        "avg60": 1.58
+      },
+      "psi_cpu_before": {
+        "avg10": 0.14,
+        "avg300": 0.07,
+        "avg60": 0.03
+      },
+      "psi_memory_after": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0
+      },
+      "psi_memory_before": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0
+      },
+      "px4_cpus_expected": "0,1",
+      "px4_threads_observed": {
+        "groups": [
+          {
+            "cpus_allowed": "0-1",
+            "nice": 0,
+            "policy": 0,
+            "threads": 18
+          }
+        ],
+        "thread_count": 18
+      },
+      "quiet_gate": {
+        "attempts": 4,
+        "load1": 0.21,
+        "overall_busy_fraction": 0.0006248437890527368,
+        "per_cpu_busy_fraction": {
+          "0": 0.0015,
+          "1": 0.0004997501249375312,
+          "2": 0.0,
+          "3": 0.0004997501249375312
+        },
+        "quiet": true,
+        "top_processes": [
+          "3.2 systemd",
+          "0.7 python3",
+          "0.2 sshd"
+        ],
+        "window_s": 20.0
+      },
+      "registry_sha256": "6255a85b56959967430a21858a0e3db72a8bc35da229e120f66f9ecf3edbfe83",
+      "temp_c_after": 41.8,
+      "temp_c_before": 37.9,
+      "throttled_after": "0x0",
+      "throttled_before": "0x0",
+      "uptime_s_before": 25421.02
+    },
+    "role": "primary",
+    "run_order": 2,
+    "schedule_seed": "task034-matrix4-1",
+    "stage": "matrix4"
+  },
+  "gates": {
+    "all_pass": true,
+    "frozen_input_streams_ok": true,
+    "max_actuator_arrival_gap_ok": true,
+    "max_heartbeat_arrival_gap_ok": true,
+    "max_sensor_send_gap_ok": true,
+    "outbound_write_failures_bounded": true,
+    "plant_rate_within_tolerance": true,
+    "unarmed_throughout": true
+  },
+  "metrics": {
+    "host_observed": {
+      "actuator_arrival_interval_exceedances": {
+        "0.1s": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "0.5s": {
+          "count": 0,
+          "fraction": 0.0
+        }
+      },
+      "actuator_frame_arrival_interval_ms": {
+        "count": 27976,
+        "max": 36.05747999972664,
+        "mean": 10.008445976658527,
+        "min": 2.456124988384545,
+        "p50": 10.013488004915416,
+        "p95": 11.35570599581115,
+        "p99": 12.366252994979732,
+        "p99_9": 17.885491994093172,
+        "stdev": 1.1116904943964472
+      },
+      "actuator_frame_rate_hz": 99.91861728087108,
+      "heartbeat_arrival_interval_s": {
+        "count": 285,
+        "max": 1.0844764950015815,
+        "mean": 0.9793120209122559,
+        "min": 0.9086551169893937,
+        "p50": 0.9889121400046861,
+        "p95": 1.0110834189981688,
+        "p99": 1.08396218001144,
+        "p99_9": 1.0844764950015815,
+        "stdev": 0.03325338218818979
+      },
+      "inbound_frame_loss": {
+        "available": true,
+        "gap_events": 1,
+        "missing_frames": 1,
+        "note": "forward MAVLink sequence gaps across all inbound messages; duplicates/backwards packets are excluded and counted as anomalies. Reordering, reboot and advances of 128 or more make actual loss ambiguous; trailing loss is unobservable. This is sequence-gap evidence, not exact packet loss",
+        "sequence_anomalies": 2
+      },
+      "max_actuator_arrival_gap_s": 0.03605747999972664,
+      "max_heartbeat_arrival_gap_s": 1.0844764950015815,
+      "observation_resolution_note": "arrival timestamps are host poll times; percentiles below this resolution are not meaningful",
+      "observation_resolution_s": 0.001,
+      "sequence_integrity": {
+        "closed": true,
+        "frozen_rule_in_window": {
+          "missing_frames": 1,
+          "sequence_anomalies": 2
+        },
+        "in_window": {
+          "byte_identical_duplicates": 0,
+          "forward_gap_events": 1,
+          "late_arrivals": 1,
+          "lost_values": 0,
+          "same_seq_distinct_messages": 1,
+          "unexplained_by_two_sender_race": 0,
+          "unresolved_backward": 0
+        },
+        "late_arrival_max_delay_s": 0.0,
+        "late_arrival_pairs_message_and_gap_opener": {
+          "MISSION_CURRENT|HIL_ACTUATOR_CONTROLS": 1
+        },
+        "note": "byte-identical duplicates, unresolved backwards values, unexplained pairs and lost values are all failures; late arrivals and distinct shared values are benign only with single-instance evidence from the target",
+        "outside_window_not_gated": {
+          "byte_identical_duplicates": 0,
+          "forward_gap_events": 0,
+          "late_arrivals": 0,
+          "lost_values": 0,
+          "same_seq_distinct_messages": 0,
+          "unexplained_by_two_sender_race": 0,
+          "unresolved_backward": 0
+        },
+        "same_seq_distinct_pairs_message_and_earlier_holder": {
+          "ATTITUDE|MISSION_CURRENT": 1
+        },
+        "tracker": {
+          "horizon_s": 0.5,
+          "tracker": "rt-1"
+        }
+      }
+    },
+    "log_schema": "cw-events-3",
+    "metrics_version": "cw-metrics-1.2.0",
+    "plant_validity": {
+      "actuator_state_samples": 29979,
+      "armed_actuator_frames": 0,
+      "hil_sensor_rate_hz": {
+        "configured": 100,
+        "measured": 99.99455316414442
+      },
+      "hil_sensor_send_interval_ms": {
+        "count": 27997,
+        "max": 34.77096599817742,
+        "mean": 10.000544713255195,
+        "min": 0.12098500155843794,
+        "p50": 10.00108900188934,
+        "p95": 10.207157989498228,
+        "p99": 10.379950006608851,
+        "p99_9": 11.030098001356237,
+        "stdev": 0.21999243512052954
+      },
+      "input_streams": {
+        "gps": {
+          "configured_hz": 5,
+          "count": 1399,
+          "declared_hz": 5.0,
+          "max_gap_s": 0.21521096699871123,
+          "measured_hz": 4.999734041221778
+        },
+        "heartbeat": {
+          "configured_hz": 1,
+          "count": 279,
+          "declared_hz": 1.0,
+          "max_gap_s": 1.0151577100041322,
+          "measured_hz": 0.9999456756887031
+        },
+        "sensor": {
+          "configured_hz": 100,
+          "count": 27998,
+          "declared_hz": 100.0,
+          "max_gap_s": 0.03477096599817742,
+          "measured_hz": 99.99455316414442
+        }
+      },
+      "max_sensor_send_gap_s": 0.03477096599817742,
+      "outbound_write_failure_limit": 279,
+      "outbound_write_failures": 0
+    },
+    "target_reported": {
+      "estimator_health": {
+        "healthy_fraction": 1.0,
+        "max_sample_gap_s": 2.166264366998803,
+        "samples": 143
+      },
+      "lockstep_flag": {
+        "available": true,
+        "flags_observed": [
+          0
+        ],
+        "lockstep_bit_set": false
+      },
+      "target_actuator_output_interval": {
+        "actuator_late_arrivals_in_window": 0,
+        "arrival_order_inversions": 0,
+        "available": true,
+        "backward_steps": 0,
+        "clock": "target hrt (HIL_ACTUATOR_CONTROLS.time_usec), independent of the host clock; frames ordered by it",
+        "duplicate_target_timestamps": 0,
+        "interval_ms": {
+          "count": 27976,
+          "max": 34.718,
+          "mean": 10.219782921075208,
+          "min": 2.052,
+          "p50": 10.198,
+          "p95": 11.169,
+          "p99": 11.729,
+          "p99_9": 15.714,
+          "stdev": 0.6729437480097463
+        },
+        "unexplained_inversions": 0
+      },
+      "target_cpu_load_percent": {
+        "comparability": "similar_not_identical",
+        "count": 286,
+        "definition": "MAVLink SYS_STATUS.load/10 (PX4 cpuload.load); measurement basis differs by OS -- informational, not a cross-platform gate",
+        "max": 42.0,
+        "mean": 38.26328671328671,
+        "min": 35.2,
+        "p50": 38.0,
+        "p95": 40.0,
+        "p99": 42.0,
+        "p99_9": 42.0,
+        "stdev": 1.419598720127311
+      }
+    },
+    "window": {
+      "effective_end_s": 299.9978698800114,
+      "effective_start_s": 20.0,
+      "log_duration_s": 299.9978698800114,
+      "measure_s": 280,
+      "reference": "first hil_sensor_sent",
+      "truncated": false,
+      "warmup_s": 20
+    }
+  },
+  "not_measured": [
+    {
+      "metric": "sensor_to_actuator_latency",
+      "reason": "no source-verified correlation mechanism: HIL_ACTUATOR_CONTROLS.time_usec is the target's own clock, not an echo of the HIL_SENSOR time_usec; nearest-timestamp pairing is not accepted as evidence"
+    },
+    {
+      "metric": "control_loop_execution_time",
+      "reason": "requires target-side instrumentation (DWT/perf/uORB timestamps) not collected by this host-only protocol phase"
+    },
+    {
+      "metric": "tracking_error_position",
+      "reason": "scenario S1 is an unarmed hold; no commanded trajectory exists (see protocol doc)"
+    }
+  ],
+  "notes": "Fresh unarmed corrected-contract Pi repetition; SSH used only for lifecycle control, not measured traffic.",
+  "plant": {
+    "config_sha256": "a8abde0d22317d7fc4da3c86bdc670470dc056493e1bd3577fb331e178e8301f",
+    "implementation_sha256": "02a2ad2a433509e53b1570026d4d979c0e9e134d09baeaf3a3366774fcfdefe8",
+    "model": "stm32_pil_harness.hil_plant_dynamics.QuadrotorPlant"
+  },
+  "platform": {
+    "description": "Raspberry Pi 4B, direct Ethernet, native PX4 POSIX process",
+    "id": "raspberry_pi4_linux",
+    "os": "Ubuntu 22.04 arm64"
+  },
+  "profile": "common_workload",
+  "px4": {
+    "base_commit": "d6f12ad1c4f70ad3230afd7d86e971421e02fef4",
+    "build_evidence": {
+      "artifact_sha256": "a4148dbcdcd15962b978b39aed45a7ec20aac1f3f2826e05064b0e309dbedc0c",
+      "base_checkout_clean": true,
+      "patch_membership_verified": true,
+      "reference": "evidence/TASK-028_PI_W1_BUILD.json"
+    },
+    "build_id": "a4148dbcdcd15962",
+    "build_variant": "scumaker_pilotpi_arm64",
+    "common_patch_set": [
+      "0008",
+      "0010",
+      "0011"
+    ],
+    "compiler_flags_recorded": "task028 W1 arm64 build",
+    "instrumentation": "none",
+    "lockstep": false,
+    "platform_patch_set": []
+  },
+  "repetition": {
+    "index": 9,
+    "of": 15
+  },
+  "run_id": "matrix4-b09-BW-a1-20260923T155138Z",
+  "scenario": {
+    "armed": false,
+    "duration_s": 300,
+    "id": "S1-unarmed-hold-300s-v3",
+    "measure_s": 280,
+    "spec_sha256": "0fbc6f8b8c1f5cde5da65a6818d884a116d651c8f361af8e94db0f67d9dcb971",
+    "warmup_s": 20,
+    "window_matches_spec": true
+  },
+  "source_artifacts": [
+    {
+      "name": "events.jsonl",
+      "role": "raw common-workload event log",
+      "sha256": "a3d2c3ad6f3a8b0d4dead79c4434392a881121249414585b24b0aa30c6ababd4"
+    },
+    {
+      "name": "target/result.json",
+      "role": "owned Pi target lifecycle evidence",
+      "sha256": "29987c0e42012111fdf8d999639947bfc697844c875c1ac94c1d1a1ad3234a22"
+    },
+    {
+      "name": "target/commands.json",
+      "role": "owned Pi target lifecycle evidence",
+      "sha256": "0df31ccdfea97a95d77dda779bbb845a48fccf34d887ece0541cb7dc1ae9ed59"
+    },
+    {
+      "name": "target/px4.log",
+      "role": "owned Pi target lifecycle evidence",
+      "sha256": "c872683551977c8b0bad82deb6d164e4a10e676cf3e0d7764c5e20d96d85d83b"
+    },
+    {
+      "name": "co_runner/mb_events.jsonl",
+      "role": "MB1 co-runner evidence",
+      "sha256": "86001b21b83a270f12a9f5cb9a2228191906396eb95175a965a62219772fe912"
+    },
+    {
+      "name": "co_runner/co_runner_result.json",
+      "role": "MB1 co-runner evidence",
+      "sha256": "06e3b90874f58d9d2a10439c674c466be3e325b2a73ea47bb9f053c2fb586d5b"
+    }
+  ],
+  "transport": {
+    "bring_up_only": false,
+    "kind": "udp",
+    "network_evidence": {
+      "pi_to_host_reachability_verified": true,
+      "reference": "per-run dedicated-route preflight: 192.168.50.2 dev eth1 src 192.168.50.1, no gateway"
+    },
+    "path_class": "direct_lan"
+  },
+  "workload": {
+    "front_end": "mavlink_receiver_hitl",
+    "id": "W1-bootstrap-corrected",
+    "params": {
+      "EKF2_MULTI_IMU": 1,
+      "EKF2_PREDICT_US": 40000,
+      "IMU_GYRO_RATEMAX": 800,
+      "SENS_IMU_MODE": 0,
+      "SYS_AUTOSTART": 1001,
+      "SYS_HITL": 1
+    },
+    "spec_sha256": "2e0865b8acdf8afb073cb342d352babb11f6248b6ea5803d86d63af5d825ad8d"
+  }
+}

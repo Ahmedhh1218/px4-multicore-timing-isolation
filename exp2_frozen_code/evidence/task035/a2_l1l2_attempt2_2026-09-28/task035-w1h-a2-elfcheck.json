@@ -1,0 +1,32 @@
+{
+ "kind": "task035_pi_elf_readonly_check",
+ "collected_at_utc": "2026-09-28T19:12:47.441587+00:00",
+ "binary_path": "/home/user1/px4-build/task035-w1h-a2/build/scumaker_pilotpi_arm64/bin/px4",
+ "binary_bytes": 45464912,
+ "binary_sha256": "5ee0e11a4df267aa6d87709e99f63fbaaed2089afdc664ca9b67577af5f0fcf1",
+ "elf_header_ok": true,
+ "hrt_fix_marker_present": true,
+ "hrt_old_marker_absent": true,
+ "camera_trigger_main_present": true,
+ "camera_interface_classes": [
+  "CameraInterface"
+ ],
+ "camera_io_classes_present": [],
+ "arch_output_symbols_present": [],
+ "forbidden_entry_points_present": [],
+ "pwm_out_sim_main_present": true,
+ "boardconfig_output_related": {
+  "CONFIG_DRIVERS_CAMERA_TRIGGER": "y",
+  "CONFIG_DRIVERS_DSHOT": "not set",
+  "CONFIG_DRIVERS_PCA9685_PWM_OUT": "not set",
+  "CONFIG_DRIVERS_PWM_OUT": "not set",
+  "CONFIG_MODULES_SIMULATION_PWM_OUT_SIM": "y",
+  "CONFIG_MODULES_SIMULATION_SIMULATOR_MAVLINK": "not set",
+  "CONFIG_MODULES_SIMULATION_SIMULATOR_SIH": "not set"
+ },
+ "boardconfig_sha256": "b2a109da296ed14da1d462663163a0a50b7548d536feeb989a666bcfb053f088",
+ "expected_boardconfig_sha256": "b2a109da296ed14da1d462663163a0a50b7548d536feeb989a666bcfb053f088",
+ "pgrep_returncode": 1,
+ "px4_process_running": false,
+ "passed": true
+}
