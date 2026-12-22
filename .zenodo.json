@@ -41,5 +41,13 @@
   ],
   "notes": "This work was funded by Garraio LLC.",
   "version": "2.0.0",
-  "language": "eng"
+  "language": "eng",
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25523888",
+      "relation": "isSupplementedBy",
+      "scheme": "doi",
+      "resource_type": "dataset"
+    }
+  ]
 }
