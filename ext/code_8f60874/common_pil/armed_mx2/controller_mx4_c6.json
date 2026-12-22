@@ -1,0 +1,77 @@
+{
+ "id": "mx4-1/c6",
+ "status": "FROZEN",
+ "design_version": "mx4-1",
+ "plans": [
+  "38",
+  "42",
+  "43",
+  "45",
+  "46",
+  "47"
+ ],
+ "supersedes": {
+  "id": "mx4-1/c5",
+  "sha256": "5264b62237e6ebe5564bc6f242f7c39afd30307f9a0e7d2591f2502148541ea2",
+  "why": "Experiment 8 attempt 3 (evidence/runs/task043/exp8c): M1 m1-b01-BWP60 STOPPED after all 51 pulses, PULSE_OFF and the finish-time disable had verified PX4 running: finish's final resume read (pause._threads_states, 5 x two back-to-back Python snapshots) met a PX4 thread ending around landing/disarm in every attempt ('resume could not be verified'; plan 47.1)"
+ },
+ "what": "c5's controller (pause5.TrainPauseController5: c4's controller with its per-pulse procfs reads in single C calls) with every post-SIGCONT resume verification (disable(): PULSE_OFF and finish's disable; finish's final check) read by a fresh C5Observer and incomplete snapshots (thread churn) retried every 2 ms for up to 1.0 s, and the fail-closed provenance scan at the end of the train retried every 10 ms for up to 1.0 s when incomplete (the enable scan unchanged) (pause6.TrainPauseController6). A complete snapshot showing a T/t thread is never retried away (disable fails at its original verify_s; the final check fails at once); a PX4 exit is confirmed only by the pidfd, checked before and after every resume read; a tracer or child fails at once; persistent incompleteness fails closed. pause.py, pause5.py and scan5.c are unchanged. Unchanged from mx4-1: conditions, trains, commanded intervals, dose, gates, analysis.",
+ "controller": {
+  "class": "pause6.TrainPauseController6",
+  "observer": "C5Observer",
+  "rt": {
+   "policy": "SCHED_FIFO",
+   "priority": 10,
+   "cpus": [
+    2
+   ]
+  },
+  "switch_interval_s": 0.0005,
+  "stop_rule": "T_or_D",
+  "diagnose": false,
+  "procfs_reads": "scan5.c (one C call per provenance scan and per snapshot)",
+  "resume_verification": "C5Observer, incomplete snapshots retried every 2 ms for up to 1.0 s; end-of-train provenance retried every 10 ms for up to 1.0 s; pidfd checked around every resume read (plan 47)"
+ },
+ "sources_sha256": {
+  "common_pil/armed_mx2/pause.py": "b3e8e82c05414fe7aab3da346a354749e57b5a5d7abd5f462042d022baf67958",
+  "common_pil/armed_mx2/pi_session2.py": "7749eeeada9102654fd303874dcef4f71f995e128162232b8ea149f7f98d4f44",
+  "common_pil/armed_mx2/train_bench_pi.py": "53da47ae4338899b7d4aa70fe6834638504c83749c280c1ffdf62ad8dc8f6d51",
+  "common_pil/armed_mx2/pause5.py": "c4849bfa4f39fe810e5712a289a86c07003e4396267fdc9b0b6a2c80022b4256",
+  "common_pil/armed_mx2/scan5.c": "dce90a88b6fe6da7fc1f499ac7884998629c0236691a95ead7ed4f2713bdbf69",
+  "common_pil/armed_mx2/train_bench5_pi.py": "372c94d2301592b8ca43641d23eca0ed716d2127239a693ab122f39d740a7157",
+  "common_pil/armed_mx2/pause6.py": "8cddd072b45041675a0b18c916868a338c90dc44625867a788ca8aa093171937",
+  "common_pil/armed_mx2/train_bench6_pi.py": "8b1e153f73bc5821292d81cc8a3635e98d7132bbeff965e84c8a0a209c2127ec",
+  "common_pil/armed_mx2/c6_freeze.py": "2cf40c7e54617469729789e87165d1e3582ab80aa7d72873650f0285bf0abc56"
+ },
+ "root": "evidence/runs/task043/exp8d",
+ "validation": "host tests (test_c6: churn on real processes and a fake /proc; T/t never retried away; exit by pidfd; provenance retries bounded); the Pi c6 bench with the BW co-runner (m0_extras bench --controller c6); a scratch armed M1 on the Pi with finish under landing/disarm churn; then attempt 4's own calibration, bench, M0 and M1 pilot before MX",
+ "residual_risk": "as c5 (GIL handoffs from a busy Python thread in the session process; caught by the lateness, commanded-interval and pre-snapshot gates); a resume read that stays incomplete for 1.0 s still stops the campaign (fail closed)",
+ "sensitivity": "analysis4.stop_rule_sensitivity (plan 43), unchanged",
+ "frozen_utc": "2026-12-13T20:18Z",
+ "review": "Codex plan-47 reviews r1-r4, READY TO RE-RUN (freeze c6) at r4 (head e04c3e1)",
+ "review_verdict": "READY TO RE-RUN",
+ "design_binding": "mx4-1's `controller` field names this amendment (id and SHA-256) after the amended freeze of plan 47",
+ "build": {
+  "target": "pi4",
+  "source_sha256": "dce90a88b6fe6da7fc1f499ac7884998629c0236691a95ead7ed4f2713bdbf69",
+  "library_sha256": "2a8301b8606bc4157f79ada075d591f3f1ea88247a063c35337d49c5f052b5de",
+  "cflags": "-O2 -Wall -Wextra -Werror -shared -fPIC",
+  "compiler": "gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0"
+ },
+ "earlier_attempts_archive": {
+  "attempt1": {
+   "root": "evidence/runs/task043/exp8",
+   "design_snapshot": "evidence/task043/exp8/design_mx4-1_at_attempt1.json",
+   "design_sha256": "bb94b7cf14d2b3b036dba589aeda870c331f2a72e7ec2c4a5b388917e3b891be",
+   "replay": "with the code of campaign commit 535d224 (the current code verifies c5 attempts only)"
+  },
+  "attempts2_3": {
+   "roots": [
+    "evidence/runs/task043/exp8b",
+    "evidence/runs/task043/exp8c"
+   ],
+   "design_snapshot": "evidence/task043/exp8b/design_mx4-1_at_attempts2_3.json",
+   "replay": "with the code of campaign commit 5d3a548 (the current code verifies c6 attempts only)"
+  }
+ }
+}

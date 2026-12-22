@@ -1,0 +1,428 @@
+{
+ "matrix_version": "mb-11i",
+ "design_version": "mb-11i",
+ "status": "FROZEN 2026-12-20 (mb-11i) after the Codex freeze review (r1 NOT READY, five findings fixed in plan 41.64; r2 READY-TO-FREEZE); i.MX 8M Plus replica of mb_matrix_v11.json (Experiment 10, plan 41.50-41.55, 41.63-41.65, rx-imx-1). Runs need the bound 10-cycle canary (canary.py --design mb-11i) to PASS against this file.",
+ "contract_version": "cw-1.5.0",
+ "scenario": "S1-unarmed-hold-300s-v4",
+ "workload": "W1-bootstrap-corrected",
+ "research_question": "On the i.MX 8M Plus, does the reference MemGuard kernel module (memguard-basic, Yun et al. RTAS 2013; patched, plan 49.2) protect PX4's actuator-interval tail equally to our user-space regulator memreg (board variant 2.5.0-imx, plan 41.23) at the same per-core L2D-refill budgets, and what co-runner throughput does each deliver? (replication of Experiment 10, plan 41.50)",
+ "co_runner": {
+  "bw": {
+   "id": "MB1",
+   "spec_version": "mb-spec-1",
+   "source": "common_pil/membw/mb1.c"
+  }
+ },
+ "regulators": {
+  "memreg": {
+   "id": "memreg",
+   "spec": "common_pil/memreg/memreg_spec.json",
+   "source": "common_pil/memreg/memreg.c",
+   "version": "memreg-2.5.0-imx",
+   "board_note": "on imx8mp the spec and source resolve (targets.json source_overrides) to memreg_spec_imx.json and memreg_imx.c (memreg 2.5.0-imx, plan 41.23); the board spec allows exactly 1e8, 23750, 17750, 13250"
+  },
+  "memguard": {
+   "id": "memguard-basic",
+   "source": "third_party/memguard/memguard-basic.c (upstream 613be205, GPL-2.0)",
+   "patch": "third_party/memguard/patches/0001-fail-init-cleanly.patch",
+   "ko_sha256": "5ead4185b7fbbac61b7a016c2ac6a1eee92caae5f667b241c992f371efd67d30",
+   "kernel": "6.6.36-lts-next-g178f765b443a",
+   "helper": "common_pil/memguard/task043-memguard-imx (root-owned copy at /usr/local/sbin/task043-memguard, byte-identical to helper_sha256; targets.json source_overrides)",
+   "period_us": 1000,
+   "event": "0x17 (L2D_CACHE_REFILL), user mode only (exclude_kernel)",
+   "sentinel": 1000000,
+   "cpus_regulated": "2,3 (CPUs 0-1, PX4, always at the sentinel)",
+   "lifecycle": "loaded in the co-runner's start() (sentinel on every CPU, read back), limited right after GO (read back), unloaded in every stop() and verified absent; a module that stays loaded is fatal (campaign STOP, recovery = power cycle by Ahmed)",
+   "helper_sha256": "c978896ab6fdf1b169bff7a08d3fb83c838898c59922a2b6d359b7cbdaed068c",
+   "build_record": "evidence/task043/imx8mp/memguard/build_record.md"
+  }
+ },
+ "clock_policy": {
+  "governor": "performance",
+  "expected_cpu_freq_khz": 1800000,
+  "set_by": "sudo -n /usr/local/sbin/task041-clock performance at the start of each window (root helper, reset to ondemand at the end of the window and at reboot)",
+  "run_valid_requires": "governor == performance before and after the run and every sampled CPU frequency during the run == expected_cpu_freq_khz on all four cores"
+ },
+ "conditions": {
+  "C0": {
+   "mode": null,
+   "threads": 0,
+   "placement": "alone_iso",
+   "meaning": "Board alone: PX4 confined to CPUs 0-1, no co-runner."
+  },
+  "BW": {
+   "mode": "bw",
+   "threads": 2,
+   "placement": "iso",
+   "meaning": "MB1 bw unregulated (link to mb-8i)."
+  },
+  "BWRH": {
+   "mode": "bw",
+   "threads": 2,
+   "placement": "iso",
+   "regulator_budget": 23750,
+   "meaning": "MB1 bw under memreg 2.5.0-imx at 23750 events/ms (mb-8i's BWRH)."
+  },
+  "BWRL": {
+   "mode": "bw",
+   "threads": 2,
+   "placement": "iso",
+   "regulator_budget": 13250,
+   "meaning": "MB1 bw under memreg 2.5.0-imx at 13250 events/ms (mb-8i's BWRL)."
+  },
+  "BWGH": {
+   "mode": "bw",
+   "threads": 2,
+   "placement": "iso",
+   "memguard_budget": 23750,
+   "meaning": "MB1 bw under MemGuard at 23750 events/ms on CPUs 2-3."
+  },
+  "BWGL": {
+   "mode": "bw",
+   "threads": 2,
+   "placement": "iso",
+   "memguard_budget": 13250,
+   "meaning": "MB1 bw under MemGuard at 13250 events/ms on CPUs 2-3."
+  },
+  "BWGS": {
+   "mode": "bw",
+   "threads": 2,
+   "placement": "iso",
+   "memguard_budget": 1000000,
+   "meaning": "PILOT ONLY: MB1 bw with MemGuard loaded at the sentinel on every CPU (never binds): module overhead and the no-throttle check."
+  }
+ },
+ "stages": {
+  "pilot11i": {
+   "role": "pilot",
+   "seed": "task043-imx-pilot11i-1",
+   "conditions": [
+    "C0",
+    "BW",
+    "BWRH",
+    "BWRL",
+    "BWGH",
+    "BWGL",
+    "BWGS"
+   ],
+   "fixed_blocks": 2,
+   "purpose": "Pilot for design mb-11i (2 blocks x 7 = 14 runs); manipulation gates only; reported separately, never pooled."
+  },
+  "matrix11i": {
+   "role": "primary",
+   "seed": "task043-imx-matrix11i-1",
+   "conditions": [
+    "C0",
+    "BW",
+    "BWRH",
+    "BWRL",
+    "BWGH",
+    "BWGL"
+   ],
+   "fixed_blocks": 18,
+   "fixed_blocks_source": "power_mb11i.json chosen_blocks (plan 41.52)",
+   "purpose": "Confirmatory matrix of mb-11i on the i.MX 8M Plus; reported beside the Pi's mb-11, never pooled."
+  }
+ },
+ "schedule_method": "williams",
+ "schedule_note": "Seeded Williams design over six conditions (even k: one square of 6 blocks is first-order carry-over balanced); 18 blocks are 3 whole squares. The pilot has seven conditions (odd k) and uses 2 of its 14 rows.",
+ "manipulation_gate_overrides": {
+  "BWRH": {
+   "cpu_demand_min_fraction_per_thread": 0.0,
+   "bw_min_aggregate_GBps": {
+    "2": 0.0
+   },
+   "rationale": "a regulated co-runner (memreg or MemGuard, and the sentinel, which carries MemGuard's overhead) cannot meet the unregulated CPU-demand and bandwidth minimums; its delivered load is checked by the regulator gates instead"
+  },
+  "BWRL": {
+   "cpu_demand_min_fraction_per_thread": 0.0,
+   "bw_min_aggregate_GBps": {
+    "2": 0.0
+   },
+   "rationale": "a regulated co-runner (memreg or MemGuard, and the sentinel, which carries MemGuard's overhead) cannot meet the unregulated CPU-demand and bandwidth minimums; its delivered load is checked by the regulator gates instead"
+  },
+  "BWGH": {
+   "cpu_demand_min_fraction_per_thread": 0.0,
+   "bw_min_aggregate_GBps": {
+    "2": 0.0
+   },
+   "rationale": "a regulated co-runner (memreg or MemGuard, and the sentinel, which carries MemGuard's overhead) cannot meet the unregulated CPU-demand and bandwidth minimums; its delivered load is checked by the regulator gates instead"
+  },
+  "BWGL": {
+   "cpu_demand_min_fraction_per_thread": 0.0,
+   "bw_min_aggregate_GBps": {
+    "2": 0.0
+   },
+   "rationale": "a regulated co-runner (memreg or MemGuard, and the sentinel, which carries MemGuard's overhead) cannot meet the unregulated CPU-demand and bandwidth minimums; its delivered load is checked by the regulator gates instead"
+  },
+  "BWGS": {
+   "cpu_demand_min_fraction_per_thread": 0.0,
+   "bw_min_aggregate_GBps": {
+    "2": 0.0
+   },
+   "rationale": "a regulated co-runner (memreg or MemGuard, and the sentinel, which carries MemGuard's overhead) cannot meet the unregulated CPU-demand and bandwidth minimums; its delivered load is checked by the regulator gates instead"
+  }
+ },
+ "memguard": {
+  "gates": {
+   "limit_offset_s_max": 1.0,
+   "user_events_factor_max": 2.5,
+   "user_events_rule": "per CPU 2 and 3: user-mode L2D refills counted by mgcount over the 20-300 s window <= user_events_factor_max x budget x N, N = the counted span in ms rounded up + 1 (MemGuard's timer phase is unobservable, so a partial period at each edge is allowed); factor 2.5 = memreg_spec's true_events_per_cpu_period_mean_max_factor, so both regulators face the same manipulation tolerance in their own counting domain (plan 49.9)"
+  },
+  "observer_gates": {
+   "sample_gap_ms_max": 1500,
+   "telemetry_missing_samples_max": 5,
+   "rule": "every mb-11i run (C0 included): mgcount covers the window on CPUs 2 and 3 with no multiplexed sample (time_running == time_enabled) and no sample gap above 1.5 s; per-second telemetry with at most 5 missing window samples, throttle bits 0x0 and the ARM clock within 1 % of 1.8 GHz in every window sample, online CPUs 0-3; the module loaded in every window sample of a MemGuard run and in none of any other run"
+  }
+ },
+ "run_hygiene": {
+  "pi_pre_run_temp_max_c": 45.0,
+  "pi_cooldown_wait_max_s": 900,
+  "quiet_gate": "before every run the whole SoC must be at most 2 % busy over a 20 s window and the 1-minute load average at most 0.25, i.e. no background service (for example unattended-upgrades) is competing",
+  "quiet_window_s": 20,
+  "quiet_wait_max_s": 5400,
+  "no_new_throttle_bits": true,
+  "vehicle_state": "Disarmed throughout; no arming command; the plant is simulated on the host; no vehicle hardware is attached to the board",
+  "os_identity_recorded_per_run": [
+   "kernel",
+   "libc",
+   "uptime_s",
+   "governor"
+  ],
+  "power_safety": "Inherited cap from the Pi designs (no condition loads all four cores; co-runner threads capped at 3); on the board it is a like-for-like construct rule, not a response to a board incident. Any throttle or frequency-cap bit ends a run's validity and stops the campaign for diagnosis.",
+  "perf_event_paranoid": "0 during the window (task041-perf 0), restored to 4 at the end of the window",
+  "power_note": "The board has no supply-voltage monitor exposed to Linux: there is no under-voltage gate (a limitation stated in rx-imx-1). Supply: the vendor's adapter; a board power/stability protocol (supply recorded, a 30-minute all-cores-loaded soak with the thermal and frequency gates) precedes the board calibrations.",
+  "host_timing": "see host_timing_gate: the HIL plant host must not be descheduled (preflight probe before each attempt; per-run validity gate)",
+  "os_note": "Board kernel 6.6.36-lts-next PREEMPT (NXP Yocto 6.6-scarthgap), recorded per run; if the CFS-bandwidth kernel is installed, every board run of this design uses it (no mixing).",
+  "power_soak": {
+   "path": "evidence/task043/imx8mp/power_soak.json",
+   "sha256": "ffdeec5abe05c9f8274730cafb00eecfc521643d33250310f3141387ef144045",
+   "verdict": "PASS",
+   "note": "plan 41.32: run after the calibrations (disclosed), before any pilot; 30 min, 4 cores streaming, 0x0, 1.8 GHz, max 29 C"
+  }
+ },
+ "outcomes": {
+  "primary": {
+   "name": "target_actuator_interval_p99_9_ms",
+   "definition": "99.9th percentile (nearest-rank) of the inter-frame interval of consecutive HIL_ACTUATOR_CONTROLS on PX4's own clock (time_usec, 1 us resolution), computed by common_pil/metrics.py over the frozen 20-300 s window of each run",
+   "why": "RQ2 is about tail timing (P99/P99.9), not means; the target clock is free of host polling and transport jitter (host-observed arrival has ~1 ms polling resolution and 1.8 ms extra spread)."
+  },
+  "secondary_not_confirmatory": [
+   "target_actuator_interval_p99_ms",
+   "target_actuator_interval_stdev_ms",
+   "fraction of target intervals above 12 ms and above 15 ms (20 % and 50 % over the 10 ms period), recomputed from the raw log",
+   "host-observed arrival p95/p99.9 (transport-inclusive, 1 ms resolution)",
+   "PX4 per-task perf counters listed in secondary_perf_counters (mean, rms and max cycle time, restarted at the start of the window)",
+   "PX4 SYS_STATUS CPU load (informational; Linux accounting)"
+  ],
+  "descriptive_only": [
+   "max target interval and max host arrival gap (a single worst sample; heavy-tailed)"
+  ],
+  "manipulation_checks": [
+   "delivered stream bandwidth (kernel-visible bytes, not a hardware count)",
+   "co-runner CPU fraction per thread",
+   "temperature, frequency, throttling, per-CPU busy fraction, PSI, memory available"
+  ],
+  "secondary_perf_counters": {
+   "source": "PX4 `perf` counters, reset ~20 s after GO (start of the frozen window) and dumped at STOP; whole-window mean/rms/max of each task's execution time on the target, 1 us resolution",
+   "counters": {
+    "ekf2": "ekf2: EKF update",
+    "rate_control": "mc_rate_control: cycle",
+    "att_control": "mc_att_control: cycle",
+    "control_allocator": "control_allocator: cycle",
+    "sensors": "sensors",
+    "commander": "commander: cycle"
+   },
+   "fields": [
+    "avg_us",
+    "rms_us",
+    "max_us"
+   ],
+   "status": "declared secondary and exploratory: effect sizes with bootstrap CIs, no significance claim and no Holm inclusion. Motivation: these are the 'critical PX4 tasks' of RQ2 and cache pressure should appear in task execution time before it appears in the 10 ms publication interval."
+  },
+  "compute_outcome": {
+   "name": "co_stream_GBps",
+   "definition": "delivered co-runner stream throughput over the frozen window (MB1: mb_metrics aggregate; mb1b: burst_metrics), both threads",
+   "role": "secondary (descriptive)"
+  }
+ },
+ "statistics": {
+  "unit_of_analysis": "the randomised block: each block contains every condition exactly once, so contrasts are formed within blocks (paired) and blocks are the resampling unit",
+  "primary_family": {
+   "pairs": [
+    {
+     "id": "gh",
+     "a": "BWGH",
+     "b": "BWRH"
+    },
+    {
+     "id": "gl",
+     "a": "BWGL",
+     "b": "BWRL"
+    }
+   ],
+   "estimand": "per block: PX4 target-clock actuator-interval P99.9 under MemGuard minus under memreg at the same budget (ms); positive = MemGuard's tail is worse",
+   "equivalence": "TOST at +/-0.5 ms with Bonferroni over the two pairs: the 97.5 % block-bootstrap percentile CI of the paired Hodges-Lehmann estimate strictly inside (-0.5, +0.5) ms",
+   "superiority": "two-sided exact signed-rank on the within-block differences, Holm over the two pairs at alpha 0.05, familywise 97.5 % block-bootstrap CI",
+   "labels": {
+    "memguard_better": "Holm-adjusted p < 0.05 AND the 97.5 % CI upper bound <= -0.5 ms",
+    "memreg_better": "Holm-adjusted p < 0.05 AND the 97.5 % CI lower bound >= +0.5 ms",
+    "equivalent": "the 97.5 % CI lies strictly inside (-0.5, +0.5) ms; reported with the flag non_zero_shift_below_sesoi (by sign) when also Holm-adjusted p < 0.05 and the CI excludes 0 (the equivalence and superiority CIs are the same 97.5 % interval here, so this replaces mb-9's separate label)",
+    "non_zero_shift_magnitude_unresolved": "Holm-adjusted p < 0.05 and the 97.5 % CI excludes 0 but straddles +0.5 or -0.5 ms",
+    "inconclusive": "none of the above",
+    "not_estimable": "fewer than two complete blocks",
+    "precedence": "not_estimable, memreg_better, memguard_better, equivalent, non_zero_shift_magnitude_unresolved, inconclusive (first that applies)"
+   },
+   "sesoi_ms": 0.5,
+   "bootstrap": {
+    "resamples": 10000,
+    "seed": 20260921
+   }
+  },
+  "secondary_descriptive": [
+   "delivered co-runner stream throughput per condition, and relative to the budget-implied, event-equivalent rate B x 64 B x 1000 per s per core (an event-count equivalent, not a measured DRAM bandwidth, counted in different domains by the two regulators)",
+   "window regulation factor per CPU in both counting domains (mgcount user and user+kernel) for every regulated condition",
+   "the kernel-mode share of the co-runner's L2D refills in unregulated BW runs (all minus user, per CPU)",
+   "residuals versus C0 and BW for each regulated condition (95 % CIs)",
+   "the pilot's sentinel overhead (BWGS vs BW, pilot only)"
+  ],
+  "smallest_effect_of_interest_ms": 0.5,
+  "sesoi_rationale": "5 % of the 10 ms actuator period (as mb-8 and mb-9)"
+ },
+ "sample_size": {
+  "block_options": [
+   12,
+   18,
+   24
+  ],
+  "fixed_blocks": 18,
+  "rule": "plan 41.52: power_mb11.power_at unchanged (the complete primary analysis; equivalence power at 0, superiority at 1.0 ms) with the per-pair SD = 1.5 x the larger within-block SD of two memreg conditions in the board's mb-8i (BWRL-BWRM, BWRH-BWRX) = 0.486 ms; chosen = the smallest n in 12/18/24 (whole Williams squares of six) with both families >= 0.8; else 24 with each family below 0.8 descriptive. mb-11's own input (quota-vs-cap SDs) applied to mb-8i is reported as a sensitivity row (1.20 ms: both families below 0.4 at 24): it is driven by the CPU-quota conditions, which no mb-11i pair contains",
+  "power": "evidence/task043/imx8mp/power/power_mb11i.json",
+  "power_sha256": "e1540eafc0e3912f1dd8259ddff0841015efd2b5958c000bd747ec5e32e0a708",
+  "descriptive_families": [],
+  "power_record": {
+   "path": "evidence/task043/imx8mp/power/power_mb11i.json",
+   "sha256": "e1540eafc0e3912f1dd8259ddff0841015efd2b5958c000bd747ec5e32e0a708",
+   "code": "evidence/task043/imx8mp/power/power_mb11i.py",
+   "code_sha256": "3045dcadafbb6b746db17ec3f082f60ef6bfec2c22f4e5cd1e314e1a04dee376",
+   "source": "evidence/task043/imx8mp/r1/matrix_v8i/per_run.csv",
+   "source_sha256": "a9dba9b4509cc6a211fd425dc16dcc01ede0a5da044397828bfe8bbee9eb3fbb"
+  }
+ },
+ "pilot_gates": {
+  "P1_lifecycle": "all 14 pilot slots (2 blocks x 7 conditions) reach a valid run within the attempt budget",
+  "P2_memguard_lifecycle": "every MemGuard pilot run (BWGH, BWGL, BWGS) passed its memguard gates (identity, kernel identity unchanged, load and limit read-backs, limit within 1 s of GO, verified unload, no fatal state) and no non-MemGuard run saw the module loaded",
+  "P3_sentinel": "in each pilot block, BWGS's delivered stream throughput lies within +/-5 % of the same block's BW",
+  "P4_memreg_regulation": "every memreg pilot run passed the frozen memreg run gates (memreg_spec gates: policy, lateness, coverage, arming, true events per CPU period mean <= 2.5 x budget); the per-period p99 / budget is reported (plan 49.9: the plan's 1.1 x budget in 99 % of periods is not met by memreg in any earlier experiment)",
+  "P5_memguard_regulation": "every limited MemGuard pilot run passed the MemGuard regulation gate (memguard.gates.user_events_rule)",
+  "P6_platform": "every pilot run passed the observer gates (counts, no multiplexing, per-second throttle/clock/online CPUs) and the platform gates; after the stage teardown_check shows no owned process (mgcount included), throttled 0x0, governor and perf_event_paranoid restored, and memguard_loaded false",
+  "P7_not_applicable": "mb-11i has no P7 (deliberately; freeze review r1, plan 49.11): P7 in mb-8/mb-9/mb-9b gated the quota or burst calibration bracketing, and mb-11i has no calibrated level (memreg and MemGuard budgets are fixed in the design). No P7 status is emitted and none is required for pilot_passes; the gate numbering keeps P8 (host timing) as in mb-7 to mb-10.",
+  "P8_host_timing": "every accepted pilot run's host HIL_SENSOR send interval P99.9 is within host_timing_gate (also enforced per run) AND at most pilot_max_host_rejections (1) measured pilot attempts were rejected for host timing; host-timing rejections are reported by condition",
+  "on_failure": "stop and report the methodological blocker; a failed gate is a declared amendment (plan 49.x) reviewed before any re-pilot; no pilot data are promoted"
+ },
+ "sequence_integrity": {
+  "why": "PX4 v1.17 numbers MAVLink packets with a per-channel counter that is read-modified-written without atomics; the main-thread streams and the MavlinkReceiver thread (PARAM_VALUE, MISSION_CURRENT, ...) send on the same channel of the single instance, so a reordered value or a value shared by two different packets is expected without any packet loss. The frozen tracker cannot tell that from loss or duplication (no channel identity on the wire, no message identity kept). See docs/TASK-034 section 9.4.",
+  "tracker": "rt-1: reorder-tolerant, message-digest-aware, horizon 0.5 s (common_pil/seqtrack.py)",
+  "run_valid_requires": [
+   "the event log is closed (seq_close written) so no pending gap is silently dropped",
+   "zero byte-identical duplicate datagrams",
+   "zero unresolved backward sequence values (not a late arrival of a reported gap, not a shared value of a distinct message)",
+   "zero lost sequence values (a gap not filled within the 0.5 s horizon, over the whole log including the warm-up)",
+   "zero duplicate target time_usec stamps among HIL_ACTUATOR_CONTROLS frames in the window",
+   "zero late-arrival or shared-value events not explained by the documented two-sender race (at least one of the two messages must be a receiver-thread message type)",
+   "target evidence of a single MAVLink instance: exactly one `mavlink start`, `mavlink status` reporting one instance on channel 0 with Forwarding Off, UDP transport, remote port and partner IP equal to the host plant endpoint"
+  ],
+  "benign_and_only_counted": "reordered late arrivals and shared values of distinct messages that satisfy the rules above; their counts, partner types and delays are recorded",
+  "frozen_rule_sensitivity": "the count of frozen-rule anomalies in the window is recorded and never hidden",
+  "limits": "this establishes that observed sequence irregularities are consistent with the documented same-channel race and contain no lost, duplicated-datagram or unexplained event; it does not prove the race is the cause and does not identify the emitting thread",
+  "expected_endpoint": {
+   "transport": "UDP",
+   "local_port": 14561,
+   "remote_port": 14560,
+   "partner_ip": "192.168.60.1"
+  }
+ },
+ "claims_not_made": [
+  "sensor_to_actuator_latency (host-observed and target-clock actuator intervals are not sensor-to-actuator latency)",
+  "control quality or free flight (unarmed S1; RQ4 needs armed/dynamic scenarios and timing-to-error models)",
+  "security overhead (RQ3: no signing, AEAD or KEM here)",
+  "generalisation beyond these two platforms (Pi 4B and i.MX 8M Plus), their OS/kernel/governor and this PX4 workload",
+  "an MCU (STM32) result: the STM32 is not used",
+  "publication readiness",
+  "the regulator and the quota are evaluated for these co-runners only; no claim about kernel MemGuard, other quota periods, or other workloads",
+  "no claim that the CPU-quota setting is optimal: it is the setting that matches the regulated condition's co-runner throughput",
+  "mb-8 is not pooled with mb-7, mb-6, mb-5 or mb-4",
+  "a comparison of absolute tail values with mb-5 (different kernel build and host session); only within-block contrasts inside mb-8 are made",
+  "an equal-output claim that rests on the shape of the regulator curve between reference points: only curvature-robust verdicts are stated without qualification (frontier.curvature_robustness)",
+  "no claim about non-synchronised or naturally bursty workloads: the construct is synchronised two-thread bursting (plan 17.9)",
+  "the compute claim is about the two observed regulator operating points bracketing equal output, not an interpolated curve (plan 22)",
+  "that memreg and MemGuard are like-for-like implementations (plan 49.3: counting domain, enforcement and timer phase differ)",
+  "MemGuard's per-period overshoot (memguard-basic exposes no per-period statistics)",
+  "that the board's memreg is the Pi's: the board runs memreg 2.5.0-imx (thread-directed stop delivery, plan 41.23)",
+  "a burst-co-runner comparison: the exploratory burst pair (BRM/BGM) of mb-11 is not replicated"
+ ],
+ "host_timing_gate": {
+  "metrics_version": "host-timing-1.0.0",
+  "record": "platform.host_timing: distribution of the host plant's own HIL_SENSOR send intervals (host monotonic clock) over the frozen 20-300 s window, built from events.jsonl by common_pil/membw/host_timing.py and replayed from the hash-bound events.jsonl; never reads the target clock or a PX4 outcome",
+  "sensor_send_interval_p99_9_max_ms": 14.0,
+  "basis": "mb-5 (15 complete blocks x 11 conditions, accepted runs; evidence/task041b/host_timing_basis/mb5_host_timing_basis.json, computed before any mb-7 run): host send P99.9 over the 20-300 s window, median per condition 11.42-11.69 ms, maximum 12.92 ms (all would pass); failed mb-6 pilot: 19-27 ms (all would fail)",
+  "preflight_probe_p99_9_max_ms": 13.0,
+  "preflight_wait_max_s": 3600,
+  "preflight": "before every attempt the runner runs a 20 s 100 Hz sleep-loop probe on the host and starts the attempt only when its P99.9 <= 13.0 ms, re-probing every 60 s for at most 3600 s, after which the campaign stops without starting the attempt (no target interaction, so no attempt is used). Every probe is logged in host_probe_<stage>.jsonl. The probe is diagnostic: it never decides run validity",
+  "coupling": "The send loop (common_pil/session.py run) is driven by an absolute 100 Hz schedule but polls and parses PX4 traffic between ticks, so receive processing could in principle delay a send (review of fbf596f, blocking finding 1). Empirical bound from mb-5: host send P99.9 does not depend on condition (Friedman over 11 conditions p = 0.84) while the outcome does (p = 2.6e-15); paired BW-C0 within block: host +0.06 ms median (range -0.32 to +1.38) versus outcome +5.36 ms. The positive within-block rank correlation (0.39) reflects host stalls delaying PX4's frames (host -> outcome), which is what the gate removes. The limit (14.0 ms) is 2.5 ms above the typical value and above every mb-5 run, so only gross host stalls trigger it. Safeguards in mb-7: analysis.host_timing_diagnostic (Friedman of host P99.9 across conditions over matrix7, reported) and the rejection incidence by condition (Fisher exact, as for every rejection reason)",
+  "pilot_max_host_rejections": 1,
+  "basis_note": "host-side gate: the basis is mb-5's host send intervals (same host, plant and session code); the board does not enter the host-side measurement"
+ },
+ "exclusions_and_attempts": {
+  "run_valid": "cw-1.5.0 manifest validates and comparison_eligibility.primary_comparative is true: every frozen flight gate, platform rules (host plant timing: platform.host_timing P99.9 <= host_timing_gate limit; quiet gate, no throttling, temperature <= 45 C, PX4 placement, perf window, fixed clock, mandatory PX4-core PMU probe), co-runner rules (MB1: self-test, checksums, window coverage, CPU-demand match and delivered load except for the declared regulated overrides), regulator rules for memreg conditions (identity, self-test, PMU access, verified SCHED_FIFO, clean exit, no counter-control failure, arming consistency, lateness, tolerance, recorded budget, and the board's stop-delivery gates), MemGuard rules for MemGuard conditions (memguard gates) and the observer gates in every run",
+  "slot_filled": "a slot is filled by exactly one valid run bound to that slot (design hash, stage, seed, block, condition and scheduled run order); at most 2 measured attempts per slot; an attempt aborted before any target interaction or measurement is recorded but does not use the budget",
+  "fail_closed": "resume refuses to continue and analysis refuses to run if any slot has more than one accepted run, an accepted run bound to a different design or schedule, an unreadable or hash-mismatched manifest, or an incomplete block",
+  "rejected_attempts": "kept, diagnosed and reported per condition; the rejection incidence by condition is analysed (Fisher exact) because differential rejection would itself bias the valid-run comparison",
+  "sensitivity_analysis": "the confirmatory contrasts are also computed on all measured runs that pass the flight gates even if a manipulation check failed (complete blocks only)"
+ },
+ "calibration_pointer": {
+  "path": "evidence/task043/imx8mp/r4/calibration_summary.json",
+  "sha256": "311cd248ad839319c44e02c4edad91f92db26e8721460e0df8963ec3009220e7",
+  "note": "no calibration in mb-11i (budgets are mb-8i's frozen board budgets); the pointer binds the power result and memreg_spec_imx for the runner's verified-pilot check (plan 49.11, 41.53)"
+ },
+ "target": "imx8mp",
+ "replicates": {
+  "design": "mb-11",
+  "sha256_of_replicated_file": "eb39336fa94f2f466b582703d706541bdd4f469a00f0e54bfb68f70f83d17f97"
+ },
+ "scope_note": "Streaming-only replica of Experiment 10: the burst pair (BRM/BGM) is not replicated; budgets are the board's mb-8i budgets (BWRH 23750, BWRL 13250).",
+ "draft_open_items": [],
+ "link_interface": "eth1",
+ "env_frozen": {
+  "status": "copied 2026-12-19 from mb-10i's env_frozen (same board, same boot; plan 41.64): filled 2026-12-19 from the board's pre-treatment construct diagnostic (evidence/task043/imx8mp/r2/construct_diag_20261219T100522Z.json; supersedes construct_diag_20261218T075120Z.json, which recorded the stale rootfs kernel image, plan 41.43/41.45)",
+  "kernel_release": "6.6.36-lts-next-g178f765b443a",
+  "kernel_image_sha256": "b0afec75b882dfb4227fa21dae310d0a413ba4e6c36902302b3f13b38517885a",
+  "cmdline_sha256": "cce2bfe0c9f01b71c7d09ee6fe504e1018faaf124c1f11486ccd4e8e026d99e1",
+  "boot_files_sha256": "bf8a523e1b3328fd996ee535e89bba0c8732debdc9fa1d06add2b1f497603852",
+  "bootloader_version": "2024.04+gde16f4f1722+p0",
+  "sched_rt_period_us": "1000000",
+  "sched_rt_runtime_us": "950000",
+  "sched_cfs_bandwidth_slice_us": "5000",
+  "cgroup_controllers": "cpuset cpu io memory hugetlb pids",
+  "eth_irq_affinity": {
+   "222": "f",
+   "223": "f"
+  },
+  "rule": "every mb-11i run (every condition, C0 included) records pi_rt.env_snapshot before PX4 starts and after teardown (pi_runtime --env-identity); each identity key and the eth1 IRQ masks must equal these values, a mismatch is a CAMPAIGN_STOP (rt_evidence.env_blockers). Before the freeze review r1 (plan 41.64) the Pi's mb-11 checked kernel/module identity in MemGuard runs only; the board design checks the boot environment in every run.",
+  "kernel_image_path": "the boot partition's Image (/dev/mmcblk2p1, root-only), hashed by /usr/local/sbin/task043-bootimage (plan 41.45)",
+  "boot_files_definition": "sha256 of the device tree's model and compatible strings (pi_rt.imx_boot_identity; the DTB itself is root-only)"
+ },
+ "network_validity": {
+  "role": "diagnostic only (plan 41.64, freeze review r1): no network gate is added to the mb-11 replica (the Pi's mb-11 had none and its primary outcome is on PX4's own clock, free of transport); the board's one observed transport stall (mb-10i pilot v1, plan 41.54) motivates a recorded diagnostic for the host-arrival secondary outcome",
+  "transport_diagnostic": {
+   "capture": {
+    "snaplen": 128,
+    "filter": "udp and host <target_ip>",
+    "where": "host side, the interface holding the host's target-link address; one pcap per attempt next to its run directory"
+   },
+   "host_gap_threshold_ms": 100,
+   "classifier": "common_pil/rt/rt_evidence.transport_stall (the mb-10i-a1 classifier, unchanged)",
+   "use": "after the matrix, every accepted run's host-observed actuator max gap and stall classification are listed (common_pil/memguard/transport_mb11i.py); the host-arrival p95/p99.9 secondary outcome is reported with and without runs whose host gap exceeds host_gap_threshold_ms. The primary (target-clock) analysis does not use this list. Neither the classification nor the capture changes a run's acceptance."
+  }
+ }
+}

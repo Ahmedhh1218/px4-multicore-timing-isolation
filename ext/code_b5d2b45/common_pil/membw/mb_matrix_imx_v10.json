@@ -1,0 +1,411 @@
+{
+ "matrix_version": "mb-10i",
+ "design_version": "mb-10i",
+ "status": "FROZEN 2026-12-19 (mb-10i) after the Codex freeze review; AMENDED (amendment mb-10i-a1; design id unchanged) 2026-12-19 (plan 41.56): transport-stall classification and per-attempt host capture, after pilot10i's network stop (41.54); the v1 starve10i and pilot10i runs are archived and both stages are repeated under this version",
+ "supersedes": null,
+ "contract_version": "cw-1.5.0",
+ "scenario": "S1-unarmed-hold-300s-v4",
+ "workload": "W1-bootstrap-corrected",
+ "co_runner": {
+  "id": "MB1",
+  "spec_version": "mb-spec-1"
+ },
+ "research_question": "Does running PX4 through its unmodified upstream real-time path (RLIMIT_RTPRIO 99 for the runner, so PX4's SCHED_FIFO requests succeed: tasks at their requested FIFO priorities and every work-queue thread inheriting the wq:manager's SCHED_FIFO maximum priority, upstream commit bd111c9f42) remove or reduce the actuator-interval tail cost of the streaming co-runner that Experiments 1 and 3 measured with PX4 under SCHED_OTHER? Fixed 1.8 GHz clock; 2 x 2 within-block factorial.",
+ "clock_policy": {
+  "governor": "performance",
+  "expected_cpu_freq_khz": 1800000,
+  "set_by": "sudo -n /usr/local/sbin/task041-clock performance at the start of each window (root helper, reset to ondemand at the end of the window and at reboot)",
+  "run_valid_requires": "governor == performance before and after the run and every sampled CPU frequency during the run == expected_cpu_freq_khz on all four cores"
+ },
+ "px4_scheduling": {
+  "arms": {
+   "other": {
+    "runner_soft_rlimit_rtprio": 0,
+    "expected": "every PX4 thread SCHED_OTHER (PX4's SCHED_FIFO requests fail with EPERM and fall back, as in Experiments 1-6)"
+   },
+   "rt": {
+    "runner_soft_rlimit_rtprio": 99,
+    "expected": "every wq:* thread and wq:manager SCHED_FIFO; per-thread policy and RT priority recorded"
+   }
+  },
+  "mechanism": "one limits.d line ('user1 hard rtprio 99', exactly 99; on the board /etc/security/limits.d/task043-rtprio.conf, and an SSH session as user1 reads hard 99 / soft 0, checked 2026-12-18); the runner sets its own soft RLIMIT_RTPRIO to 0 (OTHER) or 99 (RT) before starting PX4 (common_pil/rt/pi_rt.py set_rtprio_soft); no root helper; the PX4 binary and workload W1 are unchanged; PX4's -d server does not fork, so every work-queue thread lives in the launched server process",
+  "construct": "PX4's unmodified upstream real-time configuration on Linux. Work-queue threads inherit the wq:manager's SCHED_FIFO maximum priority (their requested relative priorities are ineffective without PTHREAD_EXPLICIT_SCHED). Network receive interrupts: on the board the link is eth1, and its receive interrupt (IRQ 222, affinity mask f) was served entirely on CPU 0, a PX4 core, in the construct diagnostic, so RT PX4 threads compete with network softirq processing as on the Pi (eth0 on CPU 1); that effect is part of the treatment. No generalisation to selective-priority RT configurations."
+ },
+ "safety_watchdog": {
+  "source": "common_pil/rt/task043_rtwd.c",
+  "version": "task043-rtwd-3.0.0",
+  "build": "gcc -O2 -Wall -Wextra -pthread, per run into the run directory, from the staged committed source; source and binary sha256 recorded",
+  "invocation": "prlimit --rtprio=99:99 -- <run dir>/task043_rtwd <run seconds>, as the experiment user, started and armed BEFORE PX4 in EVERY run (both arms); bound to PX4 right after its exec by a launch token on stdin (pid, /proc start time, exe path)",
+  "behaviour": "SCHED_FIFO 99 on CPU 2; SCHED_OTHER canary threads on CPUs 0 and 1; a canary gap > 300 ms (detection bound 320 ms) stops PX4 via pidfd, verifies the stop, demotes every PX4 thread to SCHED_OTHER and kills PX4",
+  "run_valid_requires": "watchdog armed before PX4 starts, bound to PX4 by its launch token, exit 0 with reason px4_exited, no stall record, no timeout",
+  "campaign_stop": "any stall record (exit 3 or 4), or a watchdog setup failure in a measured attempt, stops the campaign for diagnosis",
+  "false_trips": "a canary gap > 300 ms in an OTHER-arm run is treated exactly like a starvation trip (invalid run, campaign stop); the starve10 OTHER-arm runs record the normal gap distribution before the pilot",
+  "cpu2_reservation": "no user-space SCHED_FIFO/RR task may exist before a run (env_before.user_rt_tasks empty), so no priority-99 task competes with the watchdog on CPU 2; PX4 is confined to CPUs 0-1 and MB1 runs SCHED_OTHER on CPUs 2-3"
+ },
+ "network_validity": {
+  "applies_to": "every run, both arms (symmetric)",
+  "gates": {
+   "eth_irq_affinity_frozen": "IRQ smp_affinity masks of the board's link interface (eth1, targets.json link_interface; recorded per run as env eth_irq_label) before and after the run equal the frozen record (env_frozen.eth_irq_affinity), which must be non-empty",
+   "softnet_dropped_delta": "per-CPU /proc/net/softnet_stat dropped delta over the run == 0",
+   "mavlink_integrity": "the cw-1.5.0 sequence-integrity rule (as Experiments 1 and 3)",
+   "host_actuator_gap_max_ms": 100
+  },
+  "violation": "campaign STOP, not a retry; except a classified transport stall (transport_stall), which is an invalid run, at most max_per_stage per stage",
+  "mediators_descriptive": [
+   "softnet time_squeeze delta per CPU",
+   "ksoftirqd/0 and ksoftirqd/1 CPU ticks delta",
+   "host actuator inter-arrival P99.9"
+  ],
+  "why_not_gated": "receive latency below an outage is a post-treatment mediator of the RT treatment; gating on it would condition on the treatment pathway (plan section 10)",
+  "transport_stall": {
+   "max_per_stage": 1,
+   "capture": {
+    "snaplen": 128,
+    "filter": "udp and host <target_ip>",
+    "where": "host side, the interface holding the host's target-link address; one pcap per attempt next to its run directory"
+   },
+   "rule": "amendment mb-10i-a1 (plan 41.54-41.56; after pilot10i's stop): a host-observed actuator gap above host_actuator_gap_max_ms is classified from the raw event log (common_pil/rt/rt_evidence.transport_stall). If it is the run's ONLY blocker, the host gap itself exceeds the limit and is the only one in the window, PX4's own actuator stream stayed continuous (every gap between consecutive received frames on PX4's clock positive and below the limit) and the delayed burst is complete (from the frame before the gap through the first frame read on time again, consecutive frames follow each other by less than 15 ms on PX4's clock, so a lost frame breaks it; no recovery frame in the window, no stall), the recorded gate value equals the one recomputed from the raw log, the attempt's capture ended cleanly and its pcap exists with a pcap magic number and the recorded size and SHA-256 and no packet was dropped on the board (softnet), the attempt is an invalid run, not a campaign STOP: the slot keeps its attempt budget and the classification is written next to the attempt. At most max_per_stage such stalls per stage; any further one, any PX4-side gap and any other network blocker remain a campaign STOP. Every attempt carries a host-side capture so that a stall can be localised."
+  }
+ },
+ "env_frozen": {
+  "status": "filled 2026-12-19 from the board's pre-treatment construct diagnostic (evidence/task043/imx8mp/r2/construct_diag_20261219T100522Z.json; supersedes construct_diag_20261218T075120Z.json, which recorded the stale rootfs kernel image, plan 41.43/41.45)",
+  "kernel_release": "6.6.36-lts-next-g178f765b443a",
+  "kernel_image_sha256": "b0afec75b882dfb4227fa21dae310d0a413ba4e6c36902302b3f13b38517885a",
+  "cmdline_sha256": "cce2bfe0c9f01b71c7d09ee6fe504e1018faaf124c1f11486ccd4e8e026d99e1",
+  "boot_files_sha256": "bf8a523e1b3328fd996ee535e89bba0c8732debdc9fa1d06add2b1f497603852",
+  "bootloader_version": "2024.04+gde16f4f1722+p0",
+  "sched_rt_period_us": "1000000",
+  "sched_rt_runtime_us": "950000",
+  "sched_cfs_bandwidth_slice_us": "5000",
+  "cgroup_controllers": "cpuset cpu io memory hugetlb pids",
+  "eth_irq_affinity": {
+   "222": "f",
+   "223": "f"
+  },
+  "rule": "every run's env_before and env_after must equal these values (network counters excluded); a mismatch invalidates the run and stops the campaign",
+  "kernel_image_path": "the boot partition's Image (/dev/mmcblk2p1, root-only), hashed by /usr/local/sbin/task043-bootimage (plan 41.45)",
+  "boot_files_definition": "sha256 of the device tree's model and compatible strings (pi_rt.imx_boot_identity; the DTB itself is root-only)"
+ },
+ "conditions": {
+  "C0O": {
+   "mode": null,
+   "threads": 0,
+   "placement": "alone_iso",
+   "px4_sched": "other",
+   "meaning": "PX4 alone, SCHED_OTHER (as Experiments 1-6)"
+  },
+  "BWO": {
+   "mode": "bw",
+   "threads": 2,
+   "placement": "iso",
+   "px4_sched": "other",
+   "meaning": "streaming co-runner on CPUs 2-3, PX4 SCHED_OTHER"
+  },
+  "C0R": {
+   "mode": null,
+   "threads": 0,
+   "placement": "alone_iso",
+   "px4_sched": "rt",
+   "meaning": "PX4 alone through its upstream real-time path"
+  },
+  "BWR": {
+   "mode": "bw",
+   "threads": 2,
+   "placement": "iso",
+   "px4_sched": "rt",
+   "meaning": "streaming co-runner on CPUs 2-3, PX4 through its upstream real-time path"
+  }
+ },
+ "stages": {
+  "starve10i": {
+   "role": "diagnostic",
+   "seed": "task043-imx-starve10i-1",
+   "conditions": [
+    "C0O",
+    "BWO",
+    "C0R",
+    "BWR"
+   ],
+   "fixed_blocks": 1,
+   "purpose": "Non-matrix starvation test before authorising the pilot (gate S1): one block of all four conditions; every run must pass the watchdog and network gates. The watchdog's 300 ms canary-gap trigger is fixed (detection bound 320 ms; verified on the board by the trip test); the OTHER-arm runs' normal canary gaps are reported as diagnostic evidence of the false-trip margin, not used to set a threshold. Never pooled; no PX4 outcome is read for decisions."
+  },
+  "pilot10i": {
+   "role": "pilot",
+   "seed": "task043-imx-pilot10i-1",
+   "conditions": [
+    "C0O",
+    "BWO",
+    "C0R",
+    "BWR"
+   ],
+   "fixed_blocks": 2,
+   "purpose": "Pilot for mb-10i; reported separately, never pooled."
+  },
+  "matrix10i": {
+   "role": "primary",
+   "seed": "task043-imx-matrix10i-1",
+   "conditions": [
+    "C0O",
+    "BWO",
+    "C0R",
+    "BWR"
+   ],
+   "fixed_blocks": 12,
+   "purpose": "Confirmatory matrix of mb-10i on the i.MX 8M Plus; 12 blocks (sample_size); Williams schedule; reported beside the Pi result, never pooled."
+  }
+ },
+ "manipulation_gate_overrides": {},
+ "run_hygiene": {
+  "pi_pre_run_temp_max_c": 45.0,
+  "pi_cooldown_wait_max_s": 900,
+  "quiet_gate": "before every run the whole SoC must be at most 2 % busy over a 20 s window and the 1-minute load average at most 0.25, i.e. no background service (for example unattended-upgrades) is competing",
+  "quiet_window_s": 20,
+  "quiet_wait_max_s": 5400,
+  "no_new_throttle_bits": true,
+  "vehicle_state": "Disarmed throughout; no arming command; the plant is simulated on the host; no vehicle hardware is attached to the board",
+  "os_identity_recorded_per_run": [
+   "kernel",
+   "libc",
+   "uptime_s",
+   "governor"
+  ],
+  "power_safety": "Inherited cap from the Pi designs (no condition loads all four cores; co-runner threads capped at 3); on the board it is a like-for-like construct rule, not a response to a board incident. Any throttle or frequency-cap bit ends a run's validity and stops the campaign for diagnosis.",
+  "perf_event_paranoid": "0 during the window (task041-perf 0), restored to 4 at the end of the window",
+  "power_note": "The board has no supply-voltage monitor exposed to Linux: there is no under-voltage gate (a limitation stated in rx-imx-1). Supply: the 66 W USB-C adapter (plan 41.5). The board power/stability protocol (a 30-minute all-cores-loaded soak with the thermal and frequency gates) ran after the R1 calibrations and before any pilot (plan 41.32, disclosed) and passed (run_hygiene.power_soak).",
+  "host_timing": "see host_timing_gate: the HIL plant host must not be descheduled (preflight probe before each attempt; per-run validity gate)",
+  "os_note": "Board kernel 6.6.36-lts-next PREEMPT (NXP Yocto 6.6-scarthgap), recorded per run; if the CFS-bandwidth kernel is installed, every board run of this design uses it (no mixing).",
+  "power_soak": {
+   "path": "evidence/task043/imx8mp/power_soak.json",
+   "sha256": "ffdeec5abe05c9f8274730cafb00eecfc521643d33250310f3141387ef144045",
+   "verdict": "PASS",
+   "note": "plan 41.32: run after the calibrations (disclosed), before any pilot; 30 min, 4 cores streaming, 0x0, 1.8 GHz, max 29 C"
+  }
+ },
+ "outcomes": {
+  "primary": {
+   "name": "target_actuator_interval_p99_9_ms",
+   "definition": "99.9th percentile (nearest-rank) of the inter-frame interval of consecutive HIL_ACTUATOR_CONTROLS on PX4's own clock (time_usec, 1 us resolution), computed by common_pil/metrics.py over the frozen 20-300 s window of each run",
+   "why": "RQ2 is about tail timing (P99/P99.9), not means; the target clock is free of host polling and transport jitter (host-observed arrival has ~1 ms polling resolution and 1.8 ms extra spread)."
+  },
+  "secondary_not_confirmatory": [
+   "target_actuator_interval_p99_ms",
+   "target_actuator_interval_stdev_ms",
+   "fraction of target intervals above 12 ms and above 15 ms (20 % and 50 % over the 10 ms period), recomputed from the raw log",
+   "host-observed arrival p95/p99.9 (transport-inclusive, 1 ms resolution)",
+   "PX4 per-task perf counters listed in secondary_perf_counters (mean, rms and max cycle time, restarted at the start of the window)",
+   "PX4 SYS_STATUS CPU load (informational; Linux accounting)"
+  ],
+  "descriptive_only": [
+   "max target interval and max host arrival gap (a single worst sample; heavy-tailed)"
+  ],
+  "manipulation_checks": [
+   "delivered stream bandwidth (kernel-visible bytes, not a hardware count)",
+   "co-runner CPU fraction per thread",
+   "temperature, frequency, throttling, per-CPU busy fraction, PSI, memory available"
+  ],
+  "secondary_perf_counters": {
+   "source": "PX4 `perf` counters, reset ~20 s after GO (start of the frozen window) and dumped at STOP; whole-window mean/rms/max of each task's execution time on the target, 1 us resolution",
+   "counters": {
+    "ekf2": "ekf2: EKF update",
+    "rate_control": "mc_rate_control: cycle",
+    "att_control": "mc_att_control: cycle",
+    "control_allocator": "control_allocator: cycle",
+    "sensors": "sensors",
+    "commander": "commander: cycle"
+   },
+   "fields": [
+    "avg_us",
+    "rms_us",
+    "max_us"
+   ],
+   "status": "declared secondary and exploratory: effect sizes with bootstrap CIs, no significance claim and no Holm inclusion. Motivation: these are the 'critical PX4 tasks' of RQ2 and cache pressure should appear in task execution time before it appears in the 10 ms publication interval."
+  }
+ },
+ "confirmatory_contrasts": [
+  {
+   "id": "rt_interference",
+   "a": "BWR",
+   "b": "C0R",
+   "direction": "positive",
+   "meaning": "streaming co-runner effect with PX4 on its upstream RT path (positive = interference persists)"
+  },
+  {
+   "id": "rt_interaction",
+   "a": "BWO",
+   "a_minus": "C0O",
+   "b": "BWR",
+   "b_minus": "C0R",
+   "direction": "two-sided",
+   "meaning": "(BWO - C0O) - (BWR - C0R) within block: positive = RT priority reduces the co-runner's tail cost"
+  }
+ ],
+ "mb10_secondary_contrasts": [
+  {
+   "id": "rt_effect_alone",
+   "a": "C0R",
+   "b": "C0O"
+  },
+  {
+   "id": "rt_effect_with_bw",
+   "a": "BWR",
+   "b": "BWO"
+  },
+  {
+   "id": "interference_other",
+   "a": "BWO",
+   "b": "C0O"
+  }
+ ],
+ "statistics": {
+  "unit_of_analysis": "the randomised block: each block contains every condition exactly once, so contrasts are formed within blocks (paired) and blocks are the resampling unit",
+  "pairwise_test": "two-sided exact Wilcoxon signed-rank test on the within-block differences (zeros dropped, ties by midranks, exact null distribution by dynamic programme)",
+  "effect_size": "Hodges-Lehmann estimate of the paired (within-block) differences with block-bootstrap percentile CIs (10000 resamples, seed 20260921): descriptive 95 %; labels use the familywise 97.5 % CI",
+  "sensitivity_unpaired": "the unpaired analysis of v1 (exact/asymptotic Mann-Whitney, Hodges-Lehmann shift, Cliff's delta, bootstrap over runs) is reported as a sensitivity view and never replaces the blocked result",
+  "normality": "Shapiro-Wilk is not needed for the nonparametric analysis; paired differences are plotted/reported in full",
+  "range_overlap_is_never_evidence": true,
+  "omnibus": "Friedman across the four conditions (reported, not gating)",
+  "multiplicity": "one confirmatory family of two contrasts, Holm at alpha 0.05; magnitude labels use Bonferroni 97.5 % block-bootstrap CIs (1 - 0.05/2)",
+  "smallest_effect_of_interest_ms": 0.5,
+  "sesoi_rationale": "5 % of the 10 ms actuator period (as Experiments 1 and 3)",
+  "superiority_alpha": 0.05,
+  "superiority_direction": "two-sided",
+  "bootstrap_seed": 20260921,
+  "labels": {
+   "rt_interference": {
+    "interference_persists": "Holm p < 0.05 AND 97.5 % CI lower bound >= +0.5 ms",
+    "non_zero_magnitude_unresolved": "Holm p < 0.05 and CI excludes 0 but reaches into +/-0.5 ms",
+    "not_detected": "otherwise"
+   },
+   "rt_interaction": {
+    "rt_reduces_interference": "Holm p < 0.05 AND 97.5 % CI lower bound >= +0.5 ms",
+    "rt_increases_interference": "Holm p < 0.05 AND 97.5 % CI upper bound <= -0.5 ms",
+    "non_zero_below_or_straddling_sesoi": "Holm p < 0.05 and CI excludes 0 but does not clear +/-0.5 ms",
+    "not_detected": "otherwise"
+   },
+   "joint_reading": "rt_interference 'interference_persists' means the memory interference persists with PX4 on its upstream RT path, whatever rt_interaction says; rt_interaction then says whether RT priority reduces, increases or does not detectably change it."
+  }
+ },
+ "sample_size": {
+  "fixed_blocks": 12,
+  "total_runs": 48,
+  "rule": "exactly 12 valid complete blocks; no outcome-dependent extension and no interim analysis",
+  "why_12": "plan 41.46: the design's rule max(12, power result), at most 20. Power under rx-imx-1's declared effects (rt_interference 2.47 ms, rt_interaction 1.34 ms), with common_pil/rt/power_mb10.py's full pipeline unchanged (exact signed-rank, Holm, 97.5 % CIs, labels) on the board's own C0/BW noise from mb-8i (16 blocks, deviations x 1.5; no mb-10i outcome): P(interference_persists) 1.0 and P(rt_reduces_interference) 0.81 / 0.94 / 0.985 / 0.9975 at 8 / 12 / 16 / 20 blocks. The power result is 8 (0.81 is within Monte Carlo error of 0.80); the design's floor gives 12, where both contrasts reach >= 0.94. 12 blocks are three Williams squares of four.",
+  "power_record": {
+   "path": "evidence/task043/imx8mp/power/power_mb10i_rx.json",
+   "sha256": "2ef8bd6f73f876a76e02ed9b644010c8179c724d2309516065cdbad4ee8abe65",
+   "code": "evidence/task043/imx8mp/power/power_mb10i_rx.py",
+   "code_sha256": "2e8b107dfc50a1a11861cafb21dfb3f8687a046210e0dc9436ff9abf425ca53e",
+   "source": "evidence/task043/imx8mp/r1/matrix_v8i/per_run.csv",
+   "source_sha256": "a9dba9b4509cc6a211fd425dc16dcc01ede0a5da044397828bfe8bbee9eb3fbb"
+  },
+  "superseded": "plan 41.34's figures (Pi estimates as true effects, which made rt_interference look descriptive) did not follow the declared assumed effects; they are kept as a descriptive view only"
+ },
+ "exclusions_and_attempts": {
+  "run_valid": "cw-1.5.0 manifest validates and comparison_eligibility.primary_comparative is true: the mb-8 platform rules (host-timing gate, quiet gate, no throttling, temperature <= 45 C, PX4 placement, perf window, fixed clock, mandatory PX4-core PMU probe), MB1 co-runner rules, plus the mb-10 rules: PX4 scheduling arm verified per thread (px4_scheduling), safety watchdog (safety_watchdog), network validity (network_validity) and environment identity (env_frozen)",
+  "slot_filled": "a slot is filled by exactly one valid run bound to that slot (design hash, stage, seed, block, condition and scheduled run order); at most 2 measured attempts per slot; an attempt aborted before any target interaction or measurement is recorded but does not use the budget",
+  "fail_closed": "resume refuses to continue and analysis refuses to run if any slot has more than one accepted run, an accepted run bound to a different design or schedule, an unreadable or hash-mismatched manifest, or an incomplete block",
+  "rejected_attempts": "kept, diagnosed and reported per condition; the rejection incidence by condition is analysed (Fisher exact) because differential rejection would itself bias the valid-run comparison",
+  "sensitivity_analysis": "the confirmatory contrasts are also computed on all measured runs that pass the flight gates even if a manipulation check failed (complete blocks only)"
+ },
+ "pilot_gates": {
+  "S1_starvation_test": "starve10: both RT runs valid, watchdog armed and ended px4_exited with max canary gap recorded, network gates pass; plus a separate off-matrix canary-trip test (a deliberate FIFO hog on CPU 0 under a dummy process named px4) must trip the watchdog within 320 ms",
+  "P1_lifecycle": "all 8 pilot slots valid within the attempt budget",
+  "P2_arms": "every RT run: all wq:* threads SCHED_FIFO; every OTHER run: all PX4 threads SCHED_OTHER",
+  "P3_instrument": "target timestamps monotonic; C0O between-run SD of P99.9 <= 0.5 ms",
+  "P4_platform": "every run clean; after the stage no owned process survives (px4, mb1, task043_rtwd), governor and perf_event_paranoid restored",
+  "P5_safety_network": "no watchdog stall; network gates pass in every run",
+  "consequence": "stop and report; no threshold tuned; no pilot run promoted; no PX4 outcome gates progression"
+ },
+ "sequence_integrity": {
+  "why": "PX4 v1.17 numbers MAVLink packets with a per-channel counter that is read-modified-written without atomics; the main-thread streams and the MavlinkReceiver thread (PARAM_VALUE, MISSION_CURRENT, ...) send on the same channel of the single instance, so a reordered value or a value shared by two different packets is expected without any packet loss. The frozen tracker cannot tell that from loss or duplication (no channel identity on the wire, no message identity kept). See docs/TASK-034 section 9.4.",
+  "tracker": "rt-1: reorder-tolerant, message-digest-aware, horizon 0.5 s (common_pil/seqtrack.py)",
+  "run_valid_requires": [
+   "the event log is closed (seq_close written) so no pending gap is silently dropped",
+   "zero byte-identical duplicate datagrams",
+   "zero unresolved backward sequence values (not a late arrival of a reported gap, not a shared value of a distinct message)",
+   "zero lost sequence values (a gap not filled within the 0.5 s horizon, over the whole log including the warm-up)",
+   "zero duplicate target time_usec stamps among HIL_ACTUATOR_CONTROLS frames in the window",
+   "zero late-arrival or shared-value events not explained by the documented two-sender race (at least one of the two messages must be a receiver-thread message type)",
+   "target evidence of a single MAVLink instance: exactly one `mavlink start`, `mavlink status` reporting one instance on channel 0 with Forwarding Off, UDP transport, remote port and partner IP equal to the host plant endpoint"
+  ],
+  "benign_and_only_counted": "reordered late arrivals and shared values of distinct messages that satisfy the rules above; their counts, partner types and delays are recorded",
+  "frozen_rule_sensitivity": "the count of frozen-rule anomalies in the window is recorded and never hidden",
+  "limits": "this establishes that observed sequence irregularities are consistent with the documented same-channel race and contain no lost, duplicated-datagram or unexplained event; it does not prove the race is the cause and does not identify the emitting thread",
+  "expected_endpoint": {
+   "transport": "UDP",
+   "local_port": 14561,
+   "remote_port": 14560,
+   "partner_ip": "192.168.60.1"
+  }
+ },
+ "claims_not_made": [
+  "sensor_to_actuator_latency (host-observed and target-clock actuator intervals are not sensor-to-actuator latency)",
+  "control quality or free flight (unarmed S1; RQ4 needs armed/dynamic scenarios and timing-to-error models)",
+  "security overhead (RQ3: no signing, AEAD or KEM here)",
+  "generalisation beyond these two platforms (Pi 4B and i.MX 8M Plus), their OS/kernel/governor and this PX4 workload",
+  "an MCU (STM32) result: the STM32 is not used",
+  "publication readiness",
+  "mb-8 is not pooled with mb-7, mb-6, mb-5 or mb-4",
+  "a comparison of absolute tail values with mb-5 (different kernel build and host session); only within-block contrasts inside mb-8 are made",
+  "an equal-output claim that rests on the shape of the regulator curve between reference points: only curvature-robust verdicts are stated without qualification (frontier.curvature_robustness)",
+  "selective-priority RT configurations or PREEMPT_RT kernels (the RT arm is PX4's unmodified upstream path)",
+  "no pooling with mb-5 or mb-8; no absolute comparison across designs"
+ ],
+ "schedule_method": "williams",
+ "schedule_note": "Seeded Williams design over the four conditions: blocks use the rows of a Williams square and its mirror in turn (each condition in each position equally often; first-order carry-over balanced).",
+ "host_timing_gate": {
+  "metrics_version": "host-timing-1.0.0",
+  "record": "platform.host_timing: distribution of the host plant's own HIL_SENSOR send intervals (host monotonic clock) over the frozen 20-300 s window, built from events.jsonl by common_pil/membw/host_timing.py and replayed from the hash-bound events.jsonl; never reads the target clock or a PX4 outcome",
+  "sensor_send_interval_p99_9_max_ms": 14.0,
+  "basis": "mb-5 (15 complete blocks x 11 conditions, accepted runs; evidence/task041b/host_timing_basis/mb5_host_timing_basis.json, computed before any mb-7 run): host send P99.9 over the 20-300 s window, median per condition 11.42-11.69 ms, maximum 12.92 ms (all would pass); failed mb-6 pilot: 19-27 ms (all would fail)",
+  "preflight_probe_p99_9_max_ms": 13.0,
+  "preflight_wait_max_s": 3600,
+  "preflight": "before every attempt the runner runs a 20 s 100 Hz sleep-loop probe on the host and starts the attempt only when its P99.9 <= 13.0 ms, re-probing every 60 s for at most 3600 s, after which the campaign stops without starting the attempt (no target interaction, so no attempt is used). Every probe is logged in host_probe_<stage>.jsonl. The probe is diagnostic: it never decides run validity",
+  "coupling": "The send loop (common_pil/session.py run) is driven by an absolute 100 Hz schedule but polls and parses PX4 traffic between ticks, so receive processing could in principle delay a send (review of fbf596f, blocking finding 1). Empirical bound from mb-5: host send P99.9 does not depend on condition (Friedman over 11 conditions p = 0.84) while the outcome does (p = 2.6e-15); paired BW-C0 within block: host +0.06 ms median (range -0.32 to +1.38) versus outcome +5.36 ms. The positive within-block rank correlation (0.39) reflects host stalls delaying PX4's frames (host -> outcome), which is what the gate removes. The limit (14.0 ms) is 2.5 ms above the typical value and above every mb-5 run, so only gross host stalls trigger it. Safeguards in mb-7: analysis.host_timing_diagnostic (Friedman of host P99.9 across conditions over matrix7, reported) and the rejection incidence by condition (Fisher exact, as for every rejection reason)",
+  "pilot_max_host_rejections": 1
+ },
+ "pre_freeze_evidence": {
+  "construct_diagnostic": {
+   "file": "evidence/task043/imx8mp/r2/construct_diag_20261219T100522Z.json",
+   "sha256": "9d3dc1caa693a01c289d4a13c61bdc8824535dc0aafd46746f15dea9eabe6549",
+   "script": "common_pil/rt/construct_diag.py",
+   "script_sha256": "9d63f9c023b9132c17c9be6b04d750bfcb9b75b97f3327b7506aeb810f5bd140",
+   "result": "RT arm: wq:* threads SCHED_FIFO 99 (hpwork 98, wkr_hrt 99, commander 90, logger/log_writer_file 74, navigator 55, dataman 40, lpwork 1; px4 main SCHED_OTHER), as on the Pi; OTHER arm: all 16 threads SCHED_OTHER; watchdog ended px4_exited in both; eth1 IRQ on CPU 0"
+  },
+  "trip_test": {
+   "file": "evidence/task043/imx8mp/r2/trip_test_20261218T080325Z.json",
+   "sha256": "b7b16ce8749c38569b4b7ef3c34f7bf9f49543f329c881f6441babfa3186c234",
+   "result": "passed (starvation_test.trip_ok): stall on CPU 0 at a 0.300232 s canary gap, complete stop-verify-demote-kill (watchdog exit 3), dummy gone"
+  },
+  "source_sha256": {
+   "common_pil/rt/task043_rtwd.c": "caa1b93d0a07b21c829f80deac118ba2f90771d1658282c35702d242597b2729",
+   "common_pil/rt/pi_rt.py": "89e6428363fffc56524b9396dae13b8991e8945cc8ec6ec89ac1954e7396613c",
+   "common_pil/rt/rt_evidence.py": "4037c9ef26c9b975af70900c91382ea90ad6105df1c8ec77c6e249743b24bb06",
+   "common_pil/rt/trip_px4.c": "cbb5116e5dc2883965f3d38e765dd8a83b64f64a4b0cc0d7cdf895a78ecf604a",
+   "common_pil/rt/trip_driver.py": "8eecfc13f84b60749da701b8abf2d796d26ad428bb6acd33a537dabd7d9fb57c",
+   "common_pil/rt/starvation_test.py": "dc18cc9fc6c351b5b5626613e1febdb682224384c91a0c41a133ce8bb76b462e",
+   "common_pil/pi_runtime.py": "2b39989626629d0c9dd75b8f8d908942164eb99474646cb9b58f09d51cd71d4b",
+   "common_pil/rt/construct_diag.py": "9d63f9c023b9132c17c9be6b04d750bfcb9b75b97f3327b7506aeb810f5bd140",
+   "common_pil/platform/imx_task043_bootimage.sh": "169830ea615b7f207b04e01844d5d556d813bbe929df6885579bba5ba93bc8e0",
+   "common_pil/membw_matrix_runner.py": "143198d57acfbd1efaaebef7bb5f1a2782e1398deadb73f81ba93d563bcd8128"
+  },
+  "starvation_stage": "starve10i (gate S1) runs after the freeze and before the pilot, through the normal runner (as on the Pi)",
+  "bootimage_helper": {
+   "source": "common_pil/platform/imx_task043_bootimage.sh",
+   "sha256": "169830ea615b7f207b04e01844d5d556d813bbe929df6885579bba5ba93bc8e0",
+   "deployed": "/usr/local/sbin/task043-bootimage, byte-identical (checked 2026-12-19); pi_rt refuses a helper with another hash (IMX_BOOTIMAGE_HELPER_SHA256); installed by imx_mirror_setup.sh, sudoers task041-helpers"
+  }
+ },
+ "target": "imx8mp",
+ "replicates": {
+  "design": "mb-10",
+  "sha256_of_replicated_file": "7f0eff0cebf2aab9003d0e9a812cf2a05f4789fb90f921e1f094dccc55e04b40"
+ },
+ "draft_open_items": [],
+ "link_interface": "eth1",
+ "amendment": {
+  "id": "mb-10i-a1",
+  "plan": "41.56-41.58",
+  "what": "network_validity.transport_stall (classification, per-attempt host capture)"
+ }
+}

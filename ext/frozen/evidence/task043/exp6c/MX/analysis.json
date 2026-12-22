@@ -1,0 +1,206 @@
+{
+ "attempts": {
+  "attempts_total": 98,
+  "by_status": {
+   "ABORTED": 0,
+   "ACCEPTED": 98,
+   "INVALID": 0,
+   "STOPPED": 0
+  },
+  "slots": 98
+ },
+ "block_ratios_p80_over_p20x4": {
+  "1": 0.9960200685805751,
+  "2": 0.9960556122182973,
+  "3": 0.9960442587232923,
+  "4": 0.9958863590021211,
+  "5": 0.9959976032116182,
+  "6": 0.9960217187474142,
+  "7": 0.9959711288681046,
+  "8": 0.9959725217394012,
+  "9": 0.995877070288896,
+  "10": 0.995713699556159,
+  "11": 0.9959948984263871,
+  "12": 0.9959983192653143,
+  "13": 0.9961141634029352,
+  "14": 0.9960248051073854
+ },
+ "blocks": 14,
+ "calibration": {
+  "mismatch_ms_per_s": 0.8736,
+  "sha256": "826914e10cb5cadf44fd17834722077dcb224c8242acb0204d07e1fc57d2ed9e"
+ },
+ "confirmatory_p80_vs_p20x4": {
+  "branch": "finite",
+  "ci95": [
+   0.48768405935167347,
+   0.5725488854060187
+  ],
+  "hl_log_ratio": 0.5317775014708694,
+  "hl_ratio": 1.7019548487850111,
+  "label": "long_commanded_pauses_worse",
+  "mismatch": {
+   "bound_ms_per_s": 0.8736,
+   "ladder_slope_per_ms": 0.027485751911828272,
+   "required_fragmented_effect_log": 0.02401155287017318
+  },
+  "paired_log_ratios": [
+   0.48536623084194164,
+   0.3609097094795693,
+   0.4944905833633676,
+   0.5396758996381706,
+   0.5937487812957263,
+   0.5121590297859127,
+   0.5808420975474144,
+   0.46320908891743423,
+   0.6054218711738667,
+   0.6694158506174168,
+   0.5258449978533364,
+   0.6244584619444093,
+   0.5038689265150217,
+   0.45813313176787207
+  ],
+  "signed_rank": {
+   "method": "exact signed-rank permutation (dynamic programme, ties by midranks)",
+   "n_dropped_zero": 0,
+   "n_nonzero": 14,
+   "p": 0.0001220703125,
+   "w_plus": 105.0
+  }
+ },
+ "controller": {
+  "id": "mx3-1/c2",
+  "sha256": "d1cf3b1153782b02bfbc5fec940b4b43dc821b961579e3911d6303eb260eda80"
+ },
+ "design_sha256": "8a344d834f9b6b61a6025130536bab707534a6a6b7603df9e01c7add2e3ec093",
+ "design_version": "mx3-1",
+ "ladder_page": {
+  "L": 1253.0,
+  "blocks": 14,
+  "method": "exact (per-block permutation convolution)",
+  "one_sided_alpha": 0.05,
+  "p": 2.5224994787136775e-23,
+  "role": "reported, not confirmatory"
+ },
+ "manipulation_descriptive": {
+  "C0": {
+   "actuator_p99_9_ms_median": 11.1535,
+   "missed_period_rate_median": 0.00019496977968414895,
+   "tracking_failures": 0
+  },
+  "P20X4": {
+   "actuator_p99_9_ms_median": 31.368,
+   "missed_period_rate_median": 0.04119086631310003,
+   "tracking_failures": 0
+  },
+  "P40": {
+   "actuator_p99_9_ms_median": 50.605999999999995,
+   "missed_period_rate_median": 0.010253317249698432,
+   "tracking_failures": 0
+  },
+  "P50": {
+   "actuator_p99_9_ms_median": 60.519999999999996,
+   "missed_period_rate_median": 0.010354278860124771,
+   "tracking_failures": 0
+  },
+  "P60": {
+   "actuator_p99_9_ms_median": 70.519,
+   "missed_period_rate_median": 0.010469057463104111,
+   "tracking_failures": 0
+  },
+  "P70": {
+   "actuator_p99_9_ms_median": 80.55199999999999,
+   "missed_period_rate_median": 0.010563380734867716,
+   "tracking_failures": 0
+  },
+  "P80": {
+   "actuator_p99_9_ms_median": 90.6925,
+   "missed_period_rate_median": 0.0106828655215752,
+   "tracking_failures": 0
+  }
+ },
+ "onset_descriptive": {
+  "below": "P60",
+  "onset": "P70",
+  "per_dose": {
+   "P40": {
+    "estimable": true,
+    "hl_log_ratio": 0.0107490055841854,
+    "hl_ratio": 1.0108069836941733,
+    "lower_bound_97_5_log": -0.00047301580243486185
+   },
+   "P50": {
+    "estimable": true,
+    "hl_log_ratio": 0.012831323915298787,
+    "hl_ratio": 1.012913998582056,
+    "lower_bound_97_5_log": 0.00452483724568703
+   },
+   "P60": {
+    "estimable": true,
+    "hl_log_ratio": 0.07155642990806033,
+    "hl_ratio": 1.0741787648000118,
+    "lower_bound_97_5_log": 0.056304083494336216
+   },
+   "P70": {
+    "estimable": true,
+    "hl_log_ratio": 0.24469928361092597,
+    "hl_ratio": 1.2772371692990545,
+    "lower_bound_97_5_log": 0.21404258001625015
+   },
+   "P80": {
+    "estimable": true,
+    "hl_log_ratio": 0.5195568027292087,
+    "hl_ratio": 1.6812823448058911,
+    "lower_bound_97_5_log": 0.4794066682985314
+   }
+  },
+  "statement": "onset between P60 and P70"
+ },
+ "records_sha256": "89fc7326c99243e5a6fbe21ffc03d1fc4cb59275c636708b1e1955850bc39033",
+ "stop_rule_sensitivity": {
+  "clean_blocks": [],
+  "confirmatory_on_clean_blocks": {
+   "estimable": false,
+   "reason": "0 clean blocks (< 6) or no passing calibration"
+  },
+  "per_condition": {
+   "P20X4": {
+    "dose_all_T_median_ms_per_s": 79.22571388073266,
+    "dose_median_ms_per_s": 80.43669434904587,
+    "pulses_with_d": 56,
+    "runs_with_d": 14
+   },
+   "P40": {
+    "dose_all_T_median_ms_per_s": 39.71169239201117,
+    "dose_median_ms_per_s": 40.11185231938725,
+    "pulses_with_d": 10,
+    "runs_with_d": 7
+   },
+   "P50": {
+    "dose_all_T_median_ms_per_s": 50.11069700238295,
+    "dose_median_ms_per_s": 50.11198583501847,
+    "pulses_with_d": 9,
+    "runs_with_d": 6
+   },
+   "P60": {
+    "dose_all_T_median_ms_per_s": 58.90976654860424,
+    "dose_median_ms_per_s": 60.113877593961945,
+    "pulses_with_d": 16,
+    "runs_with_d": 10
+   },
+   "P70": {
+    "dose_all_T_median_ms_per_s": 69.4121138198534,
+    "dose_median_ms_per_s": 70.11353089910699,
+    "pulses_with_d": 11,
+    "runs_with_d": 7
+   },
+   "P80": {
+    "dose_all_T_median_ms_per_s": 78.54417771758402,
+    "dose_median_ms_per_s": 80.11474068916868,
+    "pulses_with_d": 13,
+    "runs_with_d": 9
+   }
+  },
+  "role": "sensitivity, descriptive (plan 42)"
+ }
+}

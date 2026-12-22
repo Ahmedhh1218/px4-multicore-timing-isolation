@@ -1,0 +1,80 @@
+{
+ "attempts": {
+  "attempts_total": 24,
+  "by_status": {
+   "ABORTED": 0,
+   "ACCEPTED": 24,
+   "INVALID": 0,
+   "STOPPED": 0
+  },
+  "slots": 24
+ },
+ "blocks": 12,
+ "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+ "design_sha256": "e2b6269a100c33d40ee201fd65dc548d84efc6a52c6e1a0d1da58beb89e94ddf",
+ "design_version": "mx5-1",
+ "finite_blocks": 12,
+ "label": "consistent_reduction_descriptive",
+ "mann_whitney_descriptive": {
+  "method": "exact permutation (rank-sum dynamic programme, ties handled)",
+  "n1": 6,
+  "n2": 6,
+  "p": 0.004329004329004329,
+  "u": 1.0
+ },
+ "nav_guard": {
+  "sha256": "428a5588e47613ed5d0575d6a6357ad7718867904e609142b303dacc83ea6a13",
+  "version": "g2"
+ },
+ "per_session": {
+  "1": {
+   "boot_state": "off",
+   "bw_minus_c0_ms": [
+    8.005,
+    7.445,
+    3.402000000000001
+   ],
+   "c0_tail_median_ms": 11.233,
+   "median_ms": 7.445
+  },
+  "2": {
+   "boot_state": "on",
+   "bw_minus_c0_ms": [
+    2.3759999999999994,
+    3.6189999999999998,
+    -1.391
+   ],
+   "c0_tail_median_ms": 11.465,
+   "median_ms": 2.3759999999999994
+  },
+  "3": {
+   "boot_state": "on",
+   "bw_minus_c0_ms": [
+    0.5199999999999996,
+    2.960000000000001,
+    2.7279999999999998
+   ],
+   "c0_tail_median_ms": 10.917,
+   "median_ms": 2.7279999999999998
+  },
+  "4": {
+   "boot_state": "off",
+   "bw_minus_c0_ms": [
+    7.9250000000000025,
+    6.726000000000001,
+    8.440000000000001
+   ],
+   "c0_tail_median_ms": 11.887,
+   "median_ms": 7.9250000000000025
+  }
+ },
+ "plant_floor": {
+  "sha256": "f23a4bfc71579b2921b130c7bce2aeffcfd23e8bab0abdfda4263d61e305f3bf",
+  "version": "f2"
+ },
+ "records_sha256": "b05fda5c22dd6ddbd129dc531ed27a248139c0dea3a4502ce94daa4c7230dc38",
+ "role": "secondary, descriptive (plan 48.6, review r1): two boots per state; the sessions are the units, so block-level statistics pseudo-replicate them and carry no inference",
+ "session_consistent": true,
+ "shift_on_minus_off_ms": -5.057,
+ "stage": "IS"
+}

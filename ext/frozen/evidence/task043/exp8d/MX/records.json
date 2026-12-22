@@ -1,0 +1,1026 @@
+[
+ {
+  "actuator_p99_9_ms": 71.446,
+  "block": 1,
+  "condition": "P60",
+  "missed_period_rate": 0.010440122824974411,
+  "rmse_m": 0.816846786667665,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 72.086,
+  "block": 1,
+  "condition": "BWP60",
+  "missed_period_rate": 0.01129131595154999,
+  "rmse_m": 0.7777359293872949,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 20.226,
+  "block": 1,
+  "condition": "BW",
+  "missed_period_rate": 0.0019508388607101053,
+  "rmse_m": 0.7467824373148533,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 11.516,
+  "block": 1,
+  "condition": "C0",
+  "missed_period_rate": 0.0001949317738791423,
+  "rmse_m": 0.7590283166841524,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 71.121,
+  "block": 2,
+  "condition": "BWP60",
+  "missed_period_rate": 0.011309891013777504,
+  "rmse_m": 0.741017399922265,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 11.343,
+  "block": 2,
+  "condition": "C0",
+  "missed_period_rate": 0.0001949317738791423,
+  "rmse_m": 0.7263951840752428,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 70.131,
+  "block": 2,
+  "condition": "P60",
+  "missed_period_rate": 0.010653554599467322,
+  "rmse_m": 0.7500540104753196,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 14.163,
+  "block": 2,
+  "condition": "BW",
+  "missed_period_rate": 0.0007798791187365958,
+  "rmse_m": 0.7352717806567477,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 11.529,
+  "block": 3,
+  "condition": "C0",
+  "missed_period_rate": 0.0001949317738791423,
+  "rmse_m": 0.7384339054314483,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 17.559,
+  "block": 3,
+  "condition": "BW",
+  "missed_period_rate": 0.0015606710885680843,
+  "rmse_m": 0.7616918568193598,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 70.914,
+  "block": 3,
+  "condition": "BWP60",
+  "missed_period_rate": 0.012110016420361249,
+  "rmse_m": 0.7749802690250852,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 71.083,
+  "block": 3,
+  "condition": "P60",
+  "missed_period_rate": 0.010442260442260442,
+  "rmse_m": 0.7554991692548411,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 18.039,
+  "block": 4,
+  "condition": "BW",
+  "missed_period_rate": 0.0015600624024961,
+  "rmse_m": 0.7435137985574825,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 70.59,
+  "block": 4,
+  "condition": "P60",
+  "missed_period_rate": 0.010858430649457079,
+  "rmse_m": 0.7930488269558716,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 11.617,
+  "block": 4,
+  "condition": "C0",
+  "missed_period_rate": 0.0001949317738791423,
+  "rmse_m": 0.7513940259388779,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 72.506,
+  "block": 4,
+  "condition": "BWP60",
+  "missed_period_rate": 0.01212245736593384,
+  "rmse_m": 0.7791583987979754,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 70.445,
+  "block": 5,
+  "condition": "P60",
+  "missed_period_rate": 0.010431581100429535,
+  "rmse_m": 0.791645490633823,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 71.816,
+  "block": 5,
+  "condition": "BWP60",
+  "missed_period_rate": 0.011692307692307693,
+  "rmse_m": 0.8365806363217669,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 15.644,
+  "block": 5,
+  "condition": "BW",
+  "missed_period_rate": 0.001755754974639095,
+  "rmse_m": 0.7494209620351763,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 11.719,
+  "block": 5,
+  "condition": "C0",
+  "missed_period_rate": 0.0003898635477582846,
+  "rmse_m": 0.7470326664473467,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 72.152,
+  "block": 6,
+  "condition": "BWP60",
+  "missed_period_rate": 0.011498973305954825,
+  "rmse_m": 0.8335632951120506,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 11.827,
+  "block": 6,
+  "condition": "C0",
+  "missed_period_rate": 0.0001949317738791423,
+  "rmse_m": 0.741729469182553,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 70.756,
+  "block": 6,
+  "condition": "P60",
+  "missed_period_rate": 0.010433715220949264,
+  "rmse_m": 0.7533417298355052,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 15.319,
+  "block": 6,
+  "condition": "BW",
+  "missed_period_rate": 0.001170046801872075,
+  "rmse_m": 0.6920700920899353,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 11.572,
+  "block": 7,
+  "condition": "C0",
+  "missed_period_rate": 0.0001949317738791423,
+  "rmse_m": 0.7550964557992625,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 18.19,
+  "block": 7,
+  "condition": "BW",
+  "missed_period_rate": 0.0019508388607101053,
+  "rmse_m": 0.7518173329915585,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 71.699,
+  "block": 7,
+  "condition": "BWP60",
+  "missed_period_rate": 0.010874025441116127,
+  "rmse_m": 0.7643080718833133,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 70.617,
+  "block": 7,
+  "condition": "P60",
+  "missed_period_rate": 0.010655737704918032,
+  "rmse_m": 0.7671708293893812,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 18.021,
+  "block": 8,
+  "condition": "BW",
+  "missed_period_rate": 0.0015606710885680843,
+  "rmse_m": 0.7362142499762973,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 70.749,
+  "block": 8,
+  "condition": "P60",
+  "missed_period_rate": 0.010427315477407483,
+  "rmse_m": 0.7734533639386214,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 11.847,
+  "block": 8,
+  "condition": "C0",
+  "missed_period_rate": 0.0001949317738791423,
+  "rmse_m": 0.774117589946498,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 71.082,
+  "block": 8,
+  "condition": "BWP60",
+  "missed_period_rate": 0.010856206472757066,
+  "rmse_m": 0.8067104689707075,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 69.904,
+  "block": 9,
+  "condition": "P60",
+  "missed_period_rate": 0.010437986082685223,
+  "rmse_m": 0.8199669369110528,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 71.773,
+  "block": 9,
+  "condition": "BWP60",
+  "missed_period_rate": 0.011288998357963875,
+  "rmse_m": 0.7770237899413448,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 16.307,
+  "block": 9,
+  "condition": "BW",
+  "missed_period_rate": 0.0015600624024961,
+  "rmse_m": 0.7479251355577211,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 11.414,
+  "block": 9,
+  "condition": "C0",
+  "missed_period_rate": 0.0001949317738791423,
+  "rmse_m": 0.7607342367107831,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 72.42,
+  "block": 10,
+  "condition": "BWP60",
+  "missed_period_rate": 0.011887681902029105,
+  "rmse_m": 0.8163232425844602,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 11.412,
+  "block": 10,
+  "condition": "C0",
+  "missed_period_rate": 0.0001949317738791423,
+  "rmse_m": 0.7524664553669277,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 71.398,
+  "block": 10,
+  "condition": "P60",
+  "missed_period_rate": 0.010433715220949264,
+  "rmse_m": 0.8070684041191057,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 20.043,
+  "block": 10,
+  "condition": "BW",
+  "missed_period_rate": 0.001755754974639095,
+  "rmse_m": 0.7622047259498775,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 11.683,
+  "block": 11,
+  "condition": "C0",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.7511696023655114,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 14.965,
+  "block": 11,
+  "condition": "BW",
+  "missed_period_rate": 0.0009750390015600624,
+  "rmse_m": 0.7604585402074676,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 71.548,
+  "block": 11,
+  "condition": "BWP60",
+  "missed_period_rate": 0.012097600984211606,
+  "rmse_m": 0.7979777133828384,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 70.748,
+  "block": 11,
+  "condition": "P60",
+  "missed_period_rate": 0.010440122824974411,
+  "rmse_m": 0.807610055130007,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 20.479,
+  "block": 12,
+  "condition": "BW",
+  "missed_period_rate": 0.0017560975609756098,
+  "rmse_m": 0.760161835660742,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 70.912,
+  "block": 12,
+  "condition": "P60",
+  "missed_period_rate": 0.010444398935080893,
+  "rmse_m": 0.7792649536602642,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 11.956,
+  "block": 12,
+  "condition": "C0",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.7537730241478098,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 72.524,
+  "block": 12,
+  "condition": "BWP60",
+  "missed_period_rate": 0.011892556899733443,
+  "rmse_m": 0.8107458103334125,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 70.596,
+  "block": 13,
+  "condition": "P60",
+  "missed_period_rate": 0.010429447852760737,
+  "rmse_m": 0.7973878899349487,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 71.827,
+  "block": 13,
+  "condition": "BWP60",
+  "missed_period_rate": 0.011699507389162561,
+  "rmse_m": 0.7887160355638319,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 16.558,
+  "block": 13,
+  "condition": "BW",
+  "missed_period_rate": 0.0015603666861712503,
+  "rmse_m": 0.7948657424376744,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 11.951,
+  "block": 13,
+  "condition": "C0",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.7388016297733345,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 72.17,
+  "block": 14,
+  "condition": "BWP60",
+  "missed_period_rate": 0.011501334976381188,
+  "rmse_m": 0.8353274876902206,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 11.641,
+  "block": 14,
+  "condition": "C0",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.7222115805346081,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 70.739,
+  "block": 14,
+  "condition": "P60",
+  "missed_period_rate": 0.010647010647010647,
+  "rmse_m": 0.8077371964446521,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 15.136,
+  "block": 14,
+  "condition": "BW",
+  "missed_period_rate": 0.0011698186781048938,
+  "rmse_m": 0.7678850743685014,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 11.793,
+  "block": 15,
+  "condition": "C0",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.7565132102732149,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 17.162,
+  "block": 15,
+  "condition": "BW",
+  "missed_period_rate": 0.001365320850399844,
+  "rmse_m": 0.7443444305833591,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 71.723,
+  "block": 15,
+  "condition": "BWP60",
+  "missed_period_rate": 0.011704312114989733,
+  "rmse_m": 0.8055189947971249,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 70.21,
+  "block": 15,
+  "condition": "P60",
+  "missed_period_rate": 0.010420923579893748,
+  "rmse_m": 0.7882359987606045,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 13.385,
+  "block": 16,
+  "condition": "BW",
+  "missed_period_rate": 0.0005846813486649776,
+  "rmse_m": 0.7599155422707671,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 70.795,
+  "block": 16,
+  "condition": "P60",
+  "missed_period_rate": 0.010435850214855739,
+  "rmse_m": 0.8110052486675078,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 11.735,
+  "block": 16,
+  "condition": "C0",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.764002599245957,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 72.507,
+  "block": 16,
+  "condition": "BWP60",
+  "missed_period_rate": 0.011697106505232917,
+  "rmse_m": 0.8164327652611691,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 70.923,
+  "block": 17,
+  "condition": "P60",
+  "missed_period_rate": 0.010429447852760737,
+  "rmse_m": 0.8185184870187459,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 70.615,
+  "block": 17,
+  "condition": "BWP60",
+  "missed_period_rate": 0.0116827218692355,
+  "rmse_m": 0.8148130464568373,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 14.234,
+  "block": 17,
+  "condition": "BW",
+  "missed_period_rate": 0.0007798791187365958,
+  "rmse_m": 0.7466067101358617,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 11.814,
+  "block": 17,
+  "condition": "C0",
+  "missed_period_rate": 0.0003897116134060795,
+  "rmse_m": 0.7388539666818059,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 72.049,
+  "block": 18,
+  "condition": "BWP60",
+  "missed_period_rate": 0.011099691675231244,
+  "rmse_m": 0.7981327925592998,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 11.554,
+  "block": 18,
+  "condition": "C0",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.7622930689677023,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 70.92,
+  "block": 18,
+  "condition": "P60",
+  "missed_period_rate": 0.010433715220949264,
+  "rmse_m": 0.7711851357204171,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 20.609,
+  "block": 18,
+  "condition": "BW",
+  "missed_period_rate": 0.0017560975609756098,
+  "rmse_m": 0.7456417032602514,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 11.766,
+  "block": 19,
+  "condition": "C0",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.7604393800272964,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 15.42,
+  "block": 19,
+  "condition": "BW",
+  "missed_period_rate": 0.0011698186781048938,
+  "rmse_m": 0.7546767770821727,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 72.105,
+  "block": 19,
+  "condition": "BWP60",
+  "missed_period_rate": 0.013138985834530896,
+  "rmse_m": 0.8147961065196874,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 71.127,
+  "block": 19,
+  "condition": "P60",
+  "missed_period_rate": 0.010435850214855739,
+  "rmse_m": 0.7709547398630869,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 16.799,
+  "block": 20,
+  "condition": "BW",
+  "missed_period_rate": 0.0019504583577140628,
+  "rmse_m": 0.7860953954708095,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 70.629,
+  "block": 20,
+  "condition": "P60",
+  "missed_period_rate": 0.010651372388365424,
+  "rmse_m": 0.7985514697312227,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 11.865,
+  "block": 20,
+  "condition": "C0",
+  "missed_period_rate": 0.00019485580670303975,
+  "rmse_m": 0.7732143529164056,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 72.497,
+  "block": 20,
+  "condition": "BWP60",
+  "missed_period_rate": 0.010876256925918325,
+  "rmse_m": 0.8176738399487617,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 70.864,
+  "block": 21,
+  "condition": "P60",
+  "missed_period_rate": 0.010440122824974411,
+  "rmse_m": 0.800813421830937,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 72.0,
+  "block": 21,
+  "condition": "BWP60",
+  "missed_period_rate": 0.01209016393442623,
+  "rmse_m": 0.830414443420055,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 16.867,
+  "block": 21,
+  "condition": "BW",
+  "missed_period_rate": 0.0017547280171573405,
+  "rmse_m": 0.6673991966631919,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.444,
+  "block": 21,
+  "condition": "C0",
+  "missed_period_rate": 0.00019485580670303975,
+  "rmse_m": 0.7458090195786332,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 70.979,
+  "block": 22,
+  "condition": "BWP60",
+  "missed_period_rate": 0.011473058799426348,
+  "rmse_m": 0.7966353485048496,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 11.868,
+  "block": 22,
+  "condition": "C0",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.7465469780285388,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 70.719,
+  "block": 22,
+  "condition": "P60",
+  "missed_period_rate": 0.010429447852760737,
+  "rmse_m": 0.8206260499002873,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 16.672,
+  "block": 22,
+  "condition": "BW",
+  "missed_period_rate": 0.001365320850399844,
+  "rmse_m": 0.7788998086081675,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 11.713,
+  "block": 23,
+  "condition": "C0",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.7547543672062249,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 14.225,
+  "block": 23,
+  "condition": "BW",
+  "missed_period_rate": 0.0007797270955165692,
+  "rmse_m": 0.7553475159293839,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 72.394,
+  "block": 23,
+  "condition": "BWP60",
+  "missed_period_rate": 0.011503697617091208,
+  "rmse_m": 0.7846178843972945,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 70.389,
+  "block": 23,
+  "condition": "P60",
+  "missed_period_rate": 0.010655737704918032,
+  "rmse_m": 0.7740268608052452,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 15.567,
+  "block": 24,
+  "condition": "BW",
+  "missed_period_rate": 0.0013647884577890426,
+  "rmse_m": 0.7400184480004824,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 71.145,
+  "block": 24,
+  "condition": "P60",
+  "missed_period_rate": 0.010435850214855739,
+  "rmse_m": 0.7741819375336939,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 11.865,
+  "block": 24,
+  "condition": "C0",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.773267702185223,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 71.203,
+  "block": 24,
+  "condition": "BWP60",
+  "missed_period_rate": 0.011063306699446834,
+  "rmse_m": 0.8045455792420461,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 71.199,
+  "block": 25,
+  "condition": "P60",
+  "missed_period_rate": 0.010435850214855739,
+  "rmse_m": 0.7902953811269239,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 71.162,
+  "block": 25,
+  "condition": "BWP60",
+  "missed_period_rate": 0.011074651353568499,
+  "rmse_m": 0.8425111532174353,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 20.103,
+  "block": 25,
+  "condition": "BW",
+  "missed_period_rate": 0.00195160031225605,
+  "rmse_m": 0.7269329531847151,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 11.787,
+  "block": 25,
+  "condition": "C0",
+  "missed_period_rate": 0.0001949317738791423,
+  "rmse_m": 0.7715518402030502,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 72.18,
+  "block": 26,
+  "condition": "BWP60",
+  "missed_period_rate": 0.011475409836065573,
+  "rmse_m": 0.7816491848087979,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 11.657,
+  "block": 26,
+  "condition": "C0",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.742256424361097,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 70.791,
+  "block": 26,
+  "condition": "P60",
+  "missed_period_rate": 0.010433715220949264,
+  "rmse_m": 0.8446072095470422,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 16.265,
+  "block": 26,
+  "condition": "BW",
+  "missed_period_rate": 0.0017550702028081124,
+  "rmse_m": 0.7771144980690373,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 11.815,
+  "block": 27,
+  "condition": "C0",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.7792628216854124,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 15.507,
+  "block": 27,
+  "condition": "BW",
+  "missed_period_rate": 0.001170046801872075,
+  "rmse_m": 0.7705388042796334,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 72.961,
+  "block": 27,
+  "condition": "BWP60",
+  "missed_period_rate": 0.012114989733059548,
+  "rmse_m": 0.8525981779733849,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 69.478,
+  "block": 27,
+  "condition": "P60",
+  "missed_period_rate": 0.010642652476463364,
+  "rmse_m": 0.7962537178110434,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 20.052,
+  "block": 28,
+  "condition": "BW",
+  "missed_period_rate": 0.002145922746781116,
+  "rmse_m": 0.7706526594575133,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 70.832,
+  "block": 28,
+  "condition": "P60",
+  "missed_period_rate": 0.010435850214855739,
+  "rmse_m": 0.8459649128797738,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 11.865,
+  "block": 28,
+  "condition": "C0",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.7931100128566251,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 70.849,
+  "block": 28,
+  "condition": "BWP60",
+  "missed_period_rate": 0.011477761836441894,
+  "rmse_m": 0.8250640366054951,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 70.227,
+  "block": 29,
+  "condition": "P60",
+  "missed_period_rate": 0.010649191071062871,
+  "rmse_m": 0.8430924751165378,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 71.818,
+  "block": 29,
+  "condition": "BWP60",
+  "missed_period_rate": 0.012343139271754783,
+  "rmse_m": 0.786559061628549,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 15.671,
+  "block": 29,
+  "condition": "BW",
+  "missed_period_rate": 0.0013650546021840874,
+  "rmse_m": 0.7271423674205102,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 11.69,
+  "block": 29,
+  "condition": "C0",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.74789694229317,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 72.327,
+  "block": 30,
+  "condition": "BWP60",
+  "missed_period_rate": 0.013136288998357963,
+  "rmse_m": 0.8254973674579419,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.134,
+  "block": 30,
+  "condition": "C0",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.7512517081801936,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 70.632,
+  "block": 30,
+  "condition": "P60",
+  "missed_period_rate": 0.010433715220949264,
+  "rmse_m": 0.7778509547457343,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 18.602,
+  "block": 30,
+  "condition": "BW",
+  "missed_period_rate": 0.0015603666861712503,
+  "rmse_m": 0.7218205091880221,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 11.914,
+  "block": 31,
+  "condition": "C0",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.7520760033806076,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 16.973,
+  "block": 31,
+  "condition": "BW",
+  "missed_period_rate": 0.0013655872024970737,
+  "rmse_m": 0.7509846875138392,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 71.545,
+  "block": 31,
+  "condition": "BWP60",
+  "missed_period_rate": 0.012704918032786885,
+  "rmse_m": 0.8269183636927666,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 70.671,
+  "block": 31,
+  "condition": "P60",
+  "missed_period_rate": 0.010647010647010647,
+  "rmse_m": 0.8523279983930196,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 17.688,
+  "block": 32,
+  "condition": "BW",
+  "missed_period_rate": 0.0017554125219426564,
+  "rmse_m": 0.7186090467262682,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 70.601,
+  "block": 32,
+  "condition": "P60",
+  "missed_period_rate": 0.010440122824974411,
+  "rmse_m": 0.7663773713715556,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 11.851,
+  "block": 32,
+  "condition": "C0",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.7892627831323978,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 71.776,
+  "block": 32,
+  "condition": "BWP60",
+  "missed_period_rate": 0.011270491803278689,
+  "rmse_m": 0.8124677429494678,
+  "tracking": "COMPLETE"
+ }
+]

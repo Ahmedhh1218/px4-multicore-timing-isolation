@@ -1,0 +1,1639 @@
+{
+  "accepted_runs": 200,
+  "analysis": {
+    "analysis_unit": "randomised block (paired within block)",
+    "blocks": 20,
+    "co_runner_costs_medians": {
+      "BW": {
+        "fps_fraction": null,
+        "quota_cores_used": null,
+        "quota_throttled_period_fraction": null,
+        "reg_stopped_fraction": null,
+        "reg_true_GBps": null,
+        "stream_GBps": 2.764847747657143
+      },
+      "BWQ1": {
+        "fps_fraction": null,
+        "quota_cores_used": 0.6798401571973947,
+        "quota_throttled_period_fraction": 0.9996518262267606,
+        "reg_stopped_fraction": null,
+        "reg_true_GBps": null,
+        "stream_GBps": 1.2648972288
+      },
+      "BWQ2": {
+        "fps_fraction": null,
+        "quota_cores_used": 0.9797299020176006,
+        "quota_throttled_period_fraction": 0.9993352586560615,
+        "reg_stopped_fraction": null,
+        "reg_true_GBps": null,
+        "stream_GBps": 2.150397191314286
+      },
+      "BWRH": {
+        "fps_fraction": null,
+        "quota_cores_used": null,
+        "quota_throttled_period_fraction": null,
+        "reg_stopped_fraction": 0.21295069803820726,
+        "reg_true_GBps": 1.4845311108111099,
+        "stream_GBps": 1.9151866148571428
+      },
+      "BWRL": {
+        "fps_fraction": null,
+        "quota_cores_used": null,
+        "quota_throttled_period_fraction": null,
+        "reg_stopped_fraction": 0.5142597044989446,
+        "reg_true_GBps": 0.8885268654245193,
+        "stream_GBps": 1.1449551140571428
+      },
+      "BWRM": {
+        "fps_fraction": null,
+        "quota_cores_used": null,
+        "quota_throttled_period_fraction": null,
+        "reg_stopped_fraction": 0.40323096511058965,
+        "reg_true_GBps": 1.115871511083968,
+        "stream_GBps": 1.4217567085714284
+      },
+      "BWRX": {
+        "fps_fraction": null,
+        "quota_cores_used": null,
+        "quota_throttled_period_fraction": null,
+        "reg_stopped_fraction": 0.0,
+        "reg_true_GBps": 1.7404731072896689,
+        "stream_GBps": 2.4178065408
+      },
+      "C0": {
+        "fps_fraction": null,
+        "quota_cores_used": null,
+        "quota_throttled_period_fraction": null,
+        "reg_stopped_fraction": null,
+        "reg_true_GBps": null,
+        "stream_GBps": null
+      },
+      "VIDQ": {
+        "fps_fraction": 0.7786754520729848,
+        "quota_cores_used": 1.077074757707431,
+        "quota_throttled_period_fraction": 0.9693827900174192,
+        "reg_stopped_fraction": null,
+        "reg_true_GBps": null,
+        "stream_GBps": null
+      },
+      "VIDR": {
+        "fps_fraction": 0.7931060548417674,
+        "quota_cores_used": null,
+        "quota_throttled_period_fraction": null,
+        "reg_stopped_fraction": 0.2956736934774767,
+        "reg_true_GBps": 0.7425772271472397,
+        "stream_GBps": null
+      }
+    },
+    "contrasts": {
+      "quota_vs_cap_q1": {
+        "blocks": 20,
+        "ci_beyond_sesoi": false,
+        "ci_excludes_zero": true,
+        "ci_half_width": 0.03968089660091145,
+        "fraction_blocks_positive": 1.0,
+        "hl_ci95": [
+          0.2881580117780409,
+          0.3675198049798638
+        ],
+        "hl_ci_familywise_99_17": [
+          0.2742528537617546,
+          0.3812891156278324
+        ],
+        "hodges_lehmann_paired": 0.33166503914516277,
+        "holm_adjusted_p": 5.7220458984375e-06,
+        "magnitude_interval": "familywise 99.17% CI",
+        "meaning": "quota level 1 minus the regulator curve at the same delivered stream throughput (within block); positive = the bandwidth cap protects the tail better",
+        "median_paired_difference": 0.316303925940125,
+        "meets_evidence_rule": false,
+        "paired_differences": [
+          0.27098245614035044,
+          0.41961155378486126,
+          0.27854916241806116,
+          0.2799299043437351,
+          0.1402710951526025,
+          0.4398357638058812,
+          0.11862691035134709,
+          0.2952038461538464,
+          0.3758085646075795,
+          0.30949752581098444,
+          0.32168598396427583,
+          0.3109218679159742,
+          0.30533356741573137,
+          0.3520564061240936,
+          0.3841859152037781,
+          0.3600768344218217,
+          0.39590867370353244,
+          0.244070328755722,
+          0.4025013968338431,
+          0.5300540325784677
+        ],
+        "signed_rank": {
+          "method": "exact signed-rank permutation (dynamic programme, ties by midranks)",
+          "n_dropped_zero": 0,
+          "n_nonzero": 20,
+          "p": 1.9073486328125e-06,
+          "w_plus": 210.0
+        },
+        "verdict": "non-zero shift detected, smaller than the SESOI (familywise 99.17% CI within +/-SESOI)"
+      },
+      "quota_vs_cap_q2": {
+        "blocks": 20,
+        "ci_beyond_sesoi": false,
+        "ci_excludes_zero": true,
+        "ci_half_width": 0.14143531331259784,
+        "fraction_blocks_positive": 0.1,
+        "hl_ci95": [
+          -0.5163224398413875,
+          -0.2334518132161918
+        ],
+        "hl_ci_familywise_99_17": [
+          -0.5631718494087843,
+          -0.20246042860168353
+        ],
+        "hodges_lehmann_paired": -0.3717167496281477,
+        "holm_adjusted_p": 1.9073486328125e-05,
+        "magnitude_interval": "familywise 99.17% CI",
+        "meaning": "quota level 2 minus the regulator curve at the same delivered stream throughput",
+        "median_paired_difference": -0.3253367899299162,
+        "meets_evidence_rule": false,
+        "paired_differences": [
+          -0.265091215383352,
+          -0.33370721805546033,
+          -0.45108952055934814,
+          -0.09326547213951564,
+          -0.8448141391106052,
+          -0.29024824071827204,
+          0.01965849607000969,
+          -0.1471653607574268,
+          -0.503921462158532,
+          -0.709146996426977,
+          -0.5864944086750246,
+          -0.7699327751528617,
+          -0.9158707719695762,
+          -0.3169663618043721,
+          -0.1585011784511785,
+          -0.5435083703450623,
+          -0.11204194576315274,
+          -0.15537700271136323,
+          -0.579176248269988,
+          0.07660474391267869
+        ],
+        "signed_rank": {
+          "method": "exact signed-rank permutation (dynamic programme, ties by midranks)",
+          "n_dropped_zero": 0,
+          "n_nonzero": 20,
+          "p": 9.5367431640625e-06,
+          "w_plus": 3.0
+        },
+        "verdict": "non-zero shift detected; a magnitude of at least the SESOI is not established (familywise 99.17% CI reaches into +/-SESOI)"
+      },
+      "quota_vs_cap_vid": {
+        "blocks": 20,
+        "ci_beyond_sesoi": false,
+        "ci_excludes_zero": false,
+        "ci_half_width": 0.07075000000000009,
+        "fraction_blocks_positive": 0.5,
+        "hl_ci95": [
+          -0.07850000000000001,
+          0.06300000000000017
+        ],
+        "hl_ci_familywise_99_17": [
+          -0.10175000000000016,
+          0.1695000000000002
+        ],
+        "hodges_lehmann_paired": -0.01750000000000007,
+        "holm_adjusted_p": 0.6476554870605469,
+        "magnitude_interval": "familywise 99.17% CI",
+        "meaning": "CPU quota minus bandwidth cap at matched video frame rate",
+        "median_paired_difference": -0.018500000000000405,
+        "meets_evidence_rule": false,
+        "paired_differences": [
+          1.013,
+          -0.049999999999998934,
+          0.0009999999999994458,
+          0.06999999999999851,
+          0.20800000000000018,
+          0.0259999999999998,
+          -0.15399999999999991,
+          -0.16800000000000104,
+          -0.08399999999999963,
+          -0.038000000000000256,
+          -0.22600000000000087,
+          -0.17999999999999972,
+          0.5190000000000001,
+          -0.06400000000000006,
+          0.007999999999999119,
+          0.057000000000000384,
+          0.06700000000000017,
+          0.022999999999999687,
+          -0.16300000000000026,
+          -0.08999999999999986
+        ],
+        "signed_rank": {
+          "method": "exact signed-rank permutation (dynamic programme, ties by midranks)",
+          "n_dropped_zero": 0,
+          "n_nonzero": 20,
+          "p": 0.6476554870605469,
+          "w_plus": 92.0
+        },
+        "verdict": "no effect larger than SESOI detected (familywise 99.17% CI within +/-SESOI; a CI bound, not an equivalence test)"
+      }
+    },
+    "curvature_robustness": {
+      "quota_vs_cap_q1": {
+        "available": true,
+        "endpoint_equivalence_ci_level": 0.9916666666666667,
+        "extrapolated_blocks": [],
+        "robust_if": {
+          "cap_better": false,
+          "equivalent": true,
+          "non_zero_shift_below_sesoi": true,
+          "quota_better": false
+        },
+        "vs_local_lower_point": {
+          "equivalence_ci": [
+            0.2756656249999995,
+            0.40742187499999877
+          ],
+          "familywise_ci": [
+            0.2756656249999995,
+            0.40742187499999877
+          ],
+          "hodges_lehmann_paired": 0.34450000000000003
+        },
+        "vs_local_upper_point": {
+          "equivalence_ci": [
+            0.23150000000000048,
+            0.3470000000000004
+          ],
+          "familywise_ci": [
+            0.23150000000000048,
+            0.3470000000000004
+          ],
+          "hodges_lehmann_paired": 0.2999999999999998
+        }
+      },
+      "quota_vs_cap_q2": {
+        "available": true,
+        "endpoint_equivalence_ci_level": 0.9916666666666667,
+        "extrapolated_blocks": [],
+        "robust_if": {
+          "cap_better": false,
+          "equivalent": false,
+          "non_zero_shift_below_sesoi": false,
+          "quota_better": false
+        },
+        "vs_local_lower_point": {
+          "equivalence_ci": [
+            -0.11549999999999905,
+            0.13108437499999936
+          ],
+          "familywise_ci": [
+            -0.11549999999999905,
+            0.13108437499999936
+          ],
+          "hodges_lehmann_paired": 0.035250000000000004
+        },
+        "vs_local_upper_point": {
+          "equivalence_ci": [
+            -1.0444999999999993,
+            -0.4673281249999999
+          ],
+          "familywise_ci": [
+            -1.0444999999999993,
+            -0.4673281249999999
+          ],
+          "hodges_lehmann_paired": -0.7154999999999996
+        }
+      }
+    },
+    "descriptives": {
+      "BW": {
+        "max": 18.421,
+        "median": 15.9445,
+        "min": 14.466,
+        "sd": 1.1341661021950977
+      },
+      "BWQ1": {
+        "max": 12.368,
+        "median": 12.189,
+        "min": 11.964,
+        "sd": 0.10015434141994622
+      },
+      "BWQ2": {
+        "max": 12.362,
+        "median": 12.147,
+        "min": 12.019,
+        "sd": 0.09785886722590274
+      },
+      "BWRH": {
+        "max": 12.606,
+        "median": 12.094000000000001,
+        "min": 11.975,
+        "sd": 0.18690749189456216
+      },
+      "BWRL": {
+        "max": 11.95,
+        "median": 11.8385,
+        "min": 11.666,
+        "sd": 0.06698593725158788
+      },
+      "BWRM": {
+        "max": 11.945,
+        "median": 11.861,
+        "min": 11.705,
+        "sd": 0.06470619835273254
+      },
+      "BWRX": {
+        "max": 13.887,
+        "median": 12.866,
+        "min": 12.076,
+        "sd": 0.46758342627419525
+      },
+      "C0": {
+        "max": 11.927,
+        "median": 11.712499999999999,
+        "min": 11.501,
+        "sd": 0.11484726699770478
+      },
+      "VIDQ": {
+        "max": 12.889,
+        "median": 11.831,
+        "min": 11.671,
+        "sd": 0.2761561105034994
+      },
+      "VIDR": {
+        "max": 12.054,
+        "median": 11.879000000000001,
+        "min": 11.688,
+        "sd": 0.08595714966742067
+      }
+    },
+    "design": "mb-8",
+    "design_sha256": "e5044267f6b3ab12534c6b8fa62e45e257f9ff340693215d826fbdd4da17993d",
+    "equivalence": {
+      "quota_vs_cap_q1": {
+        "blocks": 20,
+        "ci_half_width": 0.03968089660091145,
+        "equivalence_ci": [
+          0.27766722124920784,
+          0.3758085646075795
+        ],
+        "equivalence_ci_level": 0.9833333333333333,
+        "equivalence_margin_ms": 0.5,
+        "equivalence_supported": true,
+        "fraction_blocks_positive": 1.0,
+        "hl_ci95": [
+          0.2881580117780409,
+          0.3675198049798638
+        ],
+        "hodges_lehmann_paired": 0.33166503914516277,
+        "meaning": "quota level 1 minus the regulator curve at the same delivered stream throughput (within block); positive = the bandwidth cap protects the tail better (equivalence within +/-0.5 ms)",
+        "median_paired_difference": 0.316303925940125,
+        "paired_differences": [
+          0.27098245614035044,
+          0.41961155378486126,
+          0.27854916241806116,
+          0.2799299043437351,
+          0.1402710951526025,
+          0.4398357638058812,
+          0.11862691035134709,
+          0.2952038461538464,
+          0.3758085646075795,
+          0.30949752581098444,
+          0.32168598396427583,
+          0.3109218679159742,
+          0.30533356741573137,
+          0.3520564061240936,
+          0.3841859152037781,
+          0.3600768344218217,
+          0.39590867370353244,
+          0.244070328755722,
+          0.4025013968338431,
+          0.5300540325784677
+        ],
+        "signed_rank": {
+          "method": "exact signed-rank permutation (dynamic programme, ties by midranks)",
+          "n_dropped_zero": 0,
+          "n_nonzero": 20,
+          "p": 1.9073486328125e-06,
+          "w_plus": 210.0
+        },
+        "verdict": "equivalent within +/-0.5 ms (the 98.3% CI lies inside the margin)"
+      },
+      "quota_vs_cap_q2": {
+        "blocks": 20,
+        "ci_half_width": 0.14143531331259784,
+        "equivalence_ci": [
+          -0.5435083703450623,
+          -0.21348634509748798
+        ],
+        "equivalence_ci_level": 0.9833333333333333,
+        "equivalence_margin_ms": 0.5,
+        "equivalence_supported": false,
+        "fraction_blocks_positive": 0.1,
+        "hl_ci95": [
+          -0.5163224398413875,
+          -0.2334518132161918
+        ],
+        "hodges_lehmann_paired": -0.3717167496281477,
+        "meaning": "quota level 2 minus the regulator curve at the same delivered stream throughput (equivalence within +/-0.5 ms)",
+        "median_paired_difference": -0.3253367899299162,
+        "paired_differences": [
+          -0.265091215383352,
+          -0.33370721805546033,
+          -0.45108952055934814,
+          -0.09326547213951564,
+          -0.8448141391106052,
+          -0.29024824071827204,
+          0.01965849607000969,
+          -0.1471653607574268,
+          -0.503921462158532,
+          -0.709146996426977,
+          -0.5864944086750246,
+          -0.7699327751528617,
+          -0.9158707719695762,
+          -0.3169663618043721,
+          -0.1585011784511785,
+          -0.5435083703450623,
+          -0.11204194576315274,
+          -0.15537700271136323,
+          -0.579176248269988,
+          0.07660474391267869
+        ],
+        "signed_rank": {
+          "method": "exact signed-rank permutation (dynamic programme, ties by midranks)",
+          "n_dropped_zero": 0,
+          "n_nonzero": 20,
+          "p": 9.5367431640625e-06,
+          "w_plus": 3.0
+        },
+        "verdict": "equivalence within +/-0.5 ms not shown"
+      },
+      "quota_vs_cap_vid": {
+        "blocks": 20,
+        "ci_half_width": 0.07075000000000009,
+        "equivalence_ci": [
+          -0.08999999999999986,
+          0.11974999999999936
+        ],
+        "equivalence_ci_level": 0.9833333333333333,
+        "equivalence_margin_ms": 0.5,
+        "equivalence_supported": true,
+        "fraction_blocks_positive": 0.5,
+        "hl_ci95": [
+          -0.07850000000000001,
+          0.06300000000000017
+        ],
+        "hodges_lehmann_paired": -0.01750000000000007,
+        "meaning": "CPU quota minus bandwidth cap at matched video frame rate (equivalence within +/-0.5 ms)",
+        "median_paired_difference": -0.018500000000000405,
+        "paired_differences": [
+          1.013,
+          -0.049999999999998934,
+          0.0009999999999994458,
+          0.06999999999999851,
+          0.20800000000000018,
+          0.0259999999999998,
+          -0.15399999999999991,
+          -0.16800000000000104,
+          -0.08399999999999963,
+          -0.038000000000000256,
+          -0.22600000000000087,
+          -0.17999999999999972,
+          0.5190000000000001,
+          -0.06400000000000006,
+          0.007999999999999119,
+          0.057000000000000384,
+          0.06700000000000017,
+          0.022999999999999687,
+          -0.16300000000000026,
+          -0.08999999999999986
+        ],
+        "signed_rank": {
+          "method": "exact signed-rank permutation (dynamic programme, ties by midranks)",
+          "n_dropped_zero": 0,
+          "n_nonzero": 20,
+          "p": 0.6476554870605469,
+          "w_plus": 92.0
+        },
+        "verdict": "equivalent within +/-0.5 ms (the 98.3% CI lies inside the margin)"
+      }
+    },
+    "exploratory_perf_counter_effect_sizes": {
+      "counters": {
+        "perf_att_control_avg_us": {
+          "medians": {
+            "BW": 30.810000000000002,
+            "BWQ1": 15.120000000000001,
+            "BWQ2": 20.08,
+            "BWRH": 16.55,
+            "BWRL": 11.545,
+            "BWRM": 12.745000000000001,
+            "BWRX": 24.665,
+            "C0": 3.13,
+            "VIDQ": 10.03,
+            "VIDR": 10.385
+          },
+          "quota_vs_cap_q1": {
+            "hl_ci95": [
+              2.8660125883869956,
+              3.0552457216231206
+            ],
+            "hodges_lehmann_paired_us": 2.959697714834152
+          },
+          "quota_vs_cap_q2": {
+            "hl_ci95": [
+              -0.9558098020940105,
+              0.030183331485607923
+            ],
+            "hodges_lehmann_paired_us": -0.4625560406188818
+          },
+          "quota_vs_cap_vid": {
+            "hl_ci95": [
+              -0.4350000000000005,
+              -0.21993749999999865
+            ],
+            "hodges_lehmann_paired_us": -0.3250000000000006
+          }
+        },
+        "perf_att_control_rms_us": {
+          "medians": {
+            "BW": 13.535499999999999,
+            "BWQ1": 11.9085,
+            "BWQ2": 12.3645,
+            "BWRH": 11.9255,
+            "BWRL": 8.991,
+            "BWRM": 10.259,
+            "BWRX": 13.2305,
+            "C0": 2.034,
+            "VIDQ": 5.333,
+            "VIDR": 5.1035
+          },
+          "quota_vs_cap_q1": {
+            "hl_ci95": [
+              2.0624677945792502,
+              2.6883024623251233
+            ],
+            "hodges_lehmann_paired_us": 2.405904856849009
+          },
+          "quota_vs_cap_q2": {
+            "hl_ci95": [
+              -0.6436971769581868,
+              0.25738823959899065
+            ],
+            "hodges_lehmann_paired_us": -0.09345071042740383
+          },
+          "quota_vs_cap_vid": {
+            "hl_ci95": [
+              -0.10899999999999999,
+              0.48632500000000095
+            ],
+            "hodges_lehmann_paired_us": 0.16749999999999976
+          }
+        },
+        "perf_commander_avg_us": {
+          "medians": {
+            "BW": 141.235,
+            "BWQ1": 60.295,
+            "BWQ2": 83.46000000000001,
+            "BWRH": 89.74000000000001,
+            "BWRL": 61.41,
+            "BWRM": 69.9,
+            "BWRX": 116.2,
+            "C0": 13.04,
+            "VIDQ": 44.165,
+            "VIDR": 46.83
+          },
+          "quota_vs_cap_q1": {
+            "hl_ci95": [
+              -5.057876882518732,
+              -4.294605244256121
+            ],
+            "hodges_lehmann_paired_us": -4.651288403132909
+          },
+          "quota_vs_cap_q2": {
+            "hl_ci95": [
+              -20.703406454150443,
+              -17.742140032170617
+            ],
+            "hodges_lehmann_paired_us": -19.508180705912743
+          },
+          "quota_vs_cap_vid": {
+            "hl_ci95": [
+              -2.7250000000000014,
+              -2.325000000000003
+            ],
+            "hodges_lehmann_paired_us": -2.522500000000001
+          }
+        },
+        "perf_commander_rms_us": {
+          "medians": {
+            "BW": 66.8895,
+            "BWQ1": 57.473,
+            "BWQ2": 64.5,
+            "BWRH": 63.238,
+            "BWRL": 51.1045,
+            "BWRM": 57.9825,
+            "BWRX": 72.02000000000001,
+            "C0": 12.095500000000001,
+            "VIDQ": 26.942999999999998,
+            "VIDR": 25.566
+          },
+          "quota_vs_cap_q1": {
+            "hl_ci95": [
+              2.412116290617142,
+              3.466762534501118
+            ],
+            "hodges_lehmann_paired_us": 2.9548772835601422
+          },
+          "quota_vs_cap_q2": {
+            "hl_ci95": [
+              -5.436808638257194,
+              -2.4010472962746707
+            ],
+            "hodges_lehmann_paired_us": -3.570460174140523
+          },
+          "quota_vs_cap_vid": {
+            "hl_ci95": [
+              1.0097500000000004,
+              1.9122500000000002
+            ],
+            "hodges_lehmann_paired_us": 1.3847500000000013
+          }
+        },
+        "perf_control_allocator_avg_us": {
+          "medians": {
+            "BW": 43.58,
+            "BWQ1": 23.0,
+            "BWQ2": 30.33,
+            "BWRH": 23.38,
+            "BWRL": 17.15,
+            "BWRM": 18.525,
+            "BWRX": 35.685,
+            "C0": 5.145,
+            "VIDQ": 14.765,
+            "VIDR": 15.07
+          },
+          "quota_vs_cap_q1": {
+            "hl_ci95": [
+              4.816955076865858,
+              5.3125334918068825
+            ],
+            "hodges_lehmann_paired_us": 5.085110537230791
+          },
+          "quota_vs_cap_q2": {
+            "hl_ci95": [
+              0.2261277558610324,
+              1.4711480299886008
+            ],
+            "hodges_lehmann_paired_us": 0.8291945581153586
+          },
+          "quota_vs_cap_vid": {
+            "hl_ci95": [
+              -0.4249999999999998,
+              -0.13999999999999968
+            ],
+            "hodges_lehmann_paired_us": -0.28000000000000025
+          }
+        },
+        "perf_control_allocator_rms_us": {
+          "medians": {
+            "BW": 45.1975,
+            "BWQ1": 26.639499999999998,
+            "BWQ2": 31.838500000000003,
+            "BWRH": 26.6765,
+            "BWRL": 15.378,
+            "BWRM": 19.2345,
+            "BWRX": 34.2365,
+            "C0": 3.6185,
+            "VIDQ": 9.447,
+            "VIDR": 8.7155
+          },
+          "quota_vs_cap_q1": {
+            "hl_ci95": [
+              8.051721552037398,
+              9.757220343846935
+            ],
+            "hodges_lehmann_paired_us": 8.954189577430455
+          },
+          "quota_vs_cap_q2": {
+            "hl_ci95": [
+              -0.9194736004810462,
+              2.683976081316153
+            ],
+            "hodges_lehmann_paired_us": 1.1074379208259844
+          },
+          "quota_vs_cap_vid": {
+            "hl_ci95": [
+              0.29800000000000004,
+              1.284737500000001
+            ],
+            "hodges_lehmann_paired_us": 0.7835000000000005
+          }
+        },
+        "perf_ekf2_avg_us": {
+          "medians": {
+            "BW": 266.69,
+            "BWQ1": 146.095,
+            "BWQ2": 185.975,
+            "BWRH": 150.475,
+            "BWRL": 114.6,
+            "BWRM": 123.62,
+            "BWRX": 218.32999999999998,
+            "C0": 59.879999999999995,
+            "VIDQ": 104.195,
+            "VIDR": 106.36
+          },
+          "quota_vs_cap_q1": {
+            "hl_ci95": [
+              25.467972014623115,
+              27.593419526173747
+            ],
+            "hodges_lehmann_paired_us": 26.58407823570731
+          },
+          "quota_vs_cap_q2": {
+            "hl_ci95": [
+              -2.3590292553549546,
+              4.944667865002273
+            ],
+            "hodges_lehmann_paired_us": 0.7503218094504405
+          },
+          "quota_vs_cap_vid": {
+            "hl_ci95": [
+              -2.5800000000000054,
+              -0.954937499999998
+            ],
+            "hodges_lehmann_paired_us": -1.5425000000000004
+          }
+        },
+        "perf_ekf2_rms_us": {
+          "medians": {
+            "BW": 64.8255,
+            "BWQ1": 89.42150000000001,
+            "BWQ2": 90.1615,
+            "BWRH": 85.7775,
+            "BWRL": 65.45400000000001,
+            "BWRM": 74.424,
+            "BWRX": 85.416,
+            "C0": 20.4805,
+            "VIDQ": 35.105000000000004,
+            "VIDR": 33.0565
+          },
+          "quota_vs_cap_q1": {
+            "hl_ci95": [
+              18.60168046795327,
+              19.863598640383763
+            ],
+            "hodges_lehmann_paired_us": 19.390696261324397
+          },
+          "quota_vs_cap_q2": {
+            "hl_ci95": [
+              2.999616872344957,
+              5.38060352401173
+            ],
+            "hodges_lehmann_paired_us": 3.9537924038751058
+          },
+          "quota_vs_cap_vid": {
+            "hl_ci95": [
+              1.3439125000000014,
+              2.421368749999999
+            ],
+            "hodges_lehmann_paired_us": 1.9080000000000013
+          }
+        },
+        "perf_rate_control_avg_us": {
+          "medians": {
+            "BW": 22.535,
+            "BWQ1": 12.055,
+            "BWQ2": 15.555,
+            "BWRH": 12.04,
+            "BWRL": 9.120000000000001,
+            "BWRM": 9.76,
+            "BWRX": 18.435000000000002,
+            "C0": 3.3049999999999997,
+            "VIDQ": 8.085,
+            "VIDR": 8.21
+          },
+          "quota_vs_cap_q1": {
+            "hl_ci95": [
+              2.4757394789632627,
+              2.6854310038146574
+            ],
+            "hodges_lehmann_paired_us": 2.5778918756433353
+          },
+          "quota_vs_cap_q2": {
+            "hl_ci95": [
+              -0.0031156040673598895,
+              0.589496845228652
+            ],
+            "hodges_lehmann_paired_us": 0.2940375620821465
+          },
+          "quota_vs_cap_vid": {
+            "hl_ci95": [
+              -0.2250000000000001,
+              -0.08250000000000024
+            ],
+            "hodges_lehmann_paired_us": -0.1575000000000002
+          }
+        },
+        "perf_rate_control_rms_us": {
+          "medians": {
+            "BW": 10.464,
+            "BWQ1": 8.828,
+            "BWQ2": 9.2895,
+            "BWRH": 8.7995,
+            "BWRL": 6.4765,
+            "BWRM": 7.2095,
+            "BWRX": 10.2895,
+            "C0": 1.1800000000000002,
+            "VIDQ": 4.0555,
+            "VIDR": 3.7720000000000002
+          },
+          "quota_vs_cap_q1": {
+            "hl_ci95": [
+              1.8187324121682076,
+              2.17082291720566
+            ],
+            "hodges_lehmann_paired_us": 2.001846515344988
+          },
+          "quota_vs_cap_q2": {
+            "hl_ci95": [
+              -1.298695748729993,
+              0.34164144923217543
+            ],
+            "hodges_lehmann_paired_us": -0.2857667162972066
+          },
+          "quota_vs_cap_vid": {
+            "hl_ci95": [
+              0.125,
+              0.7453812500000006
+            ],
+            "hodges_lehmann_paired_us": 0.32725000000000015
+          }
+        },
+        "perf_sensors_avg_us": {
+          "medians": {
+            "BW": 35.0,
+            "BWQ1": 16.655,
+            "BWQ2": 22.43,
+            "BWRH": 22.155,
+            "BWRL": 14.03,
+            "BWRM": 16.46,
+            "BWRX": 28.78,
+            "C0": 3.54,
+            "VIDQ": 10.465,
+            "VIDR": 11.13
+          },
+          "quota_vs_cap_q1": {
+            "hl_ci95": [
+              1.0110855805283667,
+              1.673617337696884
+            ],
+            "hodges_lehmann_paired_us": 1.3242169945124136
+          },
+          "quota_vs_cap_q2": {
+            "hl_ci95": [
+              -3.6997057984670363,
+              -2.17638231426241
+            ],
+            "hodges_lehmann_paired_us": -2.9018974793593877
+          },
+          "quota_vs_cap_vid": {
+            "hl_ci95": [
+              -0.6701249999999996,
+              -0.29999999999999893
+            ],
+            "hodges_lehmann_paired_us": -0.5049999999999994
+          }
+        },
+        "perf_sensors_rms_us": {
+          "medians": {
+            "BW": 41.2905,
+            "BWQ1": 26.930999999999997,
+            "BWQ2": 31.4045,
+            "BWRH": 35.866,
+            "BWRL": 21.903,
+            "BWRM": 28.322,
+            "BWRX": 34.76,
+            "C0": 4.2175,
+            "VIDQ": 12.794,
+            "VIDR": 11.89
+          },
+          "quota_vs_cap_q1": {
+            "hl_ci95": [
+              0.4839511307051629,
+              2.3085095061940892
+            ],
+            "hodges_lehmann_paired_us": 1.4261187184238917
+          },
+          "quota_vs_cap_q2": {
+            "hl_ci95": [
+              -4.998014416733555,
+              -1.4993309735250977
+            ],
+            "hodges_lehmann_paired_us": -3.5071688535104455
+          },
+          "quota_vs_cap_vid": {
+            "hl_ci95": [
+              -0.19600000000000062,
+              1.74348125
+            ],
+            "hodges_lehmann_paired_us": 0.7515000000000005
+          }
+        }
+      },
+      "status": "exploratory, no p-values, not in the Holm family"
+    },
+    "fixed_design_note": "fixed 20 blocks analysed once; no outcome-dependent extension and no interim analysis",
+    "friedman": {
+      "blocks": 20,
+      "conditions": 10,
+      "df": 9,
+      "p": 4.422971823780916e-29,
+      "q": 156.26826311003336
+    },
+    "frontier_descriptive": {
+      "nearest_reference_sensitivity": {
+        "BWQ1": {
+          "blocks": 20,
+          "hl_ci95": [
+            0.2869999999999999,
+            0.37650000000000006
+          ],
+          "hodges_lehmann_paired": 0.3360000000000003
+        },
+        "BWQ2": {
+          "blocks": 20,
+          "hl_ci95": [
+            -0.6709999999999994,
+            -0.019750000000000156
+          ],
+          "hodges_lehmann_paired": -0.34299999999999997
+        }
+      },
+      "points": {
+        "BWQ1": {
+          "p99_9_median_ms": 12.189,
+          "throughput_median": 1.2648972288
+        },
+        "BWQ2": {
+          "p99_9_median_ms": 12.147,
+          "throughput_median": 2.150397191314286
+        },
+        "BWRH": {
+          "p99_9_median_ms": 12.094000000000001,
+          "throughput_median": 1.9151866148571428
+        },
+        "BWRL": {
+          "p99_9_median_ms": 11.8385,
+          "throughput_median": 1.1449551140571428
+        },
+        "BWRM": {
+          "p99_9_median_ms": 11.861,
+          "throughput_median": 1.4217567085714284
+        },
+        "BWRX": {
+          "p99_9_median_ms": 12.866,
+          "throughput_median": 2.4178065408
+        }
+      },
+      "status": "descriptive, no inference"
+    },
+    "frontier_equal_output": {
+      "quota_vs_cap_q1": {
+        "equal_output": true,
+        "extrapolated_blocks": [],
+        "interior": true,
+        "max_extrapolated_blocks": 2,
+        "quota_level": "BWQ1",
+        "reference_medians_GBps": {
+          "BWRH": 1.9151866148571428,
+          "BWRL": 1.1449551140571428,
+          "BWRM": 1.4217567085714284,
+          "BWRX": 2.4178065408
+        },
+        "segment": [
+          "BWRL",
+          "BWRM"
+        ],
+        "t_star_GBps": 1.2648972288,
+        "weight": 0.433314392401981
+      },
+      "quota_vs_cap_q2": {
+        "equal_output": true,
+        "extrapolated_blocks": [],
+        "interior": true,
+        "max_extrapolated_blocks": 2,
+        "quota_level": "BWQ2",
+        "reference_medians_GBps": {
+          "BWRH": 1.9151866148571428,
+          "BWRL": 1.1449551140571428,
+          "BWRM": 1.4217567085714284,
+          "BWRX": 2.4178065408
+        },
+        "segment": [
+          "BWRH",
+          "BWRX"
+        ],
+        "t_star_GBps": 2.150397191314286,
+        "weight": 0.46796906433010044
+      }
+    },
+    "frontier_throughput_sensitivity": {
+      "quota_vs_cap_q1": {
+        "spearman_throughput_deviation_vs_paired_difference": -0.13383458646616542,
+        "status": "descriptive, no inference"
+      },
+      "quota_vs_cap_q2": {
+        "spearman_throughput_deviation_vs_paired_difference": -0.16541353383458643,
+        "status": "descriptive, no inference"
+      }
+    },
+    "host_timing_diagnostic": {
+      "friedman_across_conditions": {
+        "blocks": 20,
+        "conditions": 10,
+        "df": 9,
+        "p": 0.41444301608234146,
+        "q": 9.25090909090909
+      },
+      "host_send_p99_9_ms_median_by_condition": {
+        "BW": 10.991481496603228,
+        "BWQ1": 10.991654999088496,
+        "BWQ2": 10.974759003147483,
+        "BWRH": 11.02784300019266,
+        "BWRL": 11.003971492755227,
+        "BWRM": 10.987327004841063,
+        "BWRX": 11.0011129945633,
+        "C0": 11.001550999935716,
+        "VIDQ": 11.020912999811117,
+        "VIDR": 11.016388998541515
+      },
+      "rule": "descriptive; a Friedman p < 0.05 is reported as possible condition dependence of host timing and the rejection incidence by condition is then examined (exclusions_and_attempts.rejected_attempts)"
+    },
+    "matching_gate": {
+      "block_min_fraction": 0.8666666666666667,
+      "block_range": [
+        0.8,
+        1.2
+      ],
+      "pairs": {
+        "VIDQ/VIDR": {
+          "blocks_within_block_range": 20,
+          "matched": true,
+          "measure": "co_fps_fraction",
+          "median_ratio": 0.9821296413114142,
+          "per_block_ratios": [
+            0.9844345738329565,
+            0.9772348124873035,
+            0.9727079063618445,
+            0.9819518321371716,
+            0.9764095183085245,
+            0.9657500400466187,
+            0.9965243739896809,
+            0.9928068352385331,
+            0.993231067689184,
+            0.9948489790074664,
+            0.966912854070207,
+            0.9788445172254772,
+            0.9670820192889409,
+            1.005685501948218,
+            1.0458950502203415,
+            0.9949250328330383,
+            0.9823074504856568,
+            0.972736189405517,
+            0.9876789534333755,
+            0.97765450356252
+          ]
+        }
+      },
+      "range": [
+        0.9,
+        1.1
+      ]
+    },
+    "mechanism_px4_pmu_exploratory": {
+      "px4_bus_access_per_s": {
+        "medians": {
+          "BW": 8184505.197132616,
+          "BWQ1": 5376683.582437276,
+          "BWQ2": 6796249.449820789,
+          "BWRH": 6809170.320788531,
+          "BWRL": 5646818.064516129,
+          "BWRM": 6091760.991039426,
+          "BWRX": 7826258.781362007,
+          "C0": 545839.8835125449,
+          "VIDQ": 6579804.512544803,
+          "VIDR": 6739632.826164874
+        }
+      },
+      "px4_cycles_per_s": {
+        "medians": {
+          "BW": 1010707735.1218638,
+          "BWQ1": 510300474.97311825,
+          "BWQ2": 683015076.4874551,
+          "BWRH": 624254405.0519713,
+          "BWRL": 428091857.57526886,
+          "BWRM": 496687396.18817204,
+          "BWRX": 828400281.842294,
+          "C0": 191374815.0017921,
+          "VIDQ": 350981952.0430108,
+          "VIDR": 354934200.0519713
+        }
+      },
+      "px4_l2d_cache_refill_per_s": {
+        "medians": {
+          "BW": 2012118.6254480286,
+          "BWQ1": 1316344.5250896057,
+          "BWQ2": 1668199.8225806453,
+          "BWRH": 1643723.3315412188,
+          "BWRL": 1355864.32437276,
+          "BWRM": 1466376.8709677418,
+          "BWRX": 1898908.9390681004,
+          "C0": 116463.00537634408,
+          "VIDQ": 1358008.0949820788,
+          "VIDR": 1393445.08781362
+        }
+      },
+      "px4_mem_access_per_s": {
+        "medians": {
+          "BW": 64971222.38888889,
+          "BWQ1": 67216434.13978495,
+          "BWQ2": 67057901.16666667,
+          "BWRH": 69383941.36738351,
+          "BWRL": 70815829.09139785,
+          "BWRM": 70623027.94802868,
+          "BWRX": 68323424.73655915,
+          "C0": 72472901.38351254,
+          "VIDQ": 72597424.20609319,
+          "VIDR": 74132256.59856631
+        }
+      }
+    },
+    "primary_outcome": "target_actuator_interval_p99_9_ms",
+    "quota_vs_cap_verdicts": {
+      "quota_vs_cap_q1": {
+        "curvature_robust": true,
+        "reported_as": "equivalent",
+        "throughput_matched": true,
+        "verdict": "equivalent"
+      },
+      "quota_vs_cap_q2": {
+        "curvature_robust": null,
+        "reported_as": "non_zero_shift_magnitude_unresolved",
+        "throughput_matched": true,
+        "verdict": "non_zero_shift_magnitude_unresolved"
+      },
+      "quota_vs_cap_vid": {
+        "reported_as": "equivalent",
+        "throughput_matched": true,
+        "verdict": "equivalent"
+      }
+    },
+    "runs": 200,
+    "secondary_contrasts_descriptive": {
+      "memory_effect_unregulated": {
+        "fraction_blocks_positive": 1.0,
+        "hl_ci95": [
+          3.827499999999999,
+          4.88
+        ],
+        "hodges_lehmann_paired": 4.345000000000001,
+        "median_paired_difference": 4.334
+      },
+      "recovery_bwq1": {
+        "fraction_blocks_positive": 1.0,
+        "hl_ci95": [
+          3.3607499999999995,
+          4.4365
+        ],
+        "hodges_lehmann_paired": 3.8967499999999995,
+        "median_paired_difference": 3.9049999999999994
+      },
+      "recovery_bwq2": {
+        "fraction_blocks_positive": 1.0,
+        "hl_ci95": [
+          3.3482499999999993,
+          4.406037499999999
+        ],
+        "hodges_lehmann_paired": 3.90825,
+        "median_paired_difference": 3.8324999999999996
+      },
+      "recovery_bwrh": {
+        "fraction_blocks_positive": 1.0,
+        "hl_ci95": [
+          3.3705,
+          4.449499999999999
+        ],
+        "hodges_lehmann_paired": 3.8875,
+        "median_paired_difference": 3.722500000000001
+      },
+      "recovery_bwrl": {
+        "fraction_blocks_positive": 1.0,
+        "hl_ci95": [
+          3.7112499999999997,
+          4.754499999999999
+        ],
+        "hodges_lehmann_paired": 4.199749999999999,
+        "median_paired_difference": 4.0775
+      },
+      "recovery_bwrm": {
+        "fraction_blocks_positive": 1.0,
+        "hl_ci95": [
+          3.66375,
+          4.7299999999999995
+        ],
+        "hodges_lehmann_paired": 4.1715,
+        "median_paired_difference": 4.103
+      },
+      "residual_bwq1": {
+        "fraction_blocks_positive": 1.0,
+        "hl_ci95": [
+          0.4355000000000002,
+          0.5135000000000005
+        ],
+        "hodges_lehmann_paired": 0.47549999999999937,
+        "median_paired_difference": 0.4819999999999993
+      },
+      "residual_bwq2": {
+        "fraction_blocks_positive": 1.0,
+        "hl_ci95": [
+          0.42525000000000013,
+          0.5035000000000003
+        ],
+        "hodges_lehmann_paired": 0.46350000000000025,
+        "median_paired_difference": 0.4604999999999997
+      },
+      "residual_bwrh": {
+        "fraction_blocks_positive": 1.0,
+        "hl_ci95": [
+          0.3414999999999999,
+          0.5570000000000004
+        ],
+        "hodges_lehmann_paired": 0.4309999999999996,
+        "median_paired_difference": 0.4189999999999996
+      },
+      "residual_bwrl": {
+        "fraction_blocks_positive": 0.95,
+        "hl_ci95": [
+          0.08250000000000046,
+          0.18100000000000005
+        ],
+        "hodges_lehmann_paired": 0.1287499999999997,
+        "median_paired_difference": 0.10400000000000009
+      },
+      "residual_bwrm": {
+        "fraction_blocks_positive": 0.95,
+        "hl_ci95": [
+          0.11999999999999922,
+          0.19949999999999957
+        ],
+        "hodges_lehmann_paired": 0.15975000000000072,
+        "median_paired_difference": 0.18299999999999983
+      },
+      "residual_bwrx": {
+        "fraction_blocks_positive": 1.0,
+        "hl_ci95": [
+          0.9892499999999997,
+          1.421499999999999
+        ],
+        "hodges_lehmann_paired": 1.1854999999999998,
+        "median_paired_difference": 1.1094999999999997
+      },
+      "residual_vidq": {
+        "fraction_blocks_positive": 0.95,
+        "hl_ci95": [
+          0.08799999999999919,
+          0.3099999999999996
+        ],
+        "hodges_lehmann_paired": 0.1562500000000009,
+        "median_paired_difference": 0.11000000000000032
+      },
+      "residual_vidr": {
+        "fraction_blocks_positive": 1.0,
+        "hl_ci95": [
+          0.14049374999999942,
+          0.2344999999999997
+        ],
+        "hodges_lehmann_paired": 0.18700000000000028,
+        "median_paired_difference": 0.19850000000000012
+      },
+      "sham_overhead": {
+        "fraction_blocks_positive": 0.0,
+        "hl_ci95": [
+          -3.7105000000000006,
+          -2.6615
+        ],
+        "hodges_lehmann_paired": -3.1897499999999996,
+        "median_paired_difference": -3.253499999999999
+      }
+    },
+    "secondary_paired_effect_sizes_no_inference": {
+      "frac_gt_12ms": {
+        "quota_vs_cap_q1": {
+          "hl_ci95": [
+            0.0014635610655409866,
+            0.0024402161650533007
+          ],
+          "hodges_lehmann_paired": 0.0018934739093393596
+        },
+        "quota_vs_cap_q2": {
+          "hl_ci95": [
+            -2.0782731725242903e-06,
+            0.000606938383452074
+          ],
+          "hodges_lehmann_paired": 0.00026335577895277983
+        },
+        "quota_vs_cap_vid": {
+          "hl_ci95": [
+            -0.0002232222579377835,
+            0.00011608769277298159
+          ],
+          "hodges_lehmann_paired": -8.927614647852212e-05
+        }
+      },
+      "frac_gt_15ms": {
+        "quota_vs_cap_q1": {
+          "hl_ci95": [
+            -1.0450759898639323e-05,
+            2.551384881950634e-09
+          ],
+          "hodges_lehmann_paired": -4.593472680726457e-10
+        },
+        "quota_vs_cap_q2": {
+          "hl_ci95": [
+            -0.0004021420817107768,
+            -0.0002967034792871569
+          ],
+          "hodges_lehmann_paired": -0.00034408914813855644
+        },
+        "quota_vs_cap_vid": {
+          "hl_ci95": [
+            -1.7857780635022676e-05,
+            3.571556127004535e-05
+          ],
+          "hodges_lehmann_paired": 1.2756468772824565e-09
+        }
+      },
+      "host_p95_ms": {
+        "quota_vs_cap_q1": {
+          "hl_ci95": [
+            -0.12710354251897193,
+            0.106408469557981
+          ],
+          "hodges_lehmann_paired": -0.010510637720767324
+        },
+        "quota_vs_cap_q2": {
+          "hl_ci95": [
+            -0.012400654785936105,
+            0.20915558776312246
+          ],
+          "hodges_lehmann_paired": 0.10500868808667008
+        },
+        "quota_vs_cap_vid": {
+          "hl_ci95": [
+            -0.01681244411884108,
+            0.033923250157386065
+          ],
+          "hodges_lehmann_paired": 0.01091400372388307
+        }
+      },
+      "host_p99_9_ms": {
+        "quota_vs_cap_q1": {
+          "hl_ci95": [
+            0.17966219685806806,
+            0.4097742631083457
+          ],
+          "hodges_lehmann_paired": 0.3237634502447846
+        },
+        "quota_vs_cap_q2": {
+          "hl_ci95": [
+            -0.8193612279922213,
+            -0.36608889916810217
+          ],
+          "hodges_lehmann_paired": -0.6074066186837626
+        },
+        "quota_vs_cap_vid": {
+          "hl_ci95": [
+            -0.13158249930711463,
+            0.18850449851015583
+          ],
+          "hodges_lehmann_paired": -0.000519001332577318
+        }
+      },
+      "max_ms": {
+        "quota_vs_cap_q1": {
+          "hl_ci95": [
+            -0.2988338886430544,
+            4.157097731296787
+          ],
+          "hodges_lehmann_paired": 0.31186529628217663
+        },
+        "quota_vs_cap_q2": {
+          "hl_ci95": [
+            -5.362852907883601,
+            -0.9366982242615709
+          ],
+          "hodges_lehmann_paired": -3.329700595111561
+        },
+        "quota_vs_cap_vid": {
+          "hl_ci95": [
+            0.17100000000000293,
+            6.4702750000000115
+          ],
+          "hodges_lehmann_paired": 1.1902500000000016
+        }
+      },
+      "p99_ms": {
+        "quota_vs_cap_q1": {
+          "hl_ci95": [
+            0.3687797945666347,
+            0.5217358854670331
+          ],
+          "hodges_lehmann_paired": 0.4489144652602679
+        },
+        "quota_vs_cap_q2": {
+          "hl_ci95": [
+            0.13449238862534466,
+            0.24137039064661733
+          ],
+          "hodges_lehmann_paired": 0.1793093952552236
+        },
+        "quota_vs_cap_vid": {
+          "hl_ci95": [
+            0.0030000000000001137,
+            0.10829375000000012
+          ],
+          "hodges_lehmann_paired": 0.06349999999999989
+        }
+      },
+      "stdev_ms": {
+        "quota_vs_cap_q1": {
+          "hl_ci95": [
+            0.08704201809371837,
+            0.1581846277826937
+          ],
+          "hodges_lehmann_paired": 0.12042501747228224
+        },
+        "quota_vs_cap_q2": {
+          "hl_ci95": [
+            -0.052037196018805715,
+            0.01755008172824274
+          ],
+          "hodges_lehmann_paired": -0.01534934646374679
+        },
+        "quota_vs_cap_vid": {
+          "hl_ci95": [
+            -0.0347453001253928,
+            0.06359654234666964
+          ],
+          "hodges_lehmann_paired": 0.00794435609429961
+        }
+      }
+    },
+    "sensitivity_unpaired_not_confirmatory": {
+      "quota_vs_cap_q1": {
+        "cliffs_delta": 1.0,
+        "hl_ci95": [
+          0.2749086737035338,
+          0.381185915203778
+        ],
+        "hodges_lehmann_shift": 0.33635068598241613,
+        "mann_whitney_p": 6.786038616738655e-08
+      },
+      "quota_vs_cap_q2": {
+        "cliffs_delta": -0.8,
+        "hl_ci95": [
+          -0.5529214621585314,
+          -0.21138858188689835
+        ],
+        "hodges_lehmann_shift": -0.37800549135893924,
+        "mann_whitney_p": 1.5982587627211675e-05
+      },
+      "quota_vs_cap_vid": {
+        "cliffs_delta": -0.1675,
+        "hl_ci95": [
+          -0.09200000000000053,
+          0.04800000000000004
+        ],
+        "hodges_lehmann_shift": -0.032999999999999474,
+        "mann_whitney_p": 0.3719757632980515
+      }
+    },
+    "throughput_mismatch_sensitivity": {
+      "quota_vs_cap_vid": {
+        "blocks_within_match_range": 20,
+        "hodges_lehmann_matched_blocks_only": -0.01750000000000007,
+        "spearman_ratio_vs_paired_difference": -0.156390977443609,
+        "status": "sensitivity, descriptive, no inference"
+      }
+    }
+  },
+  "design": "mb-8",
+  "design_sha256": "e5044267f6b3ab12534c6b8fa62e45e257f9ff340693215d826fbdd4da17993d",
+  "incomplete_blocks": [],
+  "raw_log_replay_verified": true,
+  "rejection_by_condition": {
+    "BW": {
+      "aborted": 0,
+      "accepted": 20,
+      "rejected_measured": 0
+    },
+    "BWQ1": {
+      "aborted": 0,
+      "accepted": 20,
+      "rejected_measured": 0
+    },
+    "BWQ2": {
+      "aborted": 0,
+      "accepted": 20,
+      "rejected_measured": 0
+    },
+    "BWRH": {
+      "aborted": 0,
+      "accepted": 20,
+      "rejected_measured": 0
+    },
+    "BWRL": {
+      "aborted": 0,
+      "accepted": 20,
+      "rejected_measured": 0
+    },
+    "BWRM": {
+      "aborted": 0,
+      "accepted": 20,
+      "rejected_measured": 0
+    },
+    "BWRX": {
+      "aborted": 0,
+      "accepted": 20,
+      "rejected_measured": 0
+    },
+    "C0": {
+      "aborted": 0,
+      "accepted": 20,
+      "rejected_measured": 0
+    },
+    "VIDQ": {
+      "aborted": 0,
+      "accepted": 20,
+      "rejected_measured": 0
+    },
+    "VIDR": {
+      "aborted": 0,
+      "accepted": 20,
+      "rejected_measured": 0
+    }
+  },
+  "rejection_differential_fisher_p": {
+    "BW vs BWQ1": 1.0,
+    "BW vs BWQ2": 1.0,
+    "BW vs BWRH": 1.0,
+    "BW vs BWRL": 1.0,
+    "BW vs BWRM": 1.0,
+    "BW vs BWRX": 1.0,
+    "BW vs C0": 1.0,
+    "BW vs VIDQ": 1.0,
+    "BW vs VIDR": 1.0,
+    "BWQ1 vs BWQ2": 1.0,
+    "BWQ1 vs BWRH": 1.0,
+    "BWQ1 vs BWRL": 1.0,
+    "BWQ1 vs BWRM": 1.0,
+    "BWQ1 vs BWRX": 1.0,
+    "BWQ1 vs C0": 1.0,
+    "BWQ1 vs VIDQ": 1.0,
+    "BWQ1 vs VIDR": 1.0,
+    "BWQ2 vs BWRH": 1.0,
+    "BWQ2 vs BWRL": 1.0,
+    "BWQ2 vs BWRM": 1.0,
+    "BWQ2 vs BWRX": 1.0,
+    "BWQ2 vs C0": 1.0,
+    "BWQ2 vs VIDQ": 1.0,
+    "BWQ2 vs VIDR": 1.0,
+    "BWRH vs BWRL": 1.0,
+    "BWRH vs BWRM": 1.0,
+    "BWRH vs BWRX": 1.0,
+    "BWRH vs C0": 1.0,
+    "BWRH vs VIDQ": 1.0,
+    "BWRH vs VIDR": 1.0,
+    "BWRL vs BWRM": 1.0,
+    "BWRL vs BWRX": 1.0,
+    "BWRL vs C0": 1.0,
+    "BWRL vs VIDQ": 1.0,
+    "BWRL vs VIDR": 1.0,
+    "BWRM vs BWRX": 1.0,
+    "BWRM vs C0": 1.0,
+    "BWRM vs VIDQ": 1.0,
+    "BWRM vs VIDR": 1.0,
+    "BWRX vs C0": 1.0,
+    "BWRX vs VIDQ": 1.0,
+    "BWRX vs VIDR": 1.0,
+    "C0 vs VIDQ": 1.0,
+    "C0 vs VIDR": 1.0,
+    "VIDQ vs VIDR": 1.0
+  },
+  "stage": "matrix8",
+  "status": "complete matrix"
+}

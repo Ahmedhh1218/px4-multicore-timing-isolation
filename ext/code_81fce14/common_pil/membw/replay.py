@@ -1,0 +1,129 @@
+#!/usr/bin/env python3
+"""Deterministic replay of a cw-1.4.0 manifest's MB1 block from its raw log (TASK-034).
+
+Recomputes delivered-load metrics and the independent-reference checksums from `co_runner/mb_events.jsonl` and reports
+every difference from the committed manifest. Any difference means manifest and raw evidence disagree.
+Usage: python3 -m common_pil.membw.replay <manifest.json> <run_dir>
+"""
+import argparse
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+from common_pil.membw import experiment as mbx
+from common_pil.membw import metrics as mbm
+
+
+def replay(manifest, run_dir, spec=None):
+    spec = spec or mbx.spec()
+    exp = manifest.get("experiment") or {}
+    diffs = []
+    if exp.get("matrix_id") in mbx.PC_DESIGNS:
+        # PC3 has no co-runner log. Its positive-control evidence must still
+        # replay from the immutable, independently copied Pi-side result.
+        path = Path(run_dir) / "target/result.json"
+        try:
+            raw = path.read_bytes()
+            target = json.loads(raw)
+            artifacts = [a for a in manifest.get("source_artifacts", []) if a.get("name") == "target/result.json"]
+            if len(artifacts) != 1 or artifacts[0]["sha256"] != hashlib.sha256(raw).hexdigest():
+                diffs.append("target/result.json SHA-256 differs from the manifest")
+            if target.get("positive_control") != exp.get("platform", {}).get("positive_control"):
+                diffs.append("positive-control pulse evidence differs from target/result.json")
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            diffs.append(f"PC3 source result unusable: {exc}")
+    if exp.get("matrix_id") in mbx.CLOCK_DESIGNS:  # mb-5: the PX4-core PMU summary must replay from its raw log
+        from common_pil.memreg import pmu_metrics
+        pmu = exp["platform"].get("px4_pmu") or {}
+        log = Path(run_dir) / "pmu" / "px4_pmu.txt"
+        win = spec["analysis_window"]
+        again = pmu_metrics.summary(log if log.is_file() else None, pmu.get("start_offset_s"), pmu.get("source_sha256"),
+                                    pmu.get("probe_returncode"), win["warmup_s"], win["measure_s"])
+        # The invocation, binary hash and run directory are taken from the hash-bound target/result.json (checked above
+        # against the manifest's source artifact), not copied from the manifest (review r4, finding 7).
+        try:
+            tpmu = json.loads((Path(run_dir) / "target/result.json").read_text()).get("px4_pmu") or {}
+        except (OSError, ValueError):
+            tpmu = {}
+        again["argv"] = [str(x) for x in tpmu.get("argv") or []]
+        again["binary_sha256"] = tpmu.get("binary_sha256")
+        again["run_dir"] = tpmu.get("run_dir")
+        if json.loads(json.dumps(again)) != pmu:
+            diffs.append("PX4-core PMU summary differs from a replay of the raw probe log")
+        named = {a["name"]: a["sha256"] for a in manifest.get("source_artifacts", [])}.get("pmu/px4_pmu.txt")
+        if pmu.get("present") and named != pmu.get("log_sha256"):
+            diffs.append("manifest source_artifacts do not name the PMU probe log")
+    co = exp.get("co_runner")
+    if co is None:
+        return diffs  # C0/PC3 have no co-runner block; flight side is replayed by analysis
+    if co.get("kind") == "app":  # TASK-041 realistic workload: its throughput metrics must replay from its raw log
+        from common_pil.memreg import app_metrics
+        name = {"vid": "vid_progress.txt", "img": "img_events.jsonl"}[co["mode"]]
+        path = Path(run_dir) / "co_runner" / name
+        try:
+            win = spec["analysis_window"]
+            again = app_metrics.metrics(co["mode"], path, mbx.apps_spec()["workloads"][co["mode"]]["nominal_fps"],
+                                        int(win["warmup_s"]), int(win["measure_s"]))
+        except (OSError, ValueError, KeyError, IndexError) as exc:
+            return diffs + [f"raw {co['mode']} log unusable: {exc}"]
+        if json.loads(json.dumps(again)) != co.get("metrics"):
+            diffs.append(f"{co['id']} metrics differ from a replay of the raw log")
+        if {a["name"]: a["sha256"] for a in co["source_artifacts"]}.get(f"co_runner/{name}") != again["log_sha256"]:
+            diffs.append(f"manifest source_artifacts do not name the {co['id']} log")
+        return diffs + _replay_regulator(co, run_dir, spec)
+    try:
+        log = mbm.load_log(Path(run_dir) / "co_runner" / "mb_events.jsonl")
+    except (OSError, mbm.MbLogError) as exc:
+        return [f"raw co-runner log unusable: {exc}"]
+    if log.sha256 != co["log_sha256"]:
+        diffs.append("raw log SHA-256 differs from the manifest")
+    if {a["name"]: a["sha256"] for a in co["source_artifacts"]}.get("co_runner/mb_events.jsonl") != log.sha256:
+        diffs.append("manifest source_artifacts do not name this log")
+    if json.loads(json.dumps(mbm.extract_metrics(log, spec))) != co["metrics"]:
+        diffs.append("metrics differ from a replay of the raw log")
+    c = mbm.verify_checksums(log, spec)
+    for key in ("threads_checked", "mismatches", "reference_impl_sha256"):
+        if c[key] != co["correctness"][key]:
+            diffs.append(f"correctness.{key}: replay {c[key]!r} vs manifest {co['correctness'][key]!r}")
+    if log.header["threads"] != co["threads"] or log.header["mode"] != co["mode"]:
+        diffs.append("threads/mode differ between log header and manifest")
+    return diffs + _replay_regulator(co, run_dir, spec)
+
+
+def _replay_regulator(co, run_dir, spec):
+    """mb-5 regulated conditions: the regulator metrics must replay from their own raw log (empty list = reproduced)."""
+    if "regulator" not in co:
+        return []
+    from common_pil.memreg import metrics as rgm
+    reg, diffs = co["regulator"], []
+    try:
+        rlog = rgm.load_log(Path(run_dir) / "co_runner" / "memreg_log.csv")
+    except (OSError, ValueError, KeyError, IndexError) as exc:
+        return [f"raw regulator log unusable: {exc}"]
+    if rlog.sha256 != reg.get("log_sha256"):
+        diffs.append("raw regulator log SHA-256 differs from the manifest")
+    if {a["name"]: a["sha256"] for a in co["source_artifacts"]}.get("co_runner/memreg_log.csv") != rlog.sha256:
+        diffs.append("manifest source_artifacts do not name the regulator log")
+    win = spec["analysis_window"]
+    off = reg.get("first_period_offset_s")
+    again = json.loads(json.dumps(rgm.window_metrics(rlog, off if off is not None else 0.0, win["warmup_s"], win["measure_s"])))
+    if again != reg.get("metrics"):
+        diffs.append("regulator metrics differ from a replay of the raw regulator log")
+    return diffs
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("manifest")
+    ap.add_argument("run_dir")
+    a = ap.parse_args()
+    diffs = replay(json.loads(Path(a.manifest).read_text()), a.run_dir)
+    for d in diffs:
+        print(f"replay: {d}", file=sys.stderr)
+    print("replay: MB1 block reproduced from raw log" if not diffs else "replay: MISMATCH")
+    return 1 if diffs else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

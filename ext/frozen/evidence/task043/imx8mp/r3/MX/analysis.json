@@ -1,0 +1,209 @@
+{
+ "attempts": {
+  "attempts_total": 98,
+  "by_status": {
+   "ABORTED": 0,
+   "ACCEPTED": 98,
+   "INVALID": 0,
+   "STOPPED": 0
+  },
+  "slots": 98
+ },
+ "blocks": 14,
+ "design_sha256": "79790658099132d24b5e4cd57856c569922827cb8cc34ab853a1c0eb46313174",
+ "design_version": "mx2i-1",
+ "family_a": {
+  "claim": "detection of ordered worsening by synthetic pauses; NOT sensitivity at the 10 % SESOI",
+  "established": true,
+  "magnitude_descriptive": {
+   "P20": {
+    "estimable": true,
+    "hl_log_ratio": -0.015057728794671515,
+    "hl_ratio": 0.98505507191964,
+    "lower_bound_97_5_log": -0.029547561639244546,
+    "lower_bound_clears_sesoi": false
+   },
+   "P40": {
+    "estimable": true,
+    "hl_log_ratio": -0.02525758685855084,
+    "hl_ratio": 0.9750587173655907,
+    "lower_bound_97_5_log": -0.04346124629654094,
+    "lower_bound_clears_sesoi": false
+   },
+   "P80": {
+    "estimable": false,
+    "tracking_failures": 1
+   }
+  },
+  "page": {
+   "L": 379.0,
+   "blocks": 14,
+   "method": "exact (per-block permutation convolution)",
+   "p": 0.0036898409008981753
+  },
+  "sign_p80_vs_c0": {
+   "n": 14,
+   "negative": 0,
+   "p": 6.103515625e-05,
+   "positive": 14
+  }
+ },
+ "family_b": {
+  "bw_vs_c0": {
+   "branch": "finite",
+   "equivalence_ci": [
+    -0.043256255279257166,
+    0.004502148871133649
+   ],
+   "familywise_ci": [
+    -0.05334082089456971,
+    0.005094046667062424
+   ],
+   "hl_log_ratio": -0.013430441281648525,
+   "hl_ratio": 0.9866593446903204,
+   "holm_adjusted_p": 0.2354736328125,
+   "label": "equivalent",
+   "paired_log_ratios": [
+    -0.019373945388783564,
+    0.028378243131050862,
+    -0.03363615340812773,
+    0.006235744008660199,
+    -0.060940572697294304,
+    -0.12435667229777775,
+    -0.02557193786122003,
+    0.007404989818300678,
+    -0.03578771105358844,
+    0.017675030508638334,
+    -0.007486937174513486,
+    -0.004580322738053311,
+    -0.0020006128200354967,
+    -0.005738211497484269
+   ],
+   "signed_rank": {
+    "method": "exact signed-rank permutation (dynamic programme, ties by midranks)",
+    "n_dropped_zero": 0,
+    "n_nonzero": 14,
+    "p": 0.10400390625,
+    "w_plus": 26.0
+   }
+  },
+  "bwq_vs_c0": {
+   "branch": "finite",
+   "equivalence_ci": [
+    -0.07431700684114016,
+    0.0051720277399529
+   ],
+   "familywise_ci": [
+    -0.07726920267426485,
+    0.005575897539601665
+   ],
+   "hl_log_ratio": -0.013798449619436534,
+   "hl_ratio": 0.9862963126284278,
+   "holm_adjusted_p": 0.2354736328125,
+   "label": "equivalent",
+   "paired_log_ratios": [
+    0.010168884772742637,
+    0.03444795210992674,
+    -0.001682170892316981,
+    -0.0034930026088521304,
+    -0.16041883384100575,
+    -0.024103896630020938,
+    -0.049977398757086816,
+    0.0003831496962676262,
+    -0.05722011312815725,
+    -0.1451410110734282,
+    0.0009829103064606937,
+    -0.0093973942751015,
+    -0.016173518406158494,
+    0.015142783921030079
+   ],
+   "signed_rank": {
+    "method": "exact signed-rank permutation (dynamic programme, ties by midranks)",
+    "n_dropped_zero": 0,
+    "n_nonzero": 14,
+    "p": 0.10400390625,
+    "w_plus": 26.0
+   }
+  },
+  "bwrh_vs_c0": {
+   "branch": "finite",
+   "equivalence_ci": [
+    -0.016996329728422632,
+    0.0013895880617702527
+   ],
+   "familywise_ci": [
+    -0.017597841431129246,
+    0.001519188688810888
+   ],
+   "hl_log_ratio": -0.005080736678840778,
+   "hl_ratio": 0.9949321484325702,
+   "holm_adjusted_p": 0.2354736328125,
+   "label": "equivalent",
+   "paired_log_ratios": [
+    0.021829666668170794,
+    0.00018656465635702446,
+    -0.029765796396381605,
+    -0.001912728981024736,
+    -0.03538224751861552,
+    -0.015112579716328067,
+    -0.025494509463104442,
+    0.0006272782936172783,
+    -0.003666482600720916,
+    0.004951106358646512,
+    -0.009389522746156787,
+    -0.0018723173749893296,
+    -0.005629521037702534,
+    0.0013895880617702527
+   ],
+   "signed_rank": {
+    "method": "exact signed-rank permutation (dynamic programme, ties by midranks)",
+    "n_dropped_zero": 0,
+    "n_nonzero": 14,
+    "p": 0.0784912109375,
+    "w_plus": 24.0
+   }
+  }
+ },
+ "interpretation": {
+  "case": "A_established_BW_equivalent",
+  "statement": "tracking under BW is practically equivalent to C0 within +/-10 % RMSE on this platform and scenario, while the metric detects synthetic pauses"
+ },
+ "manipulation_descriptive": {
+  "BW": {
+   "actuator_p99_9_ms_median": 13.6375,
+   "missed_period_rate_median": 0.0003898635477582846,
+   "tracking_failures": 0
+  },
+  "BWQ": {
+   "actuator_p99_9_ms_median": 12.651499999999999,
+   "missed_period_rate_median": 0.0001949127783837341,
+   "tracking_failures": 0
+  },
+  "BWRH": {
+   "actuator_p99_9_ms_median": 13.576,
+   "missed_period_rate_median": 0.00029237867273040034,
+   "tracking_failures": 0
+  },
+  "C0": {
+   "actuator_p99_9_ms_median": 11.871500000000001,
+   "missed_period_rate_median": 0.0001949317738791423,
+   "tracking_failures": 0
+  },
+  "P20": {
+   "actuator_p99_9_ms_median": 30.486,
+   "missed_period_rate_median": 0.010250344963532427,
+   "tracking_failures": 0
+  },
+  "P40": {
+   "actuator_p99_9_ms_median": 50.693,
+   "missed_period_rate_median": 0.010448061502766514,
+   "tracking_failures": 0
+  },
+  "P80": {
+   "actuator_p99_9_ms_median": 90.981,
+   "missed_period_rate_median": 0.010880937434609751,
+   "runs_without_timing_metric": 1,
+   "tracking_failures": 1
+  }
+ }
+}

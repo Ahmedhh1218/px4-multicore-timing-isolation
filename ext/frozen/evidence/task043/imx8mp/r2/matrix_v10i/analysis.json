@@ -1,0 +1,572 @@
+{
+  "accepted_runs": 48,
+  "analysis": {
+    "analysis_unit": "randomised block (paired within block)",
+    "blocks": 12,
+    "contrasts": {
+      "rt_interaction": {
+        "blocks": 12,
+        "ci_beyond_sesoi": true,
+        "ci_excludes_zero": true,
+        "ci_half_width": 0.15225,
+        "fraction_blocks_positive": 1.0,
+        "hl_ci95": [
+          1.5114999999999998,
+          1.8159999999999998
+        ],
+        "hl_ci_familywise_97_50": [
+          1.4705000000000004,
+          1.851
+        ],
+        "hodges_lehmann_paired": 1.6652500000000003,
+        "holm_adjusted_p": 0.0009765625,
+        "magnitude_interval": "familywise 97.50% CI",
+        "meaning": "(BWO - C0O) - (BWR - C0R) within block: positive = RT priority reduces the co-runner's tail cost",
+        "median_paired_difference": 1.7215000000000007,
+        "meets_evidence_rule": true,
+        "paired_differences": [
+          1.4239999999999995,
+          1.357000000000001,
+          1.5709999999999997,
+          1.7380000000000013,
+          1.7490000000000006,
+          1.1769999999999996,
+          2.061,
+          1.7249999999999996,
+          1.5990000000000002,
+          1.7180000000000017,
+          2.1310000000000002,
+          1.7479999999999993
+        ],
+        "signed_rank": {
+          "method": "exact signed-rank permutation (dynamic programme, ties by midranks)",
+          "n_dropped_zero": 0,
+          "n_nonzero": 12,
+          "p": 0.00048828125,
+          "w_plus": 78.0
+        },
+        "verdict": "effect of at least the SESOI supported (familywise 97.50% CI entirely beyond +/-SESOI)"
+      },
+      "rt_interference": {
+        "blocks": 12,
+        "ci_beyond_sesoi": false,
+        "ci_excludes_zero": false,
+        "ci_half_width": 0.02799999999999958,
+        "fraction_blocks_positive": 0.3333333333333333,
+        "hl_ci95": [
+          -0.03049999999999997,
+          0.02549999999999919
+        ],
+        "hl_ci_familywise_97_50": [
+          -0.0389999999999997,
+          0.04224999999999923
+        ],
+        "hodges_lehmann_paired": -0.009500000000000064,
+        "holm_adjusted_p": 0.5185546875,
+        "magnitude_interval": "familywise 97.50% CI",
+        "meaning": "streaming co-runner effect with PX4 on its upstream RT path (positive = interference persists)",
+        "median_paired_difference": -0.010500000000000398,
+        "meets_evidence_rule": false,
+        "paired_differences": [
+          0.002000000000000668,
+          0.1949999999999985,
+          -0.012000000000000455,
+          -0.04100000000000037,
+          -0.009000000000000341,
+          0.03500000000000014,
+          0.058999999999999275,
+          -0.0389999999999997,
+          -0.008000000000000895,
+          -0.02200000000000024,
+          -0.1509999999999998,
+          -0.019999999999999574
+        ],
+        "signed_rank": {
+          "method": "exact signed-rank permutation (dynamic programme, ties by midranks)",
+          "n_dropped_zero": 0,
+          "n_nonzero": 12,
+          "p": 0.5185546875,
+          "w_plus": 30.0
+        },
+        "verdict": "no effect larger than SESOI detected (familywise 97.50% CI within +/-SESOI; a CI bound, not an equivalence test)"
+      }
+    },
+    "descriptives": {
+      "BWO": {
+        "max": 13.418,
+        "median": 12.9055,
+        "min": 12.467,
+        "sd": 0.23869112791525057
+      },
+      "BWR": {
+        "max": 11.25,
+        "median": 11.228,
+        "min": 11.15,
+        "sd": 0.031268509669789
+      },
+      "C0O": {
+        "max": 11.298,
+        "median": 11.2415,
+        "min": 11.173,
+        "sd": 0.0376888175683048
+      },
+      "C0R": {
+        "max": 11.301,
+        "median": 11.2275,
+        "min": 11.034,
+        "sd": 0.06864643714959513
+      }
+    },
+    "design": "mb-10i",
+    "design_sha256": "67b5efd93ad55b43e82244f2762ae8e72786b920526acb8d33c4b92e11d6d020",
+    "exploratory_perf_counter_effect_sizes": {
+      "counters": {
+        "perf_att_control_avg_us": {
+          "medians": {
+            "BWO": 11.559999999999999,
+            "BWR": 11.344999999999999,
+            "C0O": 6.26,
+            "C0R": 6.875
+          },
+          "rt_interaction": {
+            "hl_ci95": [
+              0.47499999999999964,
+              0.9949999999999997
+            ],
+            "hodges_lehmann_paired_us": 0.6675
+          },
+          "rt_interference": {
+            "hl_ci95": [
+              4.32,
+              4.8
+            ],
+            "hodges_lehmann_paired_us": 4.5600000000000005
+          }
+        },
+        "perf_att_control_rms_us": {
+          "medians": {
+            "BWO": 5.2185,
+            "BWR": 2.8445,
+            "C0O": 1.8075,
+            "C0R": 1.5805
+          },
+          "rt_interaction": {
+            "hl_ci95": [
+              1.9184999999999999,
+              2.3758812500000004
+            ],
+            "hodges_lehmann_paired_us": 2.1674999999999995
+          },
+          "rt_interference": {
+            "hl_ci95": [
+              1.16725,
+              1.31025
+            ],
+            "hodges_lehmann_paired_us": 1.24525
+          }
+        },
+        "perf_commander_avg_us": {
+          "medians": {
+            "BWO": 52.495,
+            "BWR": 56.34,
+            "C0O": 27.04,
+            "C0R": 28.665
+          },
+          "rt_interaction": {
+            "hl_ci95": [
+              -2.6750000000000025,
+              -1.4250000000000016
+            ],
+            "hodges_lehmann_paired_us": -2.092500000000001
+          },
+          "rt_interference": {
+            "hl_ci95": [
+              27.235,
+              29.2825
+            ],
+            "hodges_lehmann_paired_us": 28.189999999999998
+          }
+        },
+        "perf_commander_rms_us": {
+          "medians": {
+            "BWO": 24.604,
+            "BWR": 35.6295,
+            "C0O": 15.508,
+            "C0R": 20.951
+          },
+          "rt_interaction": {
+            "hl_ci95": [
+              -5.7784999999999975,
+              -4.0500000000000025
+            ],
+            "hodges_lehmann_paired_us": -4.985499999999999
+          },
+          "rt_interference": {
+            "hl_ci95": [
+              13.919,
+              15.367999999999999
+            ],
+            "hodges_lehmann_paired_us": 14.749499999999998
+          }
+        },
+        "perf_control_allocator_avg_us": {
+          "medians": {
+            "BWO": 16.07,
+            "BWR": 17.285,
+            "C0O": 11.094999999999999,
+            "C0R": 11.945
+          },
+          "rt_interaction": {
+            "hl_ci95": [
+              -0.6899999999999995,
+              -0.07993750000000159
+            ],
+            "hodges_lehmann_paired_us": -0.4275000000000011
+          },
+          "rt_interference": {
+            "hl_ci95": [
+              5.215,
+              5.794999999999999
+            ],
+            "hodges_lehmann_paired_us": 5.454999999999998
+          }
+        },
+        "perf_control_allocator_rms_us": {
+          "medians": {
+            "BWO": 12.022,
+            "BWR": 4.9085,
+            "C0O": 6.2844999999999995,
+            "C0R": 2.7685
+          },
+          "rt_interaction": {
+            "hl_ci95": [
+              2.6592499999999997,
+              11.315000000000001
+            ],
+            "hodges_lehmann_paired_us": 4.007999999999999
+          },
+          "rt_interference": {
+            "hl_ci95": [
+              1.9905000000000002,
+              2.29
+            ],
+            "hodges_lehmann_paired_us": 2.15775
+          }
+        },
+        "perf_ekf2_avg_us": {
+          "medians": {
+            "BWO": 129.58499999999998,
+            "BWR": 136.89,
+            "C0O": 110.345,
+            "C0R": 117.245
+          },
+          "rt_interaction": {
+            "hl_ci95": [
+              -1.0350000000000001,
+              -0.34250000000001124
+            ],
+            "hodges_lehmann_paired_us": -0.6650000000000134
+          },
+          "rt_interference": {
+            "hl_ci95": [
+              19.310000000000016,
+              21.224999999999994
+            ],
+            "hodges_lehmann_paired_us": 20.022500000000004
+          }
+        },
+        "perf_ekf2_rms_us": {
+          "medians": {
+            "BWO": 53.242000000000004,
+            "BWR": 48.239,
+            "C0O": 45.385000000000005,
+            "C0R": 45.93
+          },
+          "rt_interaction": {
+            "hl_ci95": [
+              4.4967500000000005,
+              8.022000000000002
+            ],
+            "hodges_lehmann_paired_us": 5.599750000000002
+          },
+          "rt_interference": {
+            "hl_ci95": [
+              2.004999999999999,
+              2.7714999999999996
+            ],
+            "hodges_lehmann_paired_us": 2.3619999999999983
+          }
+        },
+        "perf_rate_control_avg_us": {
+          "medians": {
+            "BWO": 10.91,
+            "BWR": 11.64,
+            "C0O": 6.85,
+            "C0R": 7.805
+          },
+          "rt_interaction": {
+            "hl_ci95": [
+              0.09500000000000064,
+              0.6500000000000008
+            ],
+            "hodges_lehmann_paired_us": 0.4199999999999995
+          },
+          "rt_interference": {
+            "hl_ci95": [
+              3.525,
+              4.1425625
+            ],
+            "hodges_lehmann_paired_us": 3.8724999999999996
+          }
+        },
+        "perf_rate_control_rms_us": {
+          "medians": {
+            "BWO": 6.0205,
+            "BWR": 3.1814999999999998,
+            "C0O": 1.8155000000000001,
+            "C0R": 2.293
+          },
+          "rt_interaction": {
+            "hl_ci95": [
+              3.0250000000000004,
+              7.2500687500000085
+            ],
+            "hodges_lehmann_paired_us": 3.362
+          },
+          "rt_interference": {
+            "hl_ci95": [
+              0.80049375,
+              0.988
+            ],
+            "hodges_lehmann_paired_us": 0.905
+          }
+        },
+        "perf_sensors_avg_us": {
+          "medians": {
+            "BWO": 13.625,
+            "BWR": 15.245000000000001,
+            "C0O": 7.525,
+            "C0R": 8.825
+          },
+          "rt_interaction": {
+            "hl_ci95": [
+              -0.7649999999999997,
+              -0.2999999999999998
+            ],
+            "hodges_lehmann_paired_us": -0.5149999999999995
+          },
+          "rt_interference": {
+            "hl_ci95": [
+              6.255,
+              6.825
+            ],
+            "hodges_lehmann_paired_us": 6.4799999999999995
+          }
+        },
+        "perf_sensors_rms_us": {
+          "medians": {
+            "BWO": 17.149,
+            "BWR": 8.940000000000001,
+            "C0O": 7.4205000000000005,
+            "C0R": 5.74
+          },
+          "rt_interaction": {
+            "hl_ci95": [
+              4.157500000000001,
+              11.557437500000006
+            ],
+            "hodges_lehmann_paired_us": 7.815250000000001
+          },
+          "rt_interference": {
+            "hl_ci95": [
+              3.142512500000002,
+              3.47700625
+            ],
+            "hodges_lehmann_paired_us": 3.286
+          }
+        }
+      },
+      "status": "exploratory, no p-values, not in the Holm family"
+    },
+    "fixed_design_note": "fixed 12 blocks analysed once; no outcome-dependent extension and no interim analysis",
+    "friedman": {
+      "blocks": 12,
+      "conditions": 4,
+      "df": 3,
+      "p": 2.885421345956809e-05,
+      "q": 23.700000000000017
+    },
+    "primary_outcome": "target_actuator_interval_p99_9_ms",
+    "runs": 48,
+    "secondary_paired_effect_sizes_no_inference": {
+      "frac_gt_12ms": {
+        "rt_interaction": {
+          "hl_ci95": [
+            0.0015536288288084165,
+            0.0018037021779116003
+          ],
+          "hodges_lehmann_paired": 0.0016786482820816014
+        },
+        "rt_interference": {
+          "hl_ci95": [
+            -1.786256447028542e-05,
+            3.571300988516341e-05
+          ],
+          "hodges_lehmann_paired": -6.378690023315476e-10
+        }
+      },
+      "frac_gt_15ms": {
+        "rt_interaction": {
+          "hl_ci95": [
+            8.929464363162486e-05,
+            0.00016072576635397037
+          ],
+          "hodges_lehmann_paired": 0.00012500861034307363
+        },
+        "rt_interference": {
+          "hl_ci95": [
+            -1.913515879615698e-09,
+            0.0
+          ],
+          "hodges_lehmann_paired": -1.275692440975317e-09
+        }
+      },
+      "host_p95_ms": {
+        "rt_interaction": {
+          "hl_ci95": [
+            0.9279000805690885,
+            0.9608012340322603
+          ],
+          "hodges_lehmann_paired": 0.9467749914620072
+        },
+        "rt_interference": {
+          "hl_ci95": [
+            0.04142502439208329,
+            0.06734504531777946
+          ],
+          "hodges_lehmann_paired": 0.05204998888075352
+        }
+      },
+      "host_p99_9_ms": {
+        "rt_interaction": {
+          "hl_ci95": [
+            0.6742500117979944,
+            1.2365249713184312
+          ],
+          "hodges_lehmann_paired": 0.9761749970493838
+        },
+        "rt_interference": {
+          "hl_ci95": [
+            0.02989999484270811,
+            0.255199964158237
+          ],
+          "hodges_lehmann_paired": 0.13027500244788826
+        }
+      },
+      "max_ms": {
+        "rt_interaction": {
+          "hl_ci95": [
+            -4.461000000000002,
+            12.052999999999999
+          ],
+          "hodges_lehmann_paired": 4.381499999999997
+        },
+        "rt_interference": {
+          "hl_ci95": [
+            -12.635750000000002,
+            2.2195
+          ],
+          "hodges_lehmann_paired": -5.3934999999999995
+        }
+      },
+      "p99_ms": {
+        "rt_interaction": {
+          "hl_ci95": [
+            0.07800000000000029,
+            0.1735312499999999
+          ],
+          "hodges_lehmann_paired": 0.12049999999999939
+        },
+        "rt_interference": {
+          "hl_ci95": [
+            -0.03500000000000103,
+            0.002500000000000391
+          ],
+          "hodges_lehmann_paired": -0.012750000000000039
+        }
+      },
+      "stdev_ms": {
+        "rt_interaction": {
+          "hl_ci95": [
+            0.09236972091658055,
+            0.12753102315347042
+          ],
+          "hodges_lehmann_paired": 0.11039366452736768
+        },
+        "rt_interference": {
+          "hl_ci95": [
+            -0.020958252639856165,
+            0.006959243527053266
+          ],
+          "hodges_lehmann_paired": -0.008060051673537641
+        }
+      }
+    },
+    "sensitivity_unpaired_not_confirmatory": {
+      "rt_interaction": {
+        "cliffs_delta": 1.0,
+        "hl_ci95": [
+          1.5569999999999986,
+          1.748000000000001
+        ],
+        "hodges_lehmann_shift": 1.6935000000000002,
+        "mann_whitney_p": 7.39602301050679e-07
+      },
+      "rt_interference": {
+        "cliffs_delta": -0.09027777777777778,
+        "hl_ci95": [
+          -0.04299999999999926,
+          0.029500000000000526
+        ],
+        "hodges_lehmann_shift": -0.008000000000000895,
+        "mann_whitney_p": 0.722993052175984
+      }
+    }
+  },
+  "design": "mb-10i",
+  "design_sha256": "67b5efd93ad55b43e82244f2762ae8e72786b920526acb8d33c4b92e11d6d020",
+  "incomplete_blocks": [],
+  "raw_log_replay_verified": true,
+  "rejection_by_condition": {
+    "BWO": {
+      "aborted": 0,
+      "accepted": 12,
+      "rejected_measured": 0
+    },
+    "BWR": {
+      "aborted": 0,
+      "accepted": 12,
+      "rejected_measured": 0
+    },
+    "C0O": {
+      "aborted": 0,
+      "accepted": 12,
+      "rejected_measured": 0
+    },
+    "C0R": {
+      "aborted": 0,
+      "accepted": 12,
+      "rejected_measured": 0
+    }
+  },
+  "rejection_differential_fisher_p": {
+    "BWO vs BWR": 1.0,
+    "BWO vs C0O": 1.0,
+    "BWO vs C0R": 1.0,
+    "BWR vs C0O": 1.0,
+    "BWR vs C0R": 1.0,
+    "C0O vs C0R": 1.0
+  },
+  "stage": "matrix10i",
+  "status": "complete matrix"
+}

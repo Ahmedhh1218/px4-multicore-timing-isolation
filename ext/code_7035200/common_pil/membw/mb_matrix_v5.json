@@ -1,0 +1,455 @@
+{
+ "matrix_version": "mb-5",
+ "design_version": "5.0",
+ "status": "FROZEN 2026-11-30 (TASK-041) after five independent review rounds (protocol section 13). Any change to this file changes its sha256 and invalidates every manifest bound to it.",
+ "supersedes": "none: mb-5 is a new experiment (Experiment 3). mb-4 (Experiment 1) and its evidence are frozen and are never pooled with mb-5 (different clock policy).",
+ "contract_version": "cw-1.5.0",
+ "scenario": "S1-unarmed-hold-300s-v4",
+ "workload": "W1-bootstrap-corrected",
+ "co_runner": {
+  "id": "MB1",
+  "spec_version": "mb-spec-1"
+ },
+ "regulator": {
+  "id": "memreg",
+  "spec": "common_pil/memreg/memreg_spec.json",
+  "source": "common_pil/memreg/memreg.c",
+  "version": "memreg-2.3.0"
+ },
+ "research_question": "Q3a: under a fixed CPU clock, does the BW - CPU tail effect of Experiment 1 persist? Q3b: when the streaming co-runner is held to a per-core memory-bandwidth budget by a MemGuard-style regulator, how much of the BW tail cost is recovered at each budget, and what share of co-runner throughput does that cost?",
+ "clock_policy": {
+  "governor": "performance",
+  "expected_cpu_freq_khz": 1800000,
+  "set_by": "sudo -n /usr/local/sbin/task041-clock performance at the start of each window (root helper, reset to ondemand at the end of the window and at reboot)",
+  "run_valid_requires": "governor == performance before and after the run and every sampled CPU frequency during the run == expected_cpu_freq_khz on all four cores"
+ },
+ "conditions": {
+  "C0": {
+   "mode": null,
+   "threads": 0,
+   "placement": "alone_iso",
+   "meaning": "Pi alone: PX4 confined to CPUs 0-1, no co-runner (interleaved control in every block)."
+  },
+  "CPU": {
+   "mode": "cpu",
+   "threads": 2,
+   "placement": "iso",
+   "meaning": "Compute-matched control: 2 threads on CPUs 2-3 running the identical triad kernel on a 12 KiB (L1d-resident) working set, 100 % duty."
+  },
+  "BW": {
+   "mode": "bw",
+   "threads": 2,
+   "placement": "iso",
+   "meaning": "Bandwidth co-runner: 2 threads on CPUs 2-3 running the identical triad kernel streaming 96 MiB per thread (far above the shared 1 MiB L2), 100 % duty."
+  },
+  "BWRX": {
+   "mode": "bw",
+   "threads": 2,
+   "placement": "iso",
+   "regulator_budget": 100000000,
+   "meaning": "Sham regulation (overhead control): BW under memreg with a budget it can never reach (1e8 refills per core per period), so memreg runs its full per-period loop on CPUs 2-3 but never throttles. BW - BWRX is the regulator's overhead effect; BWRX - BWRL is the effect of the bandwidth cap beyond that overhead."
+  },
+  "BWRH": {
+   "mode": "bw",
+   "threads": 2,
+   "placement": "iso",
+   "regulator_budget": 10000,
+   "meaning": "BW under memreg at 10000 L2 refills per core per 1 ms period: about 85 % of the pooled sham reference traffic (budget_sweep_v23, memreg 2.3 with the probe, no PX4)."
+  },
+  "BWRM": {
+   "mode": "bw",
+   "threads": 2,
+   "placement": "iso",
+   "regulator_budget": 7500,
+   "meaning": "BW under memreg at 7500: about 65 % of the pooled sham reference traffic."
+  },
+  "BWRL": {
+   "mode": "bw",
+   "threads": 2,
+   "placement": "iso",
+   "regulator_budget": 6000,
+   "meaning": "BW under memreg at 6000: about 50 % of the pooled sham reference traffic (the lowest, strongest budget)."
+  },
+  "VID": {
+   "mode": "vid",
+   "threads": 2,
+   "placement": "iso",
+   "meaning": "Realistic companion workload: x264 video encoding of a deterministic 720p30 source in real time on CPUs 2-3 (apps_spec.json)."
+  },
+  "VIDR": {
+   "mode": "vid",
+   "threads": 2,
+   "placement": "iso",
+   "regulator_budget": 6000,
+   "meaning": "VID under memreg at the lowest budget (6000): what the strongest cap costs a real-time companion task."
+  },
+  "IMG": {
+   "mode": "img",
+   "threads": 2,
+   "placement": "iso",
+   "meaning": "Realistic companion workload: OpenCV ORB feature detection and matching on deterministic 640x360 frames at 15 fps, two workers on CPUs 2-3 (apps_spec.json)."
+  },
+  "IMGR": {
+   "mode": "img",
+   "threads": 2,
+   "placement": "iso",
+   "regulator_budget": 6000,
+   "meaning": "IMG under memreg at the lowest budget (6000)."
+  },
+  "PC3": {
+   "mode": null,
+   "threads": 0,
+   "placement": "alone_iso",
+   "meaning": "Positive control, pilot only: no co-runner; the owned PX4 process receives a supervised 20 ms SIGSTOP/SIGCONT pulse once per second from elapsed 25 through 294 s. This directly perturbs the 10 ms target-clock actuator interval without changing the workload of the three confirmatory conditions. At least 250 verified pulses in the 20-300 s measurement window are required."
+  }
+ },
+ "stages": {
+  "smoke5b": {
+   "role": "diagnostic",
+   "seed": "task041-smoke5b-1",
+   "conditions": [
+    "BWRX",
+    "BWRL",
+    "VIDR",
+    "IMGR"
+   ],
+   "fixed_blocks": 1,
+   "purpose": "End-to-end re-check of RC3 code paths (memreg 2.3 barrier and t0 alignment, canonical-path invocation gate, exact PMU CPUs, full preflight, enforced window restore) on the Pi before the freeze. Never pooled; not used for inference or any design value."
+  },
+  "smoke5": {
+   "role": "diagnostic",
+   "seed": "task041-smoke5-1",
+   "conditions": [
+    "BWRX",
+    "VIDR",
+    "IMGR",
+    "VID",
+    "IMG",
+    "BWRL"
+   ],
+   "fixed_blocks": 1,
+   "purpose": "End-to-end smoke test of RC2 code paths on the Pi before the freeze (memreg 2.2, VID supervisor sampler, workload placement, IMG output check, sham regulator, mandatory PMU probe). Never pooled; not used for inference or for any design value."
+  },
+  "calib5": {
+   "role": "diagnostic",
+   "seed": "task041-calib5-1",
+   "conditions": [
+    "C0",
+    "CPU",
+    "BW",
+    "BWRH",
+    "BWRM",
+    "BWRL",
+    "VID",
+    "VIDR",
+    "IMG",
+    "IMGR"
+   ],
+   "fixed_blocks": 1,
+   "purpose": "Calibration block run under the DRAFT design (draft budgets 7000/3500/1500, VIDR/IMGR at 1500, memreg 1.2/1.3). Its manifests are bound to that draft and cannot validate under any later version of this file, by construction. Never pooled, never used for inference. Kept as a stage only so that its directories remain recognisable."
+  },
+  "pilot5": {
+   "role": "pilot",
+   "seed": "task041-pilot5-1",
+   "conditions": [
+    "C0",
+    "CPU",
+    "BW",
+    "BWRX",
+    "BWRH",
+    "BWRM",
+    "BWRL",
+    "VID",
+    "VIDR",
+    "IMG",
+    "IMGR",
+    "PC3"
+   ],
+   "fixed_blocks": 3,
+   "purpose": "Pilot for design mb-5 with the instrument positive control; reported separately, never pooled."
+  },
+  "matrix5": {
+   "role": "primary",
+   "seed": "task041-matrix5-1",
+   "conditions": [
+    "C0",
+    "CPU",
+    "BW",
+    "BWRX",
+    "BWRH",
+    "BWRM",
+    "BWRL",
+    "VID",
+    "VIDR",
+    "IMG",
+    "IMGR"
+   ],
+   "fixed_blocks": 15,
+   "purpose": "Confirmatory randomised complete-block comparison under a fixed clock, 15 blocks, one analysis at completion."
+  }
+ },
+ "positive_control": "PC3",
+ "positive_control_schedule": {
+  "condition": "PC3",
+  "signal": "SIGSTOP/SIGCONT",
+  "pause_ms": 20,
+  "start_elapsed_s": 25,
+  "last_elapsed_s": 294,
+  "period_s": 1,
+  "minimum_verified_in_window": 250
+ },
+ "manipulation_gate_overrides": {
+  "BWRX": {
+   "cpu_demand_min_fraction_per_thread": 0.0,
+   "bw_min_aggregate_GBps": {
+    "2": 0.0
+   },
+   "rationale": "a regulated co-runner (and the sham, which shares its regulator's CPU overhead) cannot meet the unregulated CPU-demand and bandwidth minimums; its delivered load is checked by the regulator gates instead"
+  },
+  "BWRH": {
+   "cpu_demand_min_fraction_per_thread": 0.0,
+   "bw_min_aggregate_GBps": {
+    "2": 0.0
+   },
+   "rationale": "a regulated co-runner (and the sham, which shares its regulator's CPU overhead) cannot meet the unregulated CPU-demand and bandwidth minimums; its delivered load is checked by the regulator gates instead"
+  },
+  "BWRM": {
+   "cpu_demand_min_fraction_per_thread": 0.0,
+   "bw_min_aggregate_GBps": {
+    "2": 0.0
+   },
+   "rationale": "a regulated co-runner (and the sham, which shares its regulator's CPU overhead) cannot meet the unregulated CPU-demand and bandwidth minimums; its delivered load is checked by the regulator gates instead"
+  },
+  "BWRL": {
+   "cpu_demand_min_fraction_per_thread": 0.0,
+   "bw_min_aggregate_GBps": {
+    "2": 0.0
+   },
+   "rationale": "a regulated co-runner (and the sham, which shares its regulator's CPU overhead) cannot meet the unregulated CPU-demand and bandwidth minimums; its delivered load is checked by the regulator gates instead"
+  }
+ },
+ "run_hygiene": {
+  "pi_pre_run_temp_max_c": 45.0,
+  "pi_cooldown_wait_max_s": 900,
+  "quiet_gate": "before every run the whole SoC must be at most 2 % busy over a 20 s window and the 1-minute load average at most 0.25, i.e. no background service (for example unattended-upgrades) is competing",
+  "quiet_window_s": 20,
+  "quiet_wait_max_s": 5400,
+  "no_new_throttle_bits": true,
+  "vehicle_state": "Disarmed throughout; no arming command, no motor/ESC/servo/propeller; the plant is simulated; the STM32 is not used",
+  "os_identity_recorded_per_run": [
+   "kernel",
+   "libc",
+   "uptime_s",
+   "governor"
+  ],
+  "power_safety": "precaution against an UNRESOLVED platform-stability risk: the Pi hard-reset (no orderly shutdown logged) about 15 s into the first run that held all four cores at 100 % on 2026-09-21, shortly after a backlog of OS/kernel/firmware updates was installed. The cause is not established (supply, the updates and other hypotheses are all untested). No condition may load all four cores; co-runner threads are capped at 3; any throttle or under-voltage flag ends a run's validity and stops the campaign for diagnosis",
+  "perf_event_paranoid": "0 during the window (task041-perf 0), restored to 4 at the end of the window",
+  "power_note": "2026-11-28 preflight found the Pi under-voltage (0x50005) on its previous supply; after a supply change it read 0x0. This supports, but does not prove, the supply hypothesis for the unresolved 2026-09-21 hard reset; the 3-thread cap and throttle gates stay unchanged"
+ },
+ "outcomes": {
+  "primary": {
+   "name": "target_actuator_interval_p99_9_ms",
+   "definition": "99.9th percentile (nearest-rank) of the inter-frame interval of consecutive HIL_ACTUATOR_CONTROLS on PX4's own clock (time_usec, 1 us resolution), computed by common_pil/metrics.py over the frozen 20-300 s window of each run",
+   "why": "RQ2 is about tail timing (P99/P99.9), not means; the target clock is free of host polling and transport jitter (host-observed arrival has ~1 ms polling resolution and 1.8 ms extra spread)."
+  },
+  "secondary_not_confirmatory": [
+   "target_actuator_interval_p99_ms",
+   "target_actuator_interval_stdev_ms",
+   "fraction of target intervals above 12 ms and above 15 ms (20 % and 50 % over the 10 ms period), recomputed from the raw log",
+   "host-observed arrival p95/p99.9 (transport-inclusive, 1 ms resolution)",
+   "PX4 per-task perf counters listed in secondary_perf_counters (mean, rms and max cycle time, restarted at the start of the window)",
+   "PX4 SYS_STATUS CPU load (informational; Linux accounting)"
+  ],
+  "descriptive_only": [
+   "max target interval and max host arrival gap (a single worst sample; heavy-tailed)"
+  ],
+  "manipulation_checks": [
+   "delivered stream bandwidth (kernel-visible bytes, not a hardware count)",
+   "co-runner CPU fraction per thread",
+   "temperature, frequency, throttling, per-CPU busy fraction, PSI, memory available"
+  ],
+  "secondary_perf_counters": {
+   "source": "PX4 `perf` counters, reset ~20 s after GO (start of the frozen window) and dumped at STOP; whole-window mean/rms/max of each task's execution time on the target, 1 us resolution",
+   "counters": {
+    "ekf2": "ekf2: EKF update",
+    "rate_control": "mc_rate_control: cycle",
+    "att_control": "mc_att_control: cycle",
+    "control_allocator": "control_allocator: cycle",
+    "sensors": "sensors",
+    "commander": "commander: cycle"
+   },
+   "fields": [
+    "avg_us",
+    "rms_us",
+    "max_us"
+   ],
+   "status": "declared secondary and exploratory: effect sizes with bootstrap CIs, no significance claim and no Holm inclusion. Motivation: these are the 'critical PX4 tasks' of RQ2 and cache pressure should appear in task execution time before it appears in the 10 ms publication interval."
+  }
+ },
+ "confirmatory_contrasts": [
+  {
+   "id": "memory_effect_fixed_clock",
+   "a": "BW",
+   "b": "CPU",
+   "meaning": "Experiment 1's working-set contrast replicated under a fixed clock (superiority)"
+  },
+  {
+   "id": "regulation_effect_beyond_overhead",
+   "a": "BWRX",
+   "b": "BWRL",
+   "meaning": "tail cost removed by the bandwidth cap itself: sham regulation (same regulator loop, never throttles) minus the lowest budget (superiority)"
+  }
+ ],
+ "statistics": {
+  "unit_of_analysis": "the randomised block: each block contains every condition exactly once, so contrasts are formed within blocks (paired) and blocks are the resampling unit",
+  "omnibus": "Friedman test across all eleven conditions (reported, not gating)",
+  "pairwise_test": "two-sided exact Wilcoxon signed-rank test on the within-block differences (zeros dropped, ties by midranks, exact null distribution by dynamic programme)",
+  "multiplicity": "Experiment-wide alpha 0.05 is split in two (independent review r1, finding 12): the two superiority contrasts form a Holm family at alpha 0.025; the two equivalence contrasts form a Bonferroni family at alpha 0.025. No claim is made that combines the families. Secondary contrasts carry descriptive 95 % CIs and no confirmatory label",
+  "effect_size": "Hodges-Lehmann estimate of the paired differences with block-bootstrap percentile CIs (10000 resamples, seed 20260921): descriptive 95 %; the superiority magnitude label uses the Bonferroni familywise 98.75 % CI (1 - 0.025/2)",
+  "sensitivity_unpaired": "the unpaired analysis of v1 (exact/asymptotic Mann-Whitney, Hodges-Lehmann shift, Cliff's delta, bootstrap over runs) is reported as a sensitivity view and never replaces the blocked result",
+  "normality": "Shapiro-Wilk is not needed for the nonparametric analysis; paired differences are plotted/reported in full",
+  "smallest_effect_of_interest_ms": 0.5,
+  "sesoi_rationale": "5 % of the 10 ms actuator period",
+  "labels": {
+   "effect_at_least_sesoi": "Holm-adjusted p < 0.025 AND the familywise 98.75 % CI entirely beyond +0.5 ms",
+   "non_zero_shift": "Holm-adjusted p < 0.025 and the 98.75 % CI excludes 0 but reaches into +/-0.5 ms",
+   "equivalent": "the 97.5 % CI (1 - 2 x 0.025/2) of the paired HL difference lies entirely inside (-0.5, +0.5) ms (two one-sided tests at 0.0125 each)"
+  },
+  "range_overlap_is_never_evidence": true,
+  "equivalence": "two one-sided tests by interval inclusion at alpha 0.0125 each (Bonferroni over the two equivalence contrasts): equivalence within +/-0.5 ms is supported when the 97.5 % block-bootstrap CI of the paired HL difference lies entirely inside (-0.5, +0.5) ms; otherwise 'equivalence not shown'",
+  "superiority_alpha": 0.025,
+  "equivalence_alpha": 0.025,
+  "superiority_direction": "positive"
+ },
+ "sample_size": {
+  "fixed_blocks": 15,
+  "total_runs": 165,
+  "rule": "exactly 15 valid complete blocks; no outcome-dependent extension and no interim analysis; fewer than 15 complete blocks give no confirmatory inference",
+  "why_15": "the block count of Experiment 1. The precision/power simulation from Experiment 1's paired differences (evidence/task041/power/power_sim.json) gives a probability of 0.88 / 0.995 / 1.0 that the superiority rule is met for true effects of 1.5 / 2.0 / 3.0 ms, and a probability of 1.0 that the equivalence rule is met for true shifts of 0 to 0.3 ms with a median 97.5 % CI width of 0.31 ms, under the stated assumption that VID/IMG - C0 vary like Experiment 1's CPU - C0 (sd 0.25 ms)"
+ },
+ "exclusions_and_attempts": {
+  "run_valid": "cw-1.5.0 manifest validates and comparison_eligibility.primary_comparative is true: every frozen flight gate, platform rules (quiet gate, no throttling, temperature <= 45 C, PX4 placement, perf window, fixed clock, mandatory PX4-core PMU probe), co-runner rules (MB1: self-test, checksums, window coverage, CPU-demand match and delivered load except for the declared regulated overrides; realistic workloads: tool and script identity, exact frozen invocation, observed placement of every thread, deterministic IMG output check, supervisor-clock throughput window, unregulated rate >= 98 % of nominal), regulator rules (identity, self-test, PMU access, verified SCHED_FIFO, clean exit, no counter-control failure, arming consistency, lateness, tolerance, recorded budget), and for PC3 alone the verified pulse record",
+  "slot_filled": "a slot is filled by exactly one valid run bound to that slot (design hash, stage, seed, block, condition and scheduled run order); at most 2 measured attempts per slot; an attempt aborted before any target interaction or measurement is recorded but does not use the budget",
+  "fail_closed": "resume refuses to continue and analysis refuses to run if any slot has more than one accepted run, an accepted run bound to a different design or schedule, an unreadable or hash-mismatched manifest, or an incomplete block",
+  "rejected_attempts": "kept, diagnosed and reported per condition; the rejection incidence by condition is analysed (Fisher exact) because differential rejection would itself bias the valid-run comparison",
+  "sensitivity_analysis": "the confirmatory contrasts are also computed on all measured runs that pass the flight gates even if a manipulation check failed (complete blocks only)"
+ },
+ "pilot_gates": {
+  "P1_lifecycle": "all 36 pilot slots (3 blocks x 12 conditions, PC3 included) reach a valid run within the attempt budget and no unexplained harness failure remains",
+  "P2_manipulation": "in every valid BW pilot run the delivered stream bandwidth is at least the calibrated minimum, and BW and CPU hold >= 0.95 core per thread; the core-wide L2 refills on PX4's cores and PX4's own EKF2 work-item duration (BW vs CPU, per block) are reported descriptively and do not gate",
+  "P3_instrument": "target timestamps monotonic in every run; C0 between-run SD of P99.9 <= 0.5 ms; every PC3 run has >= 250 verified 20 ms pulses and exceeds the largest C0 value of the pilot by >= 1 ms",
+  "P4_platform": "every run clean (throttle 0x0, quiet gate, temperature <= 45 C, PX4 placement); after the stage no px4, mb1, cr1, memreg, ffmpeg, pmuprobe or img_workload process survives, the throttle state is 0x0, and the governor and perf_event_paranoid are restored to ondemand and 4",
+  "P5_regulator": "every regulated run passed its regulator gates; the median true traffic is ordered BWRX > BWRH > BWRM > BWRL",
+  "P6_clock": "every run held the fixed 1.8 GHz clock",
+  "on_failure": "stop and report the methodological blocker; do not tune a threshold and do not promote pilot data"
+ },
+ "sequence_integrity": {
+  "why": "PX4 v1.17 numbers MAVLink packets with a per-channel counter that is read-modified-written without atomics; the main-thread streams and the MavlinkReceiver thread (PARAM_VALUE, MISSION_CURRENT, ...) send on the same channel of the single instance, so a reordered value or a value shared by two different packets is expected without any packet loss. The frozen tracker cannot tell that from loss or duplication (no channel identity on the wire, no message identity kept). See docs/TASK-034 section 9.4.",
+  "tracker": "rt-1: reorder-tolerant, message-digest-aware, horizon 0.5 s (common_pil/seqtrack.py)",
+  "run_valid_requires": [
+   "the event log is closed (seq_close written) so no pending gap is silently dropped",
+   "zero byte-identical duplicate datagrams",
+   "zero unresolved backward sequence values (not a late arrival of a reported gap, not a shared value of a distinct message)",
+   "zero lost sequence values (a gap not filled within the 0.5 s horizon, over the whole log including the warm-up)",
+   "zero duplicate target time_usec stamps among HIL_ACTUATOR_CONTROLS frames in the window",
+   "zero late-arrival or shared-value events not explained by the documented two-sender race (at least one of the two messages must be a receiver-thread message type)",
+   "target evidence of a single MAVLink instance: exactly one `mavlink start`, `mavlink status` reporting one instance on channel 0 with Forwarding Off, UDP transport, remote port and partner IP equal to the host plant endpoint"
+  ],
+  "benign_and_only_counted": "reordered late arrivals and shared values of distinct messages that satisfy the rules above; their counts, partner types and delays are recorded",
+  "frozen_rule_sensitivity": "the count of frozen-rule anomalies in the window is recorded and never hidden",
+  "limits": "this establishes that observed sequence irregularities are consistent with the documented same-channel race and contain no lost, duplicated-datagram or unexplained event; it does not prove the race is the cause and does not identify the emitting thread",
+  "expected_endpoint": {
+   "transport": "UDP",
+   "local_port": 14561,
+   "remote_port": 14560,
+   "partner_ip": "192.168.50.1"
+  }
+ },
+ "claims_not_made": [
+  "sensor_to_actuator_latency (host-observed and target-clock actuator intervals are not sensor-to-actuator latency)",
+  "control quality or free flight (unarmed S1; RQ4 needs armed/dynamic scenarios and timing-to-error models)",
+  "security overhead (RQ3: no signing, AEAD or KEM here)",
+  "hardware-counted DRAM traffic or cache misses (no unprivileged PMU on this Pi)",
+  "generalisation beyond the Pi 4B, this OS/kernel/governor and this PX4 workload",
+  "an MCU (STM32) result: the STM32 is not used",
+  "publication readiness",
+  "that the sequence irregularities are proven to be caused by the same-channel sequence-counter race",
+  "mb-5 is not pooled with mb-4 (different clock policy)",
+  "the regulator is a user-space MemGuard-style regulator evaluated for this co-runner only; no claim about kernel MemGuard or other co-runners",
+  "a failure to establish superiority is not evidence of no meaningful effect: with 15 blocks the frozen rule is met with probability about 0.24 for a true 1 ms effect (evidence/task041/power)"
+ ],
+ "apps": {
+  "spec": "common_pil/memreg/apps_spec.json",
+  "modes": [
+   "vid",
+   "img"
+  ]
+ },
+ "equivalence_contrasts": [
+  {
+   "id": "vid_total_effect",
+   "a": "VID",
+   "b": "C0",
+   "meaning": "tail cost of real-time video encoding on the co-runner cores (equivalence within +/-0.5 ms)"
+  },
+  {
+   "id": "img_total_effect",
+   "a": "IMG",
+   "b": "C0",
+   "meaning": "tail cost of real-time image processing on the co-runner cores (equivalence within +/-0.5 ms)"
+  }
+ ],
+ "secondary_contrasts": [
+  {
+   "id": "regulator_overhead_effect",
+   "a": "BW",
+   "b": "BWRX"
+  },
+  {
+   "id": "recovery_high_budget",
+   "a": "BW",
+   "b": "BWRH"
+  },
+  {
+   "id": "recovery_medium_budget",
+   "a": "BW",
+   "b": "BWRM"
+  },
+  {
+   "id": "recovery_low_budget",
+   "a": "BW",
+   "b": "BWRL"
+  },
+  {
+   "id": "residual_low_budget",
+   "a": "BWRL",
+   "b": "CPU"
+  },
+  {
+   "id": "cpu_effect_fixed_clock",
+   "a": "CPU",
+   "b": "C0"
+  },
+  {
+   "id": "vid_regulation_tail",
+   "a": "VIDR",
+   "b": "VID"
+  },
+  {
+   "id": "img_regulation_tail",
+   "a": "IMGR",
+   "b": "IMG"
+  }
+ ],
+ "dose_response": {
+  "conditions_in_order": [
+   "BWRX",
+   "BWRH",
+   "BWRM",
+   "BWRL"
+  ],
+  "test": "Page's L test with a seeded Monte Carlo within-block permutation p-value (ties by midranks; 20000 permutations, seed 20260921) for a decreasing P99.9 across the budget order; the normal approximation is reported alongside; secondary"
+ },
+ "schedule_method": "williams",
+ "schedule_note": "Seeded Williams design (common_pil/membw/schedule.py williams_order): blocks 1-11 use every row of a Williams square once, so each of the 11 conditions occupies each run position exactly once; blocks 12-15 continue with rows of the mirrored square. mb-1..mb-4 keep the per-block shuffle."
+}

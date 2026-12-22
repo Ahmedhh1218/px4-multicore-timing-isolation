@@ -1,0 +1,80 @@
+{
+ "spec_version": "memreg-spec-4-imx8mp",
+ "status": "FROZEN 2026-12-18 with mb-8i (plan 41.38; drafted in plan 41.11, amended by plan 41.23): the board variant of memreg-spec-4. Identical algorithm, flags, event number (0x17, ARMv8 common event), period, CPUs, RT policy and gates; differs in source (memreg_imx.c / pmuprobe_imx.c: the PMU device lookup also accepts armv8_cortex_a53; memreg_imx.c also delivers each stop to the target's threads with tgkill before the group kill, memreg 2.5.0-imx, plan 41.23), memreg_version, event_name, the board budgets (from the board calibration) and the board-built binaries. Filled from the board calibration (plans 41.25, 41.32) and frozen with mb-8i before any board design run.",
+ "memreg_version": "memreg-2.5.0-imx",
+ "source": "common_pil/memreg/memreg_imx.c",
+ "build_flags": [
+  "-O2",
+  "-std=gnu11",
+  "-Wall",
+  "-Wextra",
+  "-Werror",
+  "-pthread"
+ ],
+ "event": "0x17",
+ "event_name": "l2d_cache_refill (Cortex-A53; one 64-byte line fill into the shared L2)",
+ "period_us": 1000,
+ "cpus": "2,3",
+ "rt_policy": "SCHED_FIFO",
+ "rt_priority": 50,
+ "allowed_budgets": [
+  100000000,
+  23750,
+  17750,
+  13250
+ ],
+ "gates": {
+  "policy_verified": true,
+  "perf_event_paranoid_max": 0,
+  "lateness_p99_9_us_max": 500,
+  "window_coverage": "every period of the 20-300 s window present (at most one partial period missing)",
+  "vanished": false,
+  "true_events_per_cpu_period_mean_max_factor": 2.5,
+  "arming_violation_fraction_max": 0.001,
+  "first_period_offset_s_max": 1.0
+ },
+ "rationale": {
+  "event": "per-core L2 refills separate BW (12-17 M/s per core) from CPU (about 100/s, as idle); calibration 2026-11-29",
+  "rt": "at SCHED_OTHER the regulator woke up to 8-12 ms late beside the busy co-runner; at SCHED_FIFO 50 the p99 lateness was 42-126 us (dev calibration)",
+  "co_runner_unchanged": "mb1 stays SCHED_OTHER nice 0 as in Experiment 1; a low-weight co-runner did not stop on SIGSTOP (dev calibration finding 4)",
+  "budgets": "10000 / 7500 / 6000 hold the true co-runner traffic at about 85 / 65 / 50 % of the pooled sham reference in the memreg 2.3 sweep with the PX4-core probe running and no PX4 (evidence/task041/budget_sweep_v23); 1e8 is the sham",
+  "per_core_threads": "memreg 1.x drove both CPUs' counters from one thread (cross-CPU ioctls, 22-39 % of a core); 2.x uses one pinned thread per CPU",
+  "board": "the Pi rationale above is the frozen design history; the board budgets come from the board sham sweep by the same traffic-fraction rule (85/65/50 %)",
+  "stop_delivery_imx": "plan 41.23: on the board's 6.6 kernel kill(-pgid, SIGSTOP) reached mb1's sleeping main thread first and the group stop was late or cancelled by the boundary SIGCONT in about every second period (memreg 2.4.0 sweep: true traffic floor ~53 % of sham at budget 2000 with 48 % of periods above 3x the budget); thread-directed tgkill stops: 0 % such periods (evidence/task043/imx8mp/r1cal/stop_delivery/)"
+ },
+ "binaries": {
+  "compiler": "gcc (GCC) 13.3.0",
+  "memreg_sha256": "029ecfb8122a7a36bf904d42bef9ad15cdbb3cba03a9f7f23978633e8db5a472",
+  "pmuprobe_sha256": "7871f9aa879e62a6b48c0b93548ba9186792da265cd5e8a04c656eef2fb20ffe",
+  "note": "built on the board (gcc 13.3.0, user user1) with the frozen flags, the same commands as pi_memreg.build_memreg and pi_runtime.start_px4_pmu_probe: memreg 2.5.0-imx from memreg_imx.c 3442bc93... (plan 41.23; staged as memreg.c), byte-identical in two directories (2026-12-18); pmuprobe from pmuprobe_imx.c 867d1c56..., byte-identical in two directories (2026-12-18, plan 41.11). Superseded: memreg 2.4.0 board build 34b43f12... (group stop only; plan 41.23)"
+ },
+ "expected_duration_s": 360,
+ "pmuprobe_flags": [
+  "-O2",
+  "-std=gnu11",
+  "-Wall",
+  "-Wextra",
+  "-Werror"
+ ],
+ "pmuprobe_intervals": 330,
+ "allowed_budgets_note": "verify/freeze stage (plan 41.12): sham + BWRH, BWRM, BWRL from the bound sweep report",
+ "stop_delivery": {
+  "header_value": "tgkill-threads+group",
+  "min_tids": 3,
+  "overrun_factor": 3.0,
+  "overrun_period_fraction_max": 0.01,
+  "single_process_target": true,
+  "note": "plan 41.23 / review r7: board-only gates. memreg 2.5.0-imx stops the target's listed threads with tgkill, then the group. A run is accepted only if the log header names that delivery, the thread list did not overflow, at least 3 target threads were seen (mb1 bw: main + 2 workers; a failed /proc scan gives 0) and at most 1 % of CPU-periods in the window exceeded 3 x the budget (memreg 2.4.0 on this board: 34-48 %; Pi 2.4.0 Experiment 10: 0.002-0.17 %). The target is one process (MB1, exec'd by taskset), so the thread list covers the whole group."
+ },
+ "calibration_report": {
+  "path": "evidence/task043/imx8mp/r1cal/sweep_report.json",
+  "sha256": "8658bd6c746e14b9b53aa09d7d6b0673128486c38b44054ac00aeecb99cfd420",
+  "sweep_dir": "evidence/runs/task043/imx8mp/r1cal/sweep",
+  "selected": {
+   "BWRH": 23750,
+   "BWRM": 17750,
+   "BWRL": 13250,
+   "BWRX": 100000000
+  }
+ }
+}

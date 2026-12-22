@@ -1,0 +1,59 @@
+{
+ "targets_version": "task043-targets-1",
+ "default": "pi4",
+ "targets": {
+  "pi4": {
+   "description": "Raspberry Pi 4 (TASK-028..043 campaign target); values are the campaign's literals",
+   "device_tree_compatible": [
+    "raspberrypi,4-model-b",
+    "brcm,bcm2711"
+   ],
+   "ssh": "user1@192.168.50.2",
+   "target_ip": "192.168.50.2",
+   "host_ip": "192.168.50.1",
+   "px4_cpus": "0,1",
+   "co_runner_cpus": "2,3",
+   "fixed_khz": 1800000,
+   "health": "vcgencmd",
+   "env_identity": "pi_firmware",
+   "profile_suffix": "",
+   "window_prepare": null,
+   "window_restore": null,
+   "platform_id": "raspberry_pi4_linux",
+   "os": "Ubuntu 22.04 arm64",
+   "platform_description": "Raspberry Pi 4B, direct Ethernet, native PX4 POSIX process",
+   "build_reference": "evidence/TASK-028_PI_W1_BUILD.json",
+   "link_interface": "eth0",
+   "source_overrides": {}
+  },
+  "imx8mp": {
+   "description": "NXP FRDM i.MX 8M Plus (4x Cortex-A53 1.8 GHz, Yocto 6.6-scarthgap, kernel 6.6.36 PREEMPT); second platform",
+   "device_tree_compatible": [
+    "fsl,imx8mp"
+   ],
+   "ssh": "user1@192.168.60.2",
+   "target_ip": "192.168.60.2",
+   "host_ip": "192.168.60.1",
+   "px4_cpus": "0,1",
+   "co_runner_cpus": "2,3",
+   "fixed_khz": 1800000,
+   "health": "thermal_sysfs",
+   "env_identity": "imx_boot",
+   "profile_suffix": "-imx8mp",
+   "window_prepare": "sudo -n /usr/local/sbin/task043-quiet stop {window_id} >/dev/null",
+   "window_restore": "sudo -n /usr/local/sbin/task043-quiet start >/dev/null",
+   "platform_id": "nxp_imx8mp_linux",
+   "os": "NXP Yocto 6.6-scarthgap arm64",
+   "platform_description": "NXP FRDM i.MX 8M Plus, direct Ethernet, native PX4 POSIX process",
+   "build_reference": "evidence/task043/imx8mp/bringup.md",
+   "link_interface": "eth1",
+   "source_overrides": {
+    "common_pil/memreg/memreg.c": "common_pil/memreg/memreg_imx.c",
+    "common_pil/memreg/pmuprobe.c": "common_pil/memreg/pmuprobe_imx.c",
+    "common_pil/memreg/memreg_spec.json": "common_pil/memreg/memreg_spec_imx.json",
+    "common_pil/memguard/task043-memguard": "common_pil/memguard/task043-memguard-imx",
+    "common_pil/memguard/mgcount.c": "common_pil/memguard/mgcount_imx.c"
+   }
+  }
+ }
+}

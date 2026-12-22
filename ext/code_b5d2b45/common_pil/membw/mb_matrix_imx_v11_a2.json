@@ -1,0 +1,12 @@
+{
+ "amendment": "mb-11i-a2",
+ "plan": "41.72",
+ "applies_to_design": "mb-11i",
+ "applies_to_design_sha256": "e8e12dcbfb887065c932cf2911d060f2a86bb9150995ecc6b19b40806e744a8a",
+ "why_a_separate_file": "the design file's hash binds the accepted matrix11i runs and the bound canary report; this amendment changes only the stop-versus-retry decision for an attempt that failed before PX4 was READY, never what makes a measured run acceptable, so it is a separate, hash-pinned file (membw_matrix_runner.MB11I_A2_SHA256) naming the design hash it applies to",
+ "rule": "an mb-11i attempt whose subprocess failed AND whose target record says ready false with error 'startup deadline exceeded' (PX4's startup script did not complete within pi_runtime's 15 s, before any co-runner, regulator or measurement) AND whose run did not persist a measurement is NOT a campaign stop if an immediate post-attempt board inventory (memreg/teardown_check.py) shows: no owned process (every counted process 0), MemGuard not loaded, no quota cgroup, throttled 0x0, no query error. It is then a failed attempt of its slot (the slot is retried on resume, after the >= 10 min gap); at most max_per_slot per slot and max_per_stage per stage, counting the matrix11i b07-C0 attempt resolved by this amendment. Anything else (another error, a measurement persisted, an unclean inventory, the limits exceeded) stays a CAMPAIGN_STOP.",
+ "error": "startup deadline exceeded",
+ "max_per_slot": 1,
+ "max_per_stage": 2,
+ "evidence_of_class": "matrix11i-b07-C0-a1 (2026-12-20 16:20 UTC, C0, no co-runner) and mb-8i matrix8i-b07-BWRL-a1 (2026-12-18, retried under mb-8i's rule, its attempt 2 accepted): both 'startup deadline exceeded' with the startup script stalled after rc_input; about 2 in ~230 board PX4 starts, in conditions with and without a co-runner"
+}

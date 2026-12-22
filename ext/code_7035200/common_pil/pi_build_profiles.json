@@ -1,0 +1,44 @@
+{
+  "profile_version": "task028-pi-profiles-1",
+  "profiles": {
+    "W1": {
+      "binary_sha256": "a4148dbcdcd15962b978b39aed45a7ec20aac1f3f2826e05064b0e309dbedc0c",
+      "common_patch_set": ["0008", "0010", "0011"],
+      "params": {
+        "SYS_AUTOSTART": 1001,
+        "SYS_HITL": 1,
+        "EKF2_MULTI_IMU": 1,
+        "EKF2_PREDICT_US": 40000,
+        "IMU_GYRO_RATEMAX": 800,
+        "SENS_IMU_MODE": 0
+      },
+      "claim_boundary": "Corrected W1 candidate; not primary until versioned shared freeze and fresh STM32 reproduction."
+    },
+    "W1H": {
+      "binary_sha256": "5ee0e11a4df267aa6d87709e99f63fbaaed2089afdc664ca9b67577af5f0fcf1",
+      "common_patch_set": ["0008", "0010", "0011", "0012"],
+      "params": {
+        "SYS_AUTOSTART": 1001,
+        "SYS_HITL": 1,
+        "EKF2_MULTI_IMU": 1,
+        "EKF2_PREDICT_US": 40000,
+        "IMU_GYRO_RATEMAX": 800,
+        "SENS_IMU_MODE": 0
+      },
+      "claim_boundary": "TASK-035 amendment A2: W1 plus patch 0012 (POSIX HRT callout-queue fix). binary_sha256 is the Pi-native W1H ELF built in ladder L1 (attempt 2, ~/px4-build/task035-w1h-a2, source digest 934b3a46...) and inspected read-only in L2 (evidence/task035/a2_l1l2_attempt2_2026-09-28/); L3 soaked it Disarmed on the Pi (evidence/task035/a2_l3_run_2026-09-29/). Not a TASK-028/029/034 profile."
+    },
+    "W0": {
+      "binary_sha256": "d2ea096cc536003de0f4a03bf68abb0198b2e74746be8b81a642fb24fc66c57e",
+      "common_patch_set": ["0011"],
+      "params": {
+        "SYS_AUTOSTART": 1001,
+        "SYS_HITL": 1,
+        "EKF2_MULTI_IMU": 1,
+        "EKF2_PREDICT_US": 10000,
+        "IMU_GYRO_RATEMAX": 800,
+        "SENS_IMU_MODE": 0
+      },
+      "claim_boundary": "Corrected W0 candidate with only the shared IMU bootstrap correction; non-primary and not the historical stock W0 baseline."
+    }
+  }
+}

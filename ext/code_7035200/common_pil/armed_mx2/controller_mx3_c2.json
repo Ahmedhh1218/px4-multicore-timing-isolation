@@ -1,0 +1,38 @@
+{
+ "id": "mx3-1/c2",
+ "status": "FROZEN",
+ "design_version": "mx3-1",
+ "design_sha256": "8a344d834f9b6b61a6025130536bab707534a6a6b7603df9e01c7add2e3ec093",
+ "plans": [
+  "38",
+  "42"
+ ],
+ "what": "Controller amendment of Experiment 6, disclosed as a post-hoc protocol change after the exp6b safety stop (plan 42): exp6c is an amended replication and the only source of the primary estimate; exp6 and exp6b are never pooled with it. Unchanged from mx3-1: conditions, trains, commanded intervals, dose definition, gates, analysis. Controller: FastObserver (plan 38), SCHED_FIFO 10 on CPU 2 with a 0.5 ms switch interval while pulsing (plan 38), stop rule T_or_D (every thread in T, or in D and present in a clean pre-SIGSTOP snapshot, at least one in T, never t), tracer and child-process checks at enable, after every pulse and at the end of the train loop (never while a pulse is active), no diagnostic probe.",
+ "controller": {
+  "class": "pause.TrainPauseController",
+  "observer": "FastObserver",
+  "rt": {
+   "policy": "SCHED_FIFO",
+   "priority": 10,
+   "cpus": [
+    2
+   ]
+  },
+  "switch_interval_s": 0.0005,
+  "stop_rule": "T_or_D",
+  "diagnose": false
+ },
+ "sources_sha256": {
+  "common_pil/armed_mx2/pause.py": "b3e8e82c05414fe7aab3da346a354749e57b5a5d7abd5f462042d022baf67958",
+  "common_pil/armed_mx2/pi_session2.py": "b067aa628f61ddeeb772142f8ad8a21a77d406c7476342df1cffac213a45d2e7",
+  "common_pil/armed_mx2/train_bench_pi.py": "53da47ae4338899b7d4aa70fe6834638504c83749c280c1ffdf62ad8dc8f6d51"
+ },
+ "root": "evidence/runs/task043/exp6c",
+ "not_pooled_with": [
+  "evidence/runs/task043/exp6",
+  "evidence/runs/task043/exp6b"
+ ],
+ "sensitivity": "analysis3.stop_rule_sensitivity (plan 42.8): pulses verified with a thread in D per condition, the commanded dose with those pulses counted as zero, and the confirmatory P80 vs P20X4 contrast on the blocks without such pulses; descriptive",
+ "frozen_utc": "2026-12-10T23:20Z",
+ "review": "Codex plan-42 reviews r1-r6, READY TO RE-RUN at r6 (HEAD de327d1)"
+}

@@ -1,0 +1,70 @@
+{
+  "profile_version": "task028-pi-profiles-1",
+  "profiles": {
+    "W1": {
+      "binary_sha256": "a4148dbcdcd15962b978b39aed45a7ec20aac1f3f2826e05064b0e309dbedc0c",
+      "common_patch_set": ["0008", "0010", "0011"],
+      "params": {
+        "SYS_AUTOSTART": 1001,
+        "SYS_HITL": 1,
+        "EKF2_MULTI_IMU": 1,
+        "EKF2_PREDICT_US": 40000,
+        "IMU_GYRO_RATEMAX": 800,
+        "SENS_IMU_MODE": 0
+      },
+      "claim_boundary": "Corrected W1 candidate; not primary until versioned shared freeze and fresh STM32 reproduction."
+    },
+    "W1H": {
+      "binary_sha256": "5ee0e11a4df267aa6d87709e99f63fbaaed2089afdc664ca9b67577af5f0fcf1",
+      "common_patch_set": ["0008", "0010", "0011", "0012"],
+      "params": {
+        "SYS_AUTOSTART": 1001,
+        "SYS_HITL": 1,
+        "EKF2_MULTI_IMU": 1,
+        "EKF2_PREDICT_US": 40000,
+        "IMU_GYRO_RATEMAX": 800,
+        "SENS_IMU_MODE": 0
+      },
+      "claim_boundary": "TASK-035 amendment A2: W1 plus patch 0012 (POSIX HRT callout-queue fix). binary_sha256 is the Pi-native W1H ELF built in ladder L1 (attempt 2, ~/px4-build/task035-w1h-a2, source digest 934b3a46...) and inspected read-only in L2 (evidence/task035/a2_l1l2_attempt2_2026-09-28/); L3 soaked it Disarmed on the Pi (evidence/task035/a2_l3_run_2026-09-29/). Not a TASK-028/029/034 profile."
+    },
+    "W0": {
+      "binary_sha256": "d2ea096cc536003de0f4a03bf68abb0198b2e74746be8b81a642fb24fc66c57e",
+      "common_patch_set": ["0011"],
+      "params": {
+        "SYS_AUTOSTART": 1001,
+        "SYS_HITL": 1,
+        "EKF2_MULTI_IMU": 1,
+        "EKF2_PREDICT_US": 10000,
+        "IMU_GYRO_RATEMAX": 800,
+        "SENS_IMU_MODE": 0
+      },
+      "claim_boundary": "Corrected W0 candidate with only the shared IMU bootstrap correction; non-primary and not the historical stock W0 baseline."
+    },
+    "W1-imx8mp": {
+      "binary_sha256": "7013e1cbba6a9753d379affbc53c42467cab43066b50dc81d194756999ab8047",
+      "common_patch_set": ["0008", "0010", "0011"],
+      "params": {
+        "SYS_AUTOSTART": 1001,
+        "SYS_HITL": 1,
+        "EKF2_MULTI_IMU": 1,
+        "EKF2_PREDICT_US": 40000,
+        "IMU_GYRO_RATEMAX": 800,
+        "SENS_IMU_MODE": 0
+      },
+      "claim_boundary": "TASK-043 second platform: the W1 source (digest 2c58ecd2..., identical to the Pi's W1) and generated boardconfig (b2a109da..., identical) built natively on the NXP FRDM i.MX 8M Plus with GCC 13.3.0 (evidence/task043/imx8mp/bringup.md). The ELF differs from the Pi's a4148dbc (compiler and libc). Selected only on that board (pi_runtime.target_profile)."
+    },
+    "W1H-imx8mp": {
+      "binary_sha256": "89a2a084ea6153ca87e8017d3abd5d096282f192a4900f769bf9282cfbdd835c",
+      "common_patch_set": ["0008", "0010", "0011", "0012"],
+      "params": {
+        "SYS_AUTOSTART": 1001,
+        "SYS_HITL": 1,
+        "EKF2_MULTI_IMU": 1,
+        "EKF2_PREDICT_US": 40000,
+        "IMU_GYRO_RATEMAX": 800,
+        "SENS_IMU_MODE": 0
+      },
+      "claim_boundary": "TASK-043 second platform: the W1H source (digest 934b3a46..., identical to the Pi's task035-w1h-a2) built natively on the NXP FRDM i.MX 8M Plus with GCC 13.3.0 (evidence/task043/imx8mp/bringup.md). Not yet through the A2 ladder's L2 inspection and L3 disarmed soak on that board; armed use waits for them. Selected only on that board (pi_runtime.target_profile)."
+    }
+  }
+}

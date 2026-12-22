@@ -1,0 +1,364 @@
+{
+  "bootstrap": 10000,
+  "chosen_blocks": 14,
+  "criterion_min_power": 0.903,
+  "descriptive_contrasts": [],
+  "design": "mx2i",
+  "pi_paired_log_ratio_sd": {
+    "bw_vs_c0": 0.06682846582146995,
+    "bwq_vs_c0": 0.0525942526129832,
+    "bwrh_vs_c0": 0.05246728452685735
+  },
+  "plan": "41.70",
+  "power_code": "common_pil/armed_mx2/power_mx2.py",
+  "power_code_sha256": "4dfa11da51cbbf7b5af8254d814ac72e4fb7523fc5cf2d70ad780d08c3cfc66d",
+  "primary": {
+    "blocks": 14,
+    "criterion": {
+      "effect_BW": 0.973,
+      "effect_BWQ": 0.971,
+      "effect_BWRH": 0.971,
+      "equivalence_BW": 0.978,
+      "equivalence_BWQ": 0.989,
+      "equivalence_BWRH": 0.993,
+      "familyA_detection": 0.903
+    },
+    "criterion_min_power": 0.903,
+    "descriptive_contrasts": [],
+    "familyA_detection_power_true10pct_at_P80": {
+      "ci95_clopper_pearson": [
+        0.8829521560197129,
+        0.9206355281706362
+      ],
+      "k": 903,
+      "n": 1000,
+      "rate": 0.903
+    },
+    "familyA_false_detection_true0": {
+      "ci95_clopper_pearson": [
+        0.0006190999316496031,
+        0.008742023238478336
+      ],
+      "k": 3,
+      "n": 1000,
+      "rate": 0.003
+    },
+    "familyB_all_three_equivalent_true0": {
+      "ci95_clopper_pearson": [
+        0.9516576183857783,
+        0.9755024721052412
+      ],
+      "k": 965,
+      "n": 1000,
+      "rate": 0.965
+    },
+    "familyB_any_false_effect_label_true0": {
+      "ci95_clopper_pearson": [
+        0.0,
+        0.003682083896865696
+      ],
+      "k": 0,
+      "n": 1000,
+      "rate": 0.0
+    },
+    "familyB_effect_ge_sesoi_power_true20pct": {
+      "BW": {
+        "ci95_clopper_pearson": [
+          0.9609582531940299,
+          0.9821330940747504
+        ],
+        "k": 973,
+        "n": 1000,
+        "rate": 0.973
+      },
+      "BWQ": {
+        "ci95_clopper_pearson": [
+          0.9586152808835982,
+          0.9804940626756153
+        ],
+        "k": 971,
+        "n": 1000,
+        "rate": 0.971
+      },
+      "BWRH": {
+        "ci95_clopper_pearson": [
+          0.9586152808835982,
+          0.9804940626756153
+        ],
+        "k": 971,
+        "n": 1000,
+        "rate": 0.971
+      }
+    },
+    "familyB_equivalence_power_true0": {
+      "BW": {
+        "ci95_clopper_pearson": [
+          0.9668803354850122,
+          0.9861625858279262
+        ],
+        "k": 978,
+        "n": 1000,
+        "rate": 0.978
+      },
+      "BWQ": {
+        "ci95_clopper_pearson": [
+          0.9804033717779834,
+          0.9944964058076864
+        ],
+        "k": 989,
+        "n": 1000,
+        "rate": 0.989
+      },
+      "BWRH": {
+        "ci95_clopper_pearson": [
+          0.9856308050210814,
+          0.9971811412403795
+        ],
+        "k": 993,
+        "n": 1000,
+        "rate": 0.993
+      }
+    },
+    "paired_sd_used": 0.06682846582146995,
+    "per_run_sd_used": 0.047254861358654816
+  },
+  "scale": 1.0,
+  "seed": 20261220,
+  "sensitivity_rows_not_used_for_n": {
+    "x1.5_n14": {
+      "blocks": 14,
+      "criterion": {
+        "effect_BW": 0.688,
+        "effect_BWQ": 0.677,
+        "effect_BWRH": 0.711,
+        "equivalence_BW": 0.655,
+        "equivalence_BWQ": 0.695,
+        "equivalence_BWRH": 0.708,
+        "familyA_detection": 0.527
+      },
+      "criterion_min_power": 0.527,
+      "descriptive_contrasts": [
+        "effect_BW",
+        "effect_BWQ",
+        "effect_BWRH",
+        "equivalence_BW",
+        "equivalence_BWQ",
+        "equivalence_BWRH",
+        "familyA_detection"
+      ],
+      "familyA_detection_power_true10pct_at_P80": {
+        "ci95_clopper_pearson": [
+          0.4955145839930305,
+          0.5583260325172668
+        ],
+        "k": 527,
+        "n": 1000,
+        "rate": 0.527
+      },
+      "familyA_false_detection_true0": {
+        "ci95_clopper_pearson": [
+          0.0006190999316496031,
+          0.008742023238478336
+        ],
+        "k": 3,
+        "n": 1000,
+        "rate": 0.003
+      },
+      "familyB_all_three_equivalent_true0": {
+        "ci95_clopper_pearson": [
+          0.3478437748469204,
+          0.40887684189020457
+        ],
+        "k": 378,
+        "n": 1000,
+        "rate": 0.378
+      },
+      "familyB_any_false_effect_label_true0": {
+        "ci95_clopper_pearson": [
+          0.0,
+          0.003682083896865696
+        ],
+        "k": 0,
+        "n": 1000,
+        "rate": 0.0
+      },
+      "familyB_effect_ge_sesoi_power_true20pct": {
+        "BW": {
+          "ci95_clopper_pearson": [
+            0.6582616238554309,
+            0.7166268236127107
+          ],
+          "k": 688,
+          "n": 1000,
+          "rate": 0.688
+        },
+        "BWQ": {
+          "ci95_clopper_pearson": [
+            0.6470276352361597,
+            0.7059260632520401
+          ],
+          "k": 677,
+          "n": 1000,
+          "rate": 0.677
+        },
+        "BWRH": {
+          "ci95_clopper_pearson": [
+            0.6818122287728849,
+            0.738939621986751
+          ],
+          "k": 711,
+          "n": 1000,
+          "rate": 0.711
+        }
+      },
+      "familyB_equivalence_power_true0": {
+        "BW": {
+          "ci95_clopper_pearson": [
+            0.6246139976951355,
+            0.6844700767243275
+          ],
+          "k": 655,
+          "n": 1000,
+          "rate": 0.655
+        },
+        "BWQ": {
+          "ci95_clopper_pearson": [
+            0.6654202687626467,
+            0.7234266304683377
+          ],
+          "k": 695,
+          "n": 1000,
+          "rate": 0.695
+        },
+        "BWRH": {
+          "ci95_clopper_pearson": [
+            0.6787355669415411,
+            0.7360341145694163
+          ],
+          "k": 708,
+          "n": 1000,
+          "rate": 0.708
+        }
+      },
+      "paired_sd_used": 0.10024269873220493,
+      "per_run_sd_used": 0.07088229203798223
+    },
+    "x1.5_n28": {
+      "blocks": 28,
+      "criterion": {
+        "effect_BW": 0.961,
+        "effect_BWQ": 0.955,
+        "effect_BWRH": 0.959,
+        "equivalence_BW": 0.98,
+        "equivalence_BWQ": 0.98,
+        "equivalence_BWRH": 0.972,
+        "familyA_detection": 0.955
+      },
+      "criterion_min_power": 0.955,
+      "descriptive_contrasts": [],
+      "familyA_detection_power_true10pct_at_P80": {
+        "ci95_clopper_pearson": [
+          0.9402471673065922,
+          0.9669903745688513
+        ],
+        "k": 955,
+        "n": 1000,
+        "rate": 0.955
+      },
+      "familyA_false_detection_true0": {
+        "ci95_clopper_pearson": [
+          0.0028188587596205687,
+          0.014369194978918587
+        ],
+        "k": 7,
+        "n": 1000,
+        "rate": 0.007
+      },
+      "familyB_all_three_equivalent_true0": {
+        "ci95_clopper_pearson": [
+          0.9234395095960652,
+          0.9539049645775157
+        ],
+        "k": 940,
+        "n": 1000,
+        "rate": 0.94
+      },
+      "familyB_any_false_effect_label_true0": {
+        "ci95_clopper_pearson": [
+          0.0,
+          0.003682083896865696
+        ],
+        "k": 0,
+        "n": 1000,
+        "rate": 0.0
+      },
+      "familyB_effect_ge_sesoi_power_true20pct": {
+        "BW": {
+          "ci95_clopper_pearson": [
+            0.947069064214555,
+            0.9721228512046636
+          ],
+          "k": 961,
+          "n": 1000,
+          "rate": 0.961
+        },
+        "BWQ": {
+          "ci95_clopper_pearson": [
+            0.9402471673065922,
+            0.9669903745688513
+          ],
+          "k": 955,
+          "n": 1000,
+          "rate": 0.955
+        },
+        "BWRH": {
+          "ci95_clopper_pearson": [
+            0.9447875406847008,
+            0.9704198314659638
+          ],
+          "k": 959,
+          "n": 1000,
+          "rate": 0.959
+        }
+      },
+      "familyB_equivalence_power_true0": {
+        "BW": {
+          "ci95_clopper_pearson": [
+            0.9692799673173909,
+            0.9877417320275936
+          ],
+          "k": 980,
+          "n": 1000,
+          "rate": 0.98
+        },
+        "BWQ": {
+          "ci95_clopper_pearson": [
+            0.9692799673173909,
+            0.9877417320275936
+          ],
+          "k": 980,
+          "n": 1000,
+          "rate": 0.98
+        },
+        "BWRH": {
+          "ci95_clopper_pearson": [
+            0.9597851126261567,
+            0.9813153138044624
+          ],
+          "k": 972,
+          "n": 1000,
+          "rate": 0.972
+        }
+      },
+      "paired_sd_used": 0.10024269873220493,
+      "per_run_sd_used": 0.07088229203798223
+    }
+  },
+  "sesoi_log": 0.09531017980432493,
+  "sims": 1000,
+  "source": "evidence/task042/MX/analysis.json",
+  "source_sha256": "46003861e39f4b4f6396d1c4f74d28173415c78a7a44ccc4807d81fd4dc3fb66",
+  "stats2_sha256": "3defbcf226c3866b2d94fc8bb5ff5868d1038281670146109c1e9720c45f6877",
+  "stats_sha256": "0cfc0f9d103e80ed481219477a6b05bdcb0bcff8b6fe49af37cf5955f893165c",
+  "wrapper_sha256": "2159777edb7c9b157d52f1cccfe483f2165d68032ccfff76f33324ee5465545b"
+}

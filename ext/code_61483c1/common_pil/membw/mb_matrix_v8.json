@@ -1,0 +1,519 @@
+{
+ "matrix_version": "mb-8",
+ "design_version": "mb-8",
+ "status": "FROZEN 2026-12-03 after independent review round 3 ('ready to freeze'); Experiment 3c of TASK-041",
+ "supersedes": "none: mb-8 is a new experiment (Experiment 3c), designed after Experiment 3b (mb-6, mb-7) stopped by its preregistered rule because a CPU quota could not be held at a matched stream throughput across sessions (evidence/task041b/pilot_v7/co_runner_throughput_by_session.json; co-runner throughput only). No mb-6/mb-7 PX4 outcome was opened for the design of mb-8 beyond the pilot gate statistics (C0 between-run SD). mb-8 needs no matching for the streaming co-runner: the regulator is run at three budgets that bracket the quota levels' throughput, and each quota level is compared with the regulator curve interpolated, within each block, at the throughput that quota level actually delivered. It reuses mb-5/mb-7's platform, clock policy, regulator (memreg 2.4.0), quota helper, host-timing gate and workloads, and is never pooled with mb-5, mb-6 or mb-7.",
+ "contract_version": "cw-1.5.0",
+ "scenario": "S1-unarmed-hold-300s-v4",
+ "workload": "W1-bootstrap-corrected",
+ "co_runner": {
+  "id": "MB1",
+  "spec_version": "mb-spec-1"
+ },
+ "regulator": {
+  "id": "memreg",
+  "spec": "common_pil/memreg/memreg_spec.json",
+  "source": "common_pil/memreg/memreg.c",
+  "version": "memreg-2.4.0"
+ },
+ "research_question": "At equal delivered co-runner throughput, does bandwidth-aware regulation (memreg, an L2-refill budget per 1 ms period) protect PX4's actuator-interval tail better than, equally to, or worse than a plain CPU-time cap of the same co-runner (cgroup v2 cpu.max, 10 ms period)? For the streaming co-runner, equal throughput is obtained by interpolation on the regulator's dose-response curve within each block (no matching); for real-time video encoding, by a directly matched pair (matched in both Experiment 3b pilots).",
+ "clock_policy": {
+  "governor": "performance",
+  "expected_cpu_freq_khz": 1800000,
+  "set_by": "sudo -n /usr/local/sbin/task041-clock performance at the start of each window (root helper, reset to ondemand at the end of the window and at reboot)",
+  "run_valid_requires": "governor == performance before and after the run and every sampled CPU frequency during the run == expected_cpu_freq_khz on all four cores"
+ },
+ "conditions": {
+  "C0": {
+   "mode": null,
+   "threads": 0,
+   "placement": "alone_iso",
+   "meaning": "Pi alone: PX4 confined to CPUs 0-1, no co-runner (interleaved control in every block)."
+  },
+  "BW": {
+   "mode": "bw",
+   "threads": 2,
+   "placement": "iso",
+   "meaning": "Bandwidth co-runner: 2 threads on CPUs 2-3 running the identical triad kernel streaming 96 MiB per thread (far above the shared 1 MiB L2), 100 % duty."
+  },
+  "BWRL": {
+   "mode": "bw",
+   "threads": 2,
+   "placement": "iso",
+   "regulator_budget": 6000,
+   "meaning": "BW under memreg at 6000: about 50 % of the pooled sham reference traffic (the lowest, strongest budget). [mb-8: regulator reference point]"
+  },
+  "BWRM": {
+   "mode": "bw",
+   "threads": 2,
+   "placement": "iso",
+   "regulator_budget": 7500,
+   "meaning": "BW under memreg at 7500: about 65 % of the pooled sham reference traffic. [mb-8: regulator reference point]"
+  },
+  "BWRH": {
+   "mode": "bw",
+   "threads": 2,
+   "placement": "iso",
+   "regulator_budget": 10000,
+   "meaning": "BW under memreg at 10000 L2 refills per core per 1 ms period: about 85 % of the pooled sham reference traffic (budget_sweep_v23, memreg 2.3 with the probe, no PX4). [mb-8: regulator reference point]"
+  },
+  "BWRX": {
+   "mode": "bw",
+   "threads": 2,
+   "placement": "iso",
+   "regulator_budget": 100000000,
+   "meaning": "Sham regulation (overhead control): BW under memreg with a budget it can never reach (1e8 refills per core per period), so memreg runs its full per-period loop on CPUs 2-3 but never throttles. BW - BWRX is the regulator's overhead effect; BWRX - BWRL is the effect of the bandwidth cap beyond that overhead. [mb-8: regulator reference point]"
+  },
+  "BWQ1": {
+   "mode": "bw",
+   "threads": 2,
+   "placement": "iso",
+   "cpu_quota": {
+    "quota_us": 6800,
+    "period_us": 10000
+   },
+   "meaning": "BW under cpu.max 6800/10000 us (quota level 1; expected about 1.25 GB/s from the Experiment 3b sessions: 5800 -> 0.97-1.10, 8300 -> 1.63; placed between BWRL and BWRM)"
+  },
+  "BWQ2": {
+   "mode": "bw",
+   "threads": 2,
+   "placement": "iso",
+   "cpu_quota": {
+    "quota_us": 9800,
+    "period_us": 10000
+   },
+   "meaning": "BW under cpu.max 9800/10000 us (quota level 2; delivered 2.13 GB/s in pilot7; placed between BWRH and BWRX)"
+  },
+  "VIDR": {
+   "mode": "vid",
+   "threads": 2,
+   "placement": "iso",
+   "regulator_budget": 6000,
+   "meaning": "VID under memreg at the lowest budget (6000): what the strongest cap costs a real-time companion task."
+  },
+  "VIDQ": {
+   "mode": "vid",
+   "threads": 2,
+   "placement": "iso",
+   "cpu_quota": {
+    "quota_us": 10900,
+    "period_us": 10000
+   },
+   "meaning": "VID under a CPU quota (10 ms period) calibrated to deliver the same encoded frame rate as VIDR; no regulator."
+  }
+ },
+ "stages": {
+  "pilot8": {
+   "role": "pilot",
+   "seed": "task041-pilot8-1",
+   "conditions": [
+    "C0",
+    "BW",
+    "BWRL",
+    "BWRM",
+    "BWRH",
+    "BWRX",
+    "BWQ1",
+    "BWQ2",
+    "VIDR",
+    "VIDQ"
+   ],
+   "fixed_blocks": 3,
+   "purpose": "Pilot for design mb-8; reported separately, never pooled."
+  },
+  "matrix8": {
+   "role": "primary",
+   "seed": "task041-matrix8-1",
+   "conditions": [
+    "C0",
+    "BW",
+    "BWRL",
+    "BWRM",
+    "BWRH",
+    "BWRX",
+    "BWQ1",
+    "BWQ2",
+    "VIDR",
+    "VIDQ"
+   ],
+   "fixed_blocks": 20,
+   "purpose": "Confirmatory matrix of design mb-8: 20 blocks x 10 conditions = 200 runs: a Williams square and its mirror, so each condition occupies each position twice and every ordered pair of neighbours occurs exactly twice."
+  }
+ },
+ "manipulation_gate_overrides": {
+  "BWRL": {
+   "cpu_demand_min_fraction_per_thread": 0.0,
+   "bw_min_aggregate_GBps": {
+    "2": 0.0
+   },
+   "rationale": "a regulated co-runner (and the sham, which shares its regulator's CPU overhead) cannot meet the unregulated CPU-demand and bandwidth minimums; its delivered load is checked by the regulator gates instead"
+  },
+  "BWRM": {
+   "cpu_demand_min_fraction_per_thread": 0.0,
+   "bw_min_aggregate_GBps": {
+    "2": 0.0
+   },
+   "rationale": "a regulated co-runner (and the sham, which shares its regulator's CPU overhead) cannot meet the unregulated CPU-demand and bandwidth minimums; its delivered load is checked by the regulator gates instead"
+  },
+  "BWRH": {
+   "cpu_demand_min_fraction_per_thread": 0.0,
+   "bw_min_aggregate_GBps": {
+    "2": 0.0
+   },
+   "rationale": "a regulated co-runner (and the sham, which shares its regulator's CPU overhead) cannot meet the unregulated CPU-demand and bandwidth minimums; its delivered load is checked by the regulator gates instead"
+  },
+  "BWRX": {
+   "cpu_demand_min_fraction_per_thread": 0.0,
+   "bw_min_aggregate_GBps": {
+    "2": 0.0
+   },
+   "rationale": "a regulated co-runner (and the sham, which shares its regulator's CPU overhead) cannot meet the unregulated CPU-demand and bandwidth minimums; its delivered load is checked by the regulator gates instead"
+  },
+  "BWQ1": {
+   "cpu_demand_min_fraction_per_thread": 0.0,
+   "bw_min_aggregate_GBps": {
+    "2": 0.0
+   },
+   "rationale": "a regulated or CPU-quota-limited co-runner cannot meet the unregulated CPU-demand and bandwidth minimums; its delivered load is checked by the regulator or quota gates and by the matching gate"
+  },
+  "BWQ2": {
+   "cpu_demand_min_fraction_per_thread": 0.0,
+   "bw_min_aggregate_GBps": {
+    "2": 0.0
+   },
+   "rationale": "a regulated or CPU-quota-limited co-runner cannot meet the unregulated CPU-demand and bandwidth minimums; its delivered load is checked by the regulator or quota gates and by the matching gate"
+  }
+ },
+ "run_hygiene": {
+  "pi_pre_run_temp_max_c": 45.0,
+  "pi_cooldown_wait_max_s": 900,
+  "quiet_gate": "before every run the whole SoC must be at most 2 % busy over a 20 s window and the 1-minute load average at most 0.25, i.e. no background service (for example unattended-upgrades) is competing",
+  "quiet_window_s": 20,
+  "quiet_wait_max_s": 5400,
+  "no_new_throttle_bits": true,
+  "vehicle_state": "Disarmed throughout; no arming command, no motor/ESC/servo/propeller; the plant is simulated; the STM32 is not used",
+  "os_identity_recorded_per_run": [
+   "kernel",
+   "libc",
+   "uptime_s",
+   "governor"
+  ],
+  "power_safety": "precaution against an UNRESOLVED platform-stability risk: the Pi hard-reset (no orderly shutdown logged) about 15 s into the first run that held all four cores at 100 % on 2026-09-21, shortly after a backlog of OS/kernel/firmware updates was installed. The cause is not established (supply, the updates and other hypotheses are all untested). No condition may load all four cores; co-runner threads are capped at 3; any throttle or under-voltage flag ends a run's validity and stops the campaign for diagnosis",
+  "perf_event_paranoid": "0 during the window (task041-perf 0), restored to 4 at the end of the window",
+  "power_note": "2026-11-28 preflight found the Pi under-voltage (0x50005) on its previous supply; after a supply change it read 0x0. This supports, but does not prove, the supply hypothesis for the unresolved 2026-09-21 hard reset; the 3-thread cap and throttle gates stay unchanged",
+  "host_timing": "see host_timing_gate: the HIL plant host must not be descheduled (preflight probe before each attempt; per-run validity gate)",
+  "os_note": "Pi kernel 5.15.0-1114-raspi (recorded per run); Windows host power-mode overlay Best performance on AC (set 2026-12-02 after host-timing degradation; see evidence/task041b/host_guard)"
+ },
+ "outcomes": {
+  "primary": {
+   "name": "target_actuator_interval_p99_9_ms",
+   "definition": "99.9th percentile (nearest-rank) of the inter-frame interval of consecutive HIL_ACTUATOR_CONTROLS on PX4's own clock (time_usec, 1 us resolution), computed by common_pil/metrics.py over the frozen 20-300 s window of each run",
+   "why": "RQ2 is about tail timing (P99/P99.9), not means; the target clock is free of host polling and transport jitter (host-observed arrival has ~1 ms polling resolution and 1.8 ms extra spread)."
+  },
+  "secondary_not_confirmatory": [
+   "target_actuator_interval_p99_ms",
+   "target_actuator_interval_stdev_ms",
+   "fraction of target intervals above 12 ms and above 15 ms (20 % and 50 % over the 10 ms period), recomputed from the raw log",
+   "host-observed arrival p95/p99.9 (transport-inclusive, 1 ms resolution)",
+   "PX4 per-task perf counters listed in secondary_perf_counters (mean, rms and max cycle time, restarted at the start of the window)",
+   "PX4 SYS_STATUS CPU load (informational; Linux accounting)"
+  ],
+  "descriptive_only": [
+   "max target interval and max host arrival gap (a single worst sample; heavy-tailed)"
+  ],
+  "manipulation_checks": [
+   "delivered stream bandwidth (kernel-visible bytes, not a hardware count)",
+   "co-runner CPU fraction per thread",
+   "temperature, frequency, throttling, per-CPU busy fraction, PSI, memory available"
+  ],
+  "secondary_perf_counters": {
+   "source": "PX4 `perf` counters, reset ~20 s after GO (start of the frozen window) and dumped at STOP; whole-window mean/rms/max of each task's execution time on the target, 1 us resolution",
+   "counters": {
+    "ekf2": "ekf2: EKF update",
+    "rate_control": "mc_rate_control: cycle",
+    "att_control": "mc_att_control: cycle",
+    "control_allocator": "control_allocator: cycle",
+    "sensors": "sensors",
+    "commander": "commander: cycle"
+   },
+   "fields": [
+    "avg_us",
+    "rms_us",
+    "max_us"
+   ],
+   "status": "declared secondary and exploratory: effect sizes with bootstrap CIs, no significance claim and no Holm inclusion. Motivation: these are the 'critical PX4 tasks' of RQ2 and cache pressure should appear in task execution time before it appears in the 10 ms publication interval."
+  }
+ },
+ "confirmatory_contrasts": [
+  {
+   "id": "quota_vs_cap_q1",
+   "a": "BWQ1",
+   "b": "R_INTERP",
+   "meaning": "quota level 1 minus the regulator curve at the same delivered stream throughput (within block); positive = the bandwidth cap protects the tail better"
+  },
+  {
+   "id": "quota_vs_cap_q2",
+   "a": "BWQ2",
+   "b": "R_INTERP",
+   "meaning": "quota level 2 minus the regulator curve at the same delivered stream throughput"
+  },
+  {
+   "id": "quota_vs_cap_vid",
+   "a": "VIDQ",
+   "b": "VIDR",
+   "meaning": "CPU quota minus bandwidth cap at matched video frame rate"
+  }
+ ],
+ "statistics": {
+  "unit_of_analysis": "the randomised block: each block contains every condition exactly once, so contrasts are formed within blocks (paired) and blocks are the resampling unit",
+  "omnibus": "Friedman test across all ten conditions (reported, not gating)",
+  "pairwise_test": "two-sided exact Wilcoxon signed-rank test on the within-block differences (zeros dropped, ties by midranks, exact null distribution by dynamic programme)",
+  "multiplicity": "Experiment-wide alpha 0.05 is split in two: the three quota-versus-cap contrasts form a Holm superiority family at alpha 0.025 (two-sided) and the same three contrasts form a Bonferroni equivalence family at alpha 0.025. Each contrast receives exactly one verdict from labels. Secondary contrasts and frontier views are descriptive",
+  "effect_size": "Hodges-Lehmann estimate of the paired (within-block) differences with block-bootstrap percentile CIs (10000 resamples, seed 20260921): descriptive 95 %; the superiority label uses the familywise 99.17 % CI (1 - 0.025/3); the equivalence label uses the 98.33 % CI (1 - 2 x 0.025/3)",
+  "sensitivity_unpaired": "the unpaired analysis of v1 (exact/asymptotic Mann-Whitney, Hodges-Lehmann shift, Cliff's delta, bootstrap over runs) is reported as a sensitivity view and never replaces the blocked result",
+  "normality": "Shapiro-Wilk is not needed for the nonparametric analysis; paired differences are plotted/reported in full",
+  "smallest_effect_of_interest_ms": 0.5,
+  "sesoi_rationale": "5 % of the 10 ms actuator period",
+  "labels": {
+   "cap_better": "Holm-adjusted p < 0.025 AND the 99.17 % CI lies at or above +0.5 ms (lower bound >= +0.5)",
+   "quota_better": "Holm-adjusted p < 0.025 AND the 99.17 % CI lies at or below -0.5 ms (upper bound <= -0.5)",
+   "equivalent": "the 98.33 % CI lies strictly inside (-0.5, +0.5) ms",
+   "non_zero_shift_below_sesoi": "Holm-adjusted p < 0.025, the 99.17 % CI excludes 0 and lies strictly inside (-0.5, +0.5) ms, and equivalence is not supported",
+   "non_zero_shift_magnitude_unresolved": "Holm-adjusted p < 0.025 and the 99.17 % CI excludes 0 but straddles +0.5 or -0.5 ms",
+   "inconclusive": "none of the above",
+   "precedence": "not_estimable, cap_better, quota_better, equivalent, non_zero_shift_below_sesoi, non_zero_shift_magnitude_unresolved, inconclusive (first that applies)",
+   "matching_condition": "quota_vs_cap_vid is reported as an equal-output comparison only if the VIDQ/VIDR matching gate holds; quota_vs_cap_q1 and q2 only under frontier.equal_output_claim; a q1/q2 verdict cap_better, quota_better, equivalent or non_zero_shift_below_sesoi that fails frontier.curvature_robustness is reported as 'linear-interpolation evidence only'",
+   "not_estimable": "fewer than two usable blocks (interpolated contrasts only), or the contrast was removed by frontier.pilot_rebracketing"
+  },
+  "range_overlap_is_never_evidence": true,
+  "equivalence": "two one-sided tests by interval inclusion at alpha 0.025/3 each (Bonferroni over the three equivalence contrasts): equivalence within +/-0.5 ms is supported when the 98.33 % block-bootstrap CI of the paired HL difference lies entirely inside (-0.5, +0.5) ms",
+  "superiority_alpha": 0.025,
+  "equivalence_alpha": 0.025,
+  "superiority_direction": "two-sided",
+  "estimand": "the complete mechanisms as a practitioner deploys them: R = MB1/VID under memreg (including memreg's two SCHED_FIFO control threads on CPUs 2-3 and their overhead); Q = the same co-runner under cgroup cpu.max. Equal output means, for the streaming co-runner, the regulator curve read in each block at the quota level's median delivered stream GB/s over all blocks (t*); for VID, the matched delivered fps fraction. Equal output is equal useful co-runner output, not equal CPU, cache or energy cost. A difference is attributable to the mechanism as a whole, not to bandwidth awareness alone",
+  "interpolation_note": "the interpolated regulator value is a weighted average of the two regulator runs of the block that bracket t*; all blocks are used. Nonlinearity between reference points is handled by frontier.curvature_robustness (monotonicity assumption)"
+ },
+ "sample_size": {
+  "fixed_blocks": 20,
+  "total_runs": 200,
+  "rule": "exactly 20 valid complete blocks; no outcome-dependent extension and no interim analysis",
+  "why_20": "one Williams square for ten conditions (an even number) and its mirror: first-order carry-over balanced twice. Pre-freeze simulation for n = 20 (evidence/task041c/power/power_mb8_n20.json; mb-5 proxy pairs, no mb-8 outcome): probability that the 99.17 % CI clears +0.5 ms for a true 1.0 ms difference 0.94-1.0 for the streaming proxies and 0.57-0.69 for the video/image proxies (an UPPER bound: the Holm signed-rank condition is not simulated); probability of showing equivalence for a true zero difference 1.0 for the tightest proxy and 0.52-0.57 for the heavy-tailed ones. The interpolated reference averages two regulator runs, which if anything reduces the variance of the paired difference relative to these proxies",
+  "limitation": "equivalence power is low for heavy-tailed pairs: a verdict other than 'equivalent' is NOT evidence of a difference"
+ },
+ "exclusions_and_attempts": {
+  "run_valid": "cw-1.5.0 manifest validates and comparison_eligibility.primary_comparative is true: every frozen flight gate, platform rules (host plant timing: platform.host_timing P99.9 <= host_timing_gate limit; quiet gate, no throttling, temperature <= 45 C, PX4 placement, perf window, fixed clock, mandatory PX4-core PMU probe), co-runner rules (MB1: self-test, checksums, window coverage, CPU-demand match and delivered load except for the declared regulated and quota overrides; VID: tool identity, exact frozen invocation, observed placement of every thread, supervisor-clock throughput window, unlimited rate >= 98 % of nominal), regulator rules for R conditions (identity, self-test, PMU access, verified SCHED_FIFO, clean exit, no counter-control failure, arming consistency, lateness, tolerance, recorded budget), and quota rules for Q conditions (experiment.quota_blockers: frozen helper hash, cpu.max read-back at attach and stop, whole process group a member at attach and stop, attach proven before GO for MB1 and <= 5 s after GO for VID, cover of the window, throttled at least once, CPU use <= 1.05 x quota, monotonic counters, clean removal)",
+  "slot_filled": "a slot is filled by exactly one valid run bound to that slot (design hash, stage, seed, block, condition and scheduled run order); at most 2 measured attempts per slot; an attempt aborted before any target interaction or measurement is recorded but does not use the budget",
+  "fail_closed": "resume refuses to continue and analysis refuses to run if any slot has more than one accepted run, an accepted run bound to a different design or schedule, an unreadable or hash-mismatched manifest, or an incomplete block",
+  "rejected_attempts": "kept, diagnosed and reported per condition; the rejection incidence by condition is analysed (Fisher exact) because differential rejection would itself bias the valid-run comparison",
+  "sensitivity_analysis": "the confirmatory contrasts are also computed on all measured runs that pass the flight gates even if a manipulation check failed (complete blocks only)"
+ },
+ "pilot_gates": {
+  "P1_lifecycle": "all 30 pilot slots (3 blocks x 10 conditions) reach a valid run within the attempt budget",
+  "P2_manipulation": "every BW pilot run delivers at least the calibrated stream bandwidth; PX4-side responses are descriptive",
+  "P3_instrument": "target timestamps monotonic in every run; C0 between-run SD of P99.9 <= 0.5 ms. No positive control: instrument sensitivity was established by mb-5's PC3 on the identical platform, pipeline and clock policy",
+  "P4_platform": "every run clean (throttle 0x0, quiet gate, temperature <= 45 C, PX4 placement); after the stage no owned process survives, the throttle state is 0x0, the governor and perf_event_paranoid are restored, and the task041q cgroup does not exist",
+  "P5_regulation": "every regulated run passed its regulator gates and every quota run passed its quota gates",
+  "P6_clock": "every run held the fixed 1.8 GHz clock",
+  "P7_matching": "VIDQ/VIDR: median per-block fps-fraction ratio over the pilot in [0.90, 1.10] and all 3 per-block ratios in [0.80, 1.20]",
+  "on_failure": "stop and report the methodological blocker; do not tune a threshold and do not promote pilot data. A P7b failure allows one re-bracketing per failing quota level (frontier.pilot_rebracketing), a design version bump and a fresh pilot; a P7 (VID) failure removes quota_vs_cap_vid from equal-output claims (reported as not matched) but does not stop the experiment",
+  "P8_host_timing": "every accepted pilot run's host HIL_SENSOR send interval P99.9 is within host_timing_gate (also enforced per run) AND at most pilot_max_host_rejections (1) measured pilot attempts were rejected for host timing; host-timing rejections are reported by condition",
+  "P7b_bracketing": "each quota level's median stream GB/s over the pilot lies inside a segment of the regulator's reference points (by their pilot medians) at relative position w in [0.15, 0.85] (co-runner throughput only)"
+ },
+ "sequence_integrity": {
+  "why": "PX4 v1.17 numbers MAVLink packets with a per-channel counter that is read-modified-written without atomics; the main-thread streams and the MavlinkReceiver thread (PARAM_VALUE, MISSION_CURRENT, ...) send on the same channel of the single instance, so a reordered value or a value shared by two different packets is expected without any packet loss. The frozen tracker cannot tell that from loss or duplication (no channel identity on the wire, no message identity kept). See docs/TASK-034 section 9.4.",
+  "tracker": "rt-1: reorder-tolerant, message-digest-aware, horizon 0.5 s (common_pil/seqtrack.py)",
+  "run_valid_requires": [
+   "the event log is closed (seq_close written) so no pending gap is silently dropped",
+   "zero byte-identical duplicate datagrams",
+   "zero unresolved backward sequence values (not a late arrival of a reported gap, not a shared value of a distinct message)",
+   "zero lost sequence values (a gap not filled within the 0.5 s horizon, over the whole log including the warm-up)",
+   "zero duplicate target time_usec stamps among HIL_ACTUATOR_CONTROLS frames in the window",
+   "zero late-arrival or shared-value events not explained by the documented two-sender race (at least one of the two messages must be a receiver-thread message type)",
+   "target evidence of a single MAVLink instance: exactly one `mavlink start`, `mavlink status` reporting one instance on channel 0 with Forwarding Off, UDP transport, remote port and partner IP equal to the host plant endpoint"
+  ],
+  "benign_and_only_counted": "reordered late arrivals and shared values of distinct messages that satisfy the rules above; their counts, partner types and delays are recorded",
+  "frozen_rule_sensitivity": "the count of frozen-rule anomalies in the window is recorded and never hidden",
+  "limits": "this establishes that observed sequence irregularities are consistent with the documented same-channel race and contain no lost, duplicated-datagram or unexplained event; it does not prove the race is the cause and does not identify the emitting thread",
+  "expected_endpoint": {
+   "transport": "UDP",
+   "local_port": 14561,
+   "remote_port": 14560,
+   "partner_ip": "192.168.50.1"
+  }
+ },
+ "claims_not_made": [
+  "sensor_to_actuator_latency (host-observed and target-clock actuator intervals are not sensor-to-actuator latency)",
+  "control quality or free flight (unarmed S1; RQ4 needs armed/dynamic scenarios and timing-to-error models)",
+  "security overhead (RQ3: no signing, AEAD or KEM here)",
+  "generalisation beyond the Pi 4B, this OS/kernel/governor and this PX4 workload",
+  "an MCU (STM32) result: the STM32 is not used",
+  "publication readiness",
+  "the regulator and the quota are evaluated for these co-runners only; no claim about kernel MemGuard, other quota periods, or other workloads",
+  "no claim that the CPU-quota setting is optimal: it is the setting that matches the regulated condition's co-runner throughput",
+  "mb-8 is not pooled with mb-7, mb-6, mb-5 or mb-4",
+  "a comparison of absolute tail values with mb-5 (different kernel build and host session); only within-block contrasts inside mb-8 are made",
+  "an equal-output claim that rests on the shape of the regulator curve between reference points: only curvature-robust verdicts are stated without qualification (frontier.curvature_robustness)"
+ ],
+ "apps": {
+  "spec": "common_pil/memreg/apps_spec.json",
+  "modes": [
+   "vid",
+   "img"
+  ]
+ },
+ "equivalence_contrasts": [
+  {
+   "id": "quota_vs_cap_q1",
+   "a": "BWQ1",
+   "b": "R_INTERP",
+   "meaning": "quota level 1 minus the regulator curve at the same delivered stream throughput (within block); positive = the bandwidth cap protects the tail better (equivalence within +/-0.5 ms)"
+  },
+  {
+   "id": "quota_vs_cap_q2",
+   "a": "BWQ2",
+   "b": "R_INTERP",
+   "meaning": "quota level 2 minus the regulator curve at the same delivered stream throughput (equivalence within +/-0.5 ms)"
+  },
+  {
+   "id": "quota_vs_cap_vid",
+   "a": "VIDQ",
+   "b": "VIDR",
+   "meaning": "CPU quota minus bandwidth cap at matched video frame rate (equivalence within +/-0.5 ms)"
+  }
+ ],
+ "secondary_contrasts": [
+  {
+   "id": "memory_effect_unregulated",
+   "a": "BW",
+   "b": "C0"
+  },
+  {
+   "id": "sham_overhead",
+   "a": "BWRX",
+   "b": "BW"
+  },
+  {
+   "id": "residual_bwrl",
+   "a": "BWRL",
+   "b": "C0"
+  },
+  {
+   "id": "residual_bwrm",
+   "a": "BWRM",
+   "b": "C0"
+  },
+  {
+   "id": "residual_bwrh",
+   "a": "BWRH",
+   "b": "C0"
+  },
+  {
+   "id": "residual_bwrx",
+   "a": "BWRX",
+   "b": "C0"
+  },
+  {
+   "id": "residual_bwq1",
+   "a": "BWQ1",
+   "b": "C0"
+  },
+  {
+   "id": "residual_bwq2",
+   "a": "BWQ2",
+   "b": "C0"
+  },
+  {
+   "id": "residual_vidr",
+   "a": "VIDR",
+   "b": "C0"
+  },
+  {
+   "id": "residual_vidq",
+   "a": "VIDQ",
+   "b": "C0"
+  },
+  {
+   "id": "recovery_bwrl",
+   "a": "BW",
+   "b": "BWRL"
+  },
+  {
+   "id": "recovery_bwrm",
+   "a": "BW",
+   "b": "BWRM"
+  },
+  {
+   "id": "recovery_bwrh",
+   "a": "BW",
+   "b": "BWRH"
+  },
+  {
+   "id": "recovery_bwq1",
+   "a": "BW",
+   "b": "BWQ1"
+  },
+  {
+   "id": "recovery_bwq2",
+   "a": "BW",
+   "b": "BWQ2"
+  }
+ ],
+ "schedule_method": "williams",
+ "schedule_note": "Seeded Williams design (common_pil/membw/schedule.py williams_order) over the ten conditions: blocks 1-10 use the rows of a Williams square, blocks 11-20 the rows of its mirror (each condition twice in each position; every ordered neighbour pair exactly twice).",
+ "quota_calibration": {
+  "targets": {
+   "VIDQ": {
+    "match": "VIDR",
+    "measure": "co_fps_fraction"
+   }
+  },
+  "note": "mb-8 has no quota calibration for the streaming co-runner (frontier design). Only VIDQ is matched to VIDR (VIDQ 10900/10000 us: per-block ratios 1.02 in pilot6 and 0.97 in pilot7)",
+  "matching_gate": "pilot and matrix: VIDQ/VIDR median per-block fps-fraction ratio in [0.90, 1.10] and at least 13/15 of per-block ratios (matrix: 18 of 20; pilot: 3 of 3) in [0.80, 1.20]"
+ },
+ "quota_helper": {
+  "path": "/usr/local/sbin/task041-cg",
+  "sha256": "51d34b2360511971f32bda40042cffcb39cf6416e6fe47ced83ce211d053e888",
+  "source": "evidence/task041/quota_calibration/task041-cg.sh (byte-identical; checked on the Pi 2026-12-02)"
+ },
+ "host_timing_gate": {
+  "metrics_version": "host-timing-1.0.0",
+  "record": "platform.host_timing: distribution of the host plant's own HIL_SENSOR send intervals (host monotonic clock) over the frozen 20-300 s window, built from events.jsonl by common_pil/membw/host_timing.py and replayed from the hash-bound events.jsonl; never reads the target clock or a PX4 outcome",
+  "sensor_send_interval_p99_9_max_ms": 14.0,
+  "basis": "mb-5 (15 complete blocks x 11 conditions, accepted runs; evidence/task041b/host_timing_basis/mb5_host_timing_basis.json, computed before any mb-7 run): host send P99.9 over the 20-300 s window, median per condition 11.42-11.69 ms, maximum 12.92 ms (all would pass); failed mb-6 pilot: 19-27 ms (all would fail)",
+  "preflight_probe_p99_9_max_ms": 13.0,
+  "preflight_wait_max_s": 3600,
+  "preflight": "before every attempt the runner runs a 20 s 100 Hz sleep-loop probe on the host and starts the attempt only when its P99.9 <= 13.0 ms, re-probing every 60 s for at most 3600 s, after which the campaign stops without starting the attempt (no target interaction, so no attempt is used). Every probe is logged in host_probe_<stage>.jsonl. The probe is diagnostic: it never decides run validity",
+  "coupling": "The send loop (common_pil/session.py run) is driven by an absolute 100 Hz schedule but polls and parses PX4 traffic between ticks, so receive processing could in principle delay a send (review of fbf596f, blocking finding 1). Empirical bound from mb-5: host send P99.9 does not depend on condition (Friedman over 11 conditions p = 0.84) while the outcome does (p = 2.6e-15); paired BW-C0 within block: host +0.06 ms median (range -0.32 to +1.38) versus outcome +5.36 ms. The positive within-block rank correlation (0.39) reflects host stalls delaying PX4's frames (host -> outcome), which is what the gate removes. The limit (14.0 ms) is 2.5 ms above the typical value and above every mb-5 run, so only gross host stalls trigger it. Safeguards in mb-7: analysis.host_timing_diagnostic (Friedman of host P99.9 across conditions over matrix7, reported) and the rejection incidence by condition (Fisher exact, as for every rejection reason)",
+  "pilot_max_host_rejections": 1
+ },
+ "frontier": {
+  "reference": [
+   "BWRL",
+   "BWRM",
+   "BWRH",
+   "BWRX"
+  ],
+  "quota_levels": [
+   "BWQ1",
+   "BWQ2"
+  ],
+  "throughput_measure": "co_stream_GBps",
+  "pilot_rebracketing": "only after a P7b failure, once, per failing quota level: the new quota is read by linear interpolation from the two measured (quota, median stream GB/s) points nearest the target among all accepted Experiment 3b/3c runs (calib6, pilot6, pilot7, pilot8), the target being the midpoint of the intended segment (BWQ1: BWRL-BWRM; BWQ2: BWRH-BWRX) by pilot8 medians; rounded to 100 us; co-runner throughput only; design version bumped and a fresh pilot run. If the fresh pilot again fails P7b for that level, the contrast is removed from the confirmatory family (reported as not estimable) and the remaining contrasts proceed",
+  "reference_note": "the regulator is run at the four budgets allowed by the frozen regulator spec (memreg_spec.json allowed_budgets 6000, 7500, 10000 and the sham 1e8, whose budget never binds: the regulator's unlimited end, with its full overhead); the spec is not changed, so all earlier evidence keeps validating",
+  "target": "t* = the median of the quota level's delivered stream GB/s over ALL blocks of the stage (one value per quota level; co-runner throughput only). No block is selected or dropped on its own throughput (review r1 of mb-8, B1): per-block deviations of the quota's throughput from t* are part of the quota mechanism's behaviour",
+  "interpolation": "in every block the four regulator reference points (block stream GB/s, metric) are sorted by throughput and joined piecewise-linearly, and the regulator value at t* is read off this curve. If t* lies outside a block's reference range, the end segment is extended linearly and the block is counted as extrapolated",
+  "interior_weight_range": [
+   0.05,
+   0.95
+  ],
+  "pilot_interior_weight_range": [
+   0.15,
+   0.85
+  ],
+  "max_extrapolated_blocks": 2,
+  "equal_output_claim": "an interpolated contrast is an equal-throughput comparison only if t* lies inside a segment of the regulator's reference medians at relative position w in [0.05, 0.95] and at most 2 of 20 blocks needed extrapolation; otherwise its verdict carries 'no equal-output claim'",
+  "curvature_robustness": "preregistered (reviews r1-r2 of mb-8). Assumption, stated: the regulator's tail does not improve as its delivered throughput rises (mb-5 medians BWRL 11.77, BWRM 11.98, BWRH 11.90, BWRX 13.22 ms are consistent with it within noise). Then, in each block, the regulator's value at t* lies between that block's own two bracketing reference points (local segment) whatever the curve's shape. The quota level is compared, within block over all blocks, with the local lower and the local upper point (familywise 99.17 % CIs; endpoint equivalence CIs at 99.17 %, i.e. 1 - 2 x 0.025/(3 x 2), Bonferroni over the two endpoints). A block that needed extrapolation is not bounded: any such block makes the contrast's verdict non-robust. Robust if: cap_better - CI of (quota - local upper) >= +0.5 ms; quota_better - CI of (quota - local lower) <= -0.5 ms; equivalent - endpoint equivalence CIs of (quota - local upper) above -0.5 and (quota - local lower) below +0.5; non_zero_shift_below_sesoi - the equivalence condition plus, in the direction of the primary 99.17 % CI, CI of (quota - local upper) > 0 for a positive shift or CI of (quota - local lower) < 0 for a negative one. A verdict that is not curvature-robust is reported as 'linear-interpolation evidence only'",
+  "evidence_status": "BWQ1 at 6800 us has never been run (expected about 1.25 GB/s by interpolation between 5800 -> 0.97-1.10 and 8300 -> 1.63); BWQ2 at 9800 us was run in one session (2.13 GB/s); both are unvalidated until pilot8 (review r1 of mb-8, M2)",
+  "diagnostics": "descriptive: frontier points; Spearman of per-block quota-throughput deviation from t* versus the paired difference; nearest-reference sensitivity; host-timing diagnostic; residual-versus-C0 contrasts"
+ }
+}

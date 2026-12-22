@@ -1,0 +1,338 @@
+{
+  "accepted_runs": 128,
+  "analysis": {
+    "mb11": {
+      "alpha": 0.05,
+      "ci_level": 0.975,
+      "complete_blocks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "design": "mb-11",
+      "exploratory": {
+        "burst75": {
+          "ci95": [
+            -0.004999999999999005,
+            0.20675
+          ],
+          "hl_ms": 0.12624999999999975,
+          "n": 16,
+          "role": "exploratory (no label)"
+        }
+      },
+      "primary": {
+        "bw10": {
+          "ci97_5": [
+            -0.10499999999999954,
+            0.403999999999999
+          ],
+          "flag": null,
+          "hl_ms": 0.14800000000000013,
+          "holm_adjusted_p": 0.129730224609375,
+          "label": "equivalent",
+          "n": 16,
+          "signed_rank": {
+            "method": "exact signed-rank permutation (dynamic programme, ties by midranks)",
+            "n_dropped_zero": 0,
+            "n_nonzero": 16,
+            "p": 0.129730224609375,
+            "w_plus": 98.0
+          }
+        },
+        "bw6": {
+          "ci97_5": [
+            0.016750000000000043,
+            0.2474999999999996
+          ],
+          "flag": "non_zero_shift_below_sesoi_memreg_favoured",
+          "hl_ms": 0.11475000000000035,
+          "holm_adjusted_p": 0.0364990234375,
+          "label": "equivalent",
+          "n": 16,
+          "signed_rank": {
+            "method": "exact signed-rank permutation (dynamic programme, ties by midranks)",
+            "n_dropped_zero": 0,
+            "n_nonzero": 16,
+            "p": 0.01824951171875,
+            "w_plus": 113.0
+          }
+        }
+      },
+      "primary_differences_ms": {
+        "bw10": [
+          -0.6650000000000009,
+          -0.5090000000000003,
+          0.12900000000000134,
+          -0.34499999999999886,
+          0.31400000000000006,
+          0.7780000000000005,
+          0.37400000000000055,
+          0.28800000000000026,
+          -0.05400000000000027,
+          0.793000000000001,
+          0.6419999999999995,
+          0.1659999999999986,
+          0.1349999999999998,
+          0.15500000000000114,
+          0.04800000000000004,
+          0.07000000000000028
+        ],
+        "bw6": [
+          -0.24099999999999966,
+          0.1379999999999999,
+          0.28200000000000003,
+          0.023999999999999133,
+          0.13000000000000078,
+          0.238999999999999,
+          0.06700000000000017,
+          -0.07599999999999874,
+          -0.051000000000000156,
+          0.4759999999999991,
+          0.4690000000000012,
+          -0.022999999999999687,
+          0.04499999999999993,
+          0.07699999999999996,
+          0.3539999999999992,
+          0.14100000000000001
+        ]
+      },
+      "residuals_descriptive": {
+        "BGM_minus_BW": {
+          "ci95": [
+            -4.197499999999999,
+            -2.9225000000000003
+          ],
+          "hl_ms": -3.46875,
+          "n": 16
+        },
+        "BGM_minus_C0": {
+          "ci95": [
+            0.22199999999999953,
+            0.3550000000000004
+          ],
+          "hl_ms": 0.29024999999999945,
+          "n": 16
+        },
+        "BRM_minus_BW": {
+          "ci95": [
+            -4.365237499999993,
+            -3.0130000000000017
+          ],
+          "hl_ms": -3.61525,
+          "n": 16
+        },
+        "BRM_minus_C0": {
+          "ci95": [
+            0.09549999999999947,
+            0.26699999999999946
+          ],
+          "hl_ms": 0.1795,
+          "n": 16
+        },
+        "BWG10_minus_BW": {
+          "ci95": [
+            -4.271,
+            -2.8565
+          ],
+          "hl_ms": -3.3879999999999995,
+          "n": 16
+        },
+        "BWG10_minus_C0": {
+          "ci95": [
+            0.19150000000000045,
+            0.44099999999999984
+          ],
+          "hl_ms": 0.25775000000000015,
+          "n": 16
+        },
+        "BWG6_minus_BW": {
+          "ci95": [
+            -4.478024999999998,
+            -3.132999999999999
+          ],
+          "hl_ms": -3.624,
+          "n": 16
+        },
+        "BWG6_minus_C0": {
+          "ci95": [
+            0.026500000000000412,
+            0.20675
+          ],
+          "hl_ms": 0.10950000000000015,
+          "n": 16
+        },
+        "BWR10_minus_BW": {
+          "ci95": [
+            -4.365181249999998,
+            -2.9609750000000004
+          ],
+          "hl_ms": -3.5689999999999995,
+          "n": 16
+        },
+        "BWR10_minus_C0": {
+          "ci95": [
+            0.013499999999999623,
+            0.32450000000000045
+          ],
+          "hl_ms": 0.10150000000000059,
+          "n": 16
+        },
+        "BWR6_minus_BW": {
+          "ci95": [
+            -4.582000000000002,
+            -3.1820000000000004
+          ],
+          "hl_ms": -3.7175000000000002,
+          "n": 16
+        },
+        "BWR6_minus_C0": {
+          "ci95": [
+            -0.09275625000000005,
+            0.06799999999999962
+          ],
+          "hl_ms": -0.032249999999999446,
+          "n": 16
+        },
+        "BW_minus_C0": {
+          "ci95": [
+            3.2189999999999994,
+            4.539999999999999
+          ],
+          "hl_ms": 3.7802499999999997,
+          "n": 16
+        }
+      },
+      "sesoi_ms": 0.5,
+      "stage": "matrix11",
+      "throughput_descriptive": {
+        "BGM": {
+          "budget_implied_event_equivalent_GBps": 0.96,
+          "median_GBps": 0.5897453568,
+          "ratio_to_implied": 0.61431808
+        },
+        "BRM": {
+          "budget_implied_event_equivalent_GBps": 0.96,
+          "median_GBps": 0.5943403666285714,
+          "ratio_to_implied": 0.6191045485714285
+        },
+        "BW": {
+          "budget_implied_event_equivalent_GBps": null,
+          "median_GBps": 3.0599844425142857,
+          "ratio_to_implied": null
+        },
+        "BWG10": {
+          "budget_implied_event_equivalent_GBps": 1.28,
+          "median_GBps": 1.890582528,
+          "ratio_to_implied": 1.4770176
+        },
+        "BWG6": {
+          "budget_implied_event_equivalent_GBps": 0.768,
+          "median_GBps": 1.1335855542857143,
+          "ratio_to_implied": 1.476022857142857
+        },
+        "BWR10": {
+          "budget_implied_event_equivalent_GBps": 1.28,
+          "median_GBps": 1.236046409142857,
+          "ratio_to_implied": 0.9656612571428569
+        },
+        "BWR6": {
+          "budget_implied_event_equivalent_GBps": 0.768,
+          "median_GBps": 0.6949811931428571,
+          "ratio_to_implied": 0.9049234285714285
+        }
+      }
+    }
+  },
+  "design": "mb-11",
+  "design_sha256": "eb39336fa94f2f466b582703d706541bdd4f469a00f0e54bfb68f70f83d17f97",
+  "incomplete_blocks": [],
+  "raw_log_replay_verified": true,
+  "rejection_by_condition": {
+    "BGM": {
+      "aborted": 0,
+      "accepted": 16,
+      "rejected_measured": 0
+    },
+    "BRM": {
+      "aborted": 0,
+      "accepted": 16,
+      "rejected_measured": 0
+    },
+    "BW": {
+      "aborted": 0,
+      "accepted": 16,
+      "rejected_measured": 0
+    },
+    "BWG10": {
+      "aborted": 0,
+      "accepted": 16,
+      "rejected_measured": 0
+    },
+    "BWG6": {
+      "aborted": 0,
+      "accepted": 16,
+      "rejected_measured": 0
+    },
+    "BWR10": {
+      "aborted": 0,
+      "accepted": 16,
+      "rejected_measured": 0
+    },
+    "BWR6": {
+      "aborted": 0,
+      "accepted": 16,
+      "rejected_measured": 0
+    },
+    "C0": {
+      "aborted": 0,
+      "accepted": 16,
+      "rejected_measured": 0
+    }
+  },
+  "rejection_differential_fisher_p": {
+    "BGM vs BRM": 1.0,
+    "BGM vs BW": 1.0,
+    "BGM vs BWG10": 1.0,
+    "BGM vs BWG6": 1.0,
+    "BGM vs BWR10": 1.0,
+    "BGM vs BWR6": 1.0,
+    "BGM vs C0": 1.0,
+    "BRM vs BW": 1.0,
+    "BRM vs BWG10": 1.0,
+    "BRM vs BWG6": 1.0,
+    "BRM vs BWR10": 1.0,
+    "BRM vs BWR6": 1.0,
+    "BRM vs C0": 1.0,
+    "BW vs BWG10": 1.0,
+    "BW vs BWG6": 1.0,
+    "BW vs BWR10": 1.0,
+    "BW vs BWR6": 1.0,
+    "BW vs C0": 1.0,
+    "BWG10 vs BWG6": 1.0,
+    "BWG10 vs BWR10": 1.0,
+    "BWG10 vs BWR6": 1.0,
+    "BWG10 vs C0": 1.0,
+    "BWG6 vs BWR10": 1.0,
+    "BWG6 vs BWR6": 1.0,
+    "BWG6 vs C0": 1.0,
+    "BWR10 vs BWR6": 1.0,
+    "BWR10 vs C0": 1.0,
+    "BWR6 vs C0": 1.0
+  },
+  "stage": "matrix11",
+  "status": "complete matrix"
+}

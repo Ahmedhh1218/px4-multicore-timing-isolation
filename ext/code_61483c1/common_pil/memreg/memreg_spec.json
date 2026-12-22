@@ -1,0 +1,58 @@
+{
+ "spec_version": "memreg-spec-4",
+ "status": "FROZEN 2026-11-30 with design mb-5",
+ "memreg_version": "memreg-2.4.0",
+ "source": "common_pil/memreg/memreg.c",
+ "build_flags": [
+  "-O2",
+  "-std=gnu11",
+  "-Wall",
+  "-Wextra",
+  "-Werror",
+  "-pthread"
+ ],
+ "event": "0x17",
+ "event_name": "l2d_cache_refill (Cortex-A72; one 64-byte line fill into the shared L2)",
+ "period_us": 1000,
+ "cpus": "2,3",
+ "rt_policy": "SCHED_FIFO",
+ "rt_priority": 50,
+ "allowed_budgets": [
+  100000000,
+  10000,
+  7500,
+  6000
+ ],
+ "gates": {
+  "policy_verified": true,
+  "perf_event_paranoid_max": 0,
+  "lateness_p99_9_us_max": 500,
+  "window_coverage": "every period of the 20-300 s window present (at most one partial period missing)",
+  "vanished": false,
+  "true_events_per_cpu_period_mean_max_factor": 2.5,
+  "arming_violation_fraction_max": 0.001,
+  "first_period_offset_s_max": 1.0
+ },
+ "rationale": {
+  "event": "per-core L2 refills separate BW (12-17 M/s per core) from CPU (about 100/s, as idle); calibration 2026-11-29",
+  "rt": "at SCHED_OTHER the regulator woke up to 8-12 ms late beside the busy co-runner; at SCHED_FIFO 50 the p99 lateness was 42-126 us (dev calibration)",
+  "co_runner_unchanged": "mb1 stays SCHED_OTHER nice 0 as in Experiment 1; a low-weight co-runner did not stop on SIGSTOP (dev calibration finding 4)",
+  "budgets": "10000 / 7500 / 6000 hold the true co-runner traffic at about 85 / 65 / 50 % of the pooled sham reference in the memreg 2.3 sweep with the PX4-core probe running and no PX4 (evidence/task041/budget_sweep_v23); 1e8 is the sham",
+  "per_core_threads": "memreg 1.x drove both CPUs' counters from one thread (cross-CPU ioctls, 22-39 % of a core); 2.x uses one pinned thread per CPU"
+ },
+ "binaries": {
+  "compiler": "gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+  "memreg_sha256": "b81f36f0fa6de65054b85471e3880a7bfef6dc1d50bf1a00a81dd263bd805f8b",
+  "pmuprobe_sha256": "de551ce51308d65c11867e4766c9561cdcaa248a5700fc4e3bd6bdf567f431ac",
+  "note": "built on the Pi (gcc 11.4.0) from memreg.c 7d105d1b... and pmuprobe.c 6821b40a... with the frozen flags; byte-identical in two directories (2026-11-30)"
+ },
+ "expected_duration_s": 360,
+ "pmuprobe_flags": [
+  "-O2",
+  "-std=gnu11",
+  "-Wall",
+  "-Wextra",
+  "-Werror"
+ ],
+ "pmuprobe_intervals": 330
+}

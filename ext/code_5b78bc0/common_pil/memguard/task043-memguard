@@ -1,0 +1,69 @@
+#!/bin/sh
+# TASK-043 (plan section 49): manage the patched MemGuard-basic kernel module (third_party/memguard: upstream 613be205
+# + patches/0001-fail-init-cleanly.patch) for the memreg-vs-MemGuard comparison. Installed root-owned at
+# /usr/local/sbin/task043-memguard by Ahmed (INSTALL.md); allowed via sudoers NOPASSWD for this one path only.
+#   task043-memguard load                      insmod the pinned, root-owned module, then set every CPU to SENTINEL
+#   task043-memguard limit <e2> <e3>           read budgets for CPUs 2-3 in raw L2D refill events per 1 ms;
+#                                              CPUs 0-1 (PX4) always stay at SENTINEL (review r4)
+#   task043-memguard show                      print loaded state, read_limit and control
+#   task043-memguard unload                    rmmod and verify the module is gone
+#   task043-memguard kmsg                      kernel log lines naming memguard or a kernel fault (last 100; plan 49.6)
+# Any failure after a successful insmod unloads the module (exit 3); if it cannot be unloaded, exit 4 (fatal).
+# A bad `limit` argument is rejected before anything is touched (the module keeps its current budgets).
+set -eu
+PATH=/usr/sbin:/usr/bin:/sbin:/bin; export PATH   # never the caller's PATH (review r1)
+# every operation is serialised on a root-owned lock held for its whole duration (review r4)
+LOCK=/run/task043-memguard.lock
+if [ "${TASK043_MG_LOCKED:-}" != 1 ]; then
+  TASK043_MG_LOCKED=1 exec /usr/bin/flock -F -w 30 "$LOCK" /bin/sh "$0" "$@"   # -F: no fork, the trapped shell holds the lock
+fi
+KO=/usr/local/lib/task043/memguard-basic.ko       # root-owned copy, never the user's build directory
+KO_SHA256=e88bc35563c21bedcd6a4c3cb4912c6e650c4d321fe62316b97e7fa98ee195c4  # patched build (patch 0001 r3), 2026-12-14
+KREL=5.15.0-1114-raspi
+SENTINEL=1000000      # raw events per 1 ms (64 GB/s at 64 B/event: never reached; below the module's 0xfffffff guard)
+D=/sys/kernel/debug/memguard
+loaded() { [ -d /sys/module/memguard_basic ]; }
+die() { echo "task043-memguard: $*" >&2; exit 3; }
+num() { case "${1:-}" in ""|*[!0-9]*) echo "task043-memguard: not a number: ${1:-}" >&2; exit 2 ;; esac
+        [ "$1" -ge 1 ] && [ "$1" -le "$SENTINEL" ] || { echo "task043-memguard: out of range: $1" >&2; exit 2; }; }
+cpus_ok() { [ "$(/bin/cat /sys/devices/system/cpu/online)" = 0-3 ]; }   # positional budgets map to CPUs 0-3 only
+budgets() { /usr/bin/awk '/^CPU[0-9]+:/ {sub(":","",$1); sub("CPU","",$1); printf "%s=%s ", $1, $2}' "$D/read_limit"; }
+set_and_verify() {  # write, then poll the read-back until every CPU shows the requested raw budget (IPIs are async)
+  want="0=$1 1=$2 2=$3 3=$4 "
+  echo "$1 $2 $3 $4" > "$D/read_limit"
+  n=0
+  while [ "$(budgets)" != "$want" ]; do
+    n=$((n + 1)); [ $n -le 100 ] || return 1; /bin/sleep 0.01
+  done
+  /bin/cat "$D/read_limit"
+}
+unload_now() { loaded || return 0; /usr/sbin/rmmod memguard_basic || true; ! loaded; }
+fatal_unload() {  # unload, and report a module that stays loaded as its own fatal state (exit 4)
+  if unload_now; then echo "task043-memguard: $* (module unloaded)" >&2; exit 3; fi
+  echo "task043-memguard: $* AND THE MODULE IS STILL LOADED" >&2; exit 4; }
+case "${1:-}" in
+  load) loaded && die "already loaded"
+        cpus_ok || die "online CPUs are not exactly 0-3"
+        [ "$(/usr/bin/stat -c %u "$KO")" = 0 ] || die "module file is not root-owned"
+        [ "$(/usr/bin/sha256sum "$KO" | /usr/bin/cut -d' ' -f1)" = "$KO_SHA256" ] || die "module hash differs"
+        [ "$(/bin/uname -r)" = "$KREL" ] || die "kernel is not the one the module was built for"
+        # review r2 (implementation): the trap is set BEFORE insmod; a signal during insmod runs it when insmod returns
+        trap 'fatal_unload "load interrupted"' INT TERM HUP
+        /usr/sbin/insmod "$KO" g_period_us=1000 g_read_budget_mb=65535 || fatal_unload "insmod failed"
+        [ -r "$D/read_limit" ] || fatal_unload "debugfs interface missing"
+        set_and_verify $SENTINEL $SENTINEL $SENTINEL $SENTINEL || fatal_unload "sentinel read-back failed"
+        trap - INT TERM HUP ;;
+  limit) [ $# -eq 3 ] || { echo "task043-memguard: limit takes exactly two budgets (CPUs 2 and 3)" >&2; exit 2; }
+         num "${2:-}"; num "${3:-}"   # arguments first: a bad call changes nothing
+         loaded || die "not loaded"
+         trap 'fatal_unload "limit interrupted"' INT TERM HUP
+         cpus_ok || fatal_unload "online CPUs changed"
+         set_and_verify $SENTINEL $SENTINEL "$2" "$3" || fatal_unload "read-back did not match"
+         trap - INT TERM HUP ;;
+  show) if loaded; then echo loaded; /bin/cat "$D/read_limit" "$D/control"; else echo "not loaded"; fi ;;
+  unload) unload_now || { echo "task043-memguard: STILL LOADED after rmmod" >&2; exit 4; }
+          echo unloaded ;;
+  kmsg) log=$(/usr/bin/dmesg) || { echo "task043-memguard: dmesg failed" >&2; exit 3; }   # a read failure is not "no lines"
+        printf '%s\n' "$log" | /usr/bin/grep -E '[Mm][Ee][Mm][Gg][Uu][Aa][Rr][Dd]|BUG:|Oops|Call trace|soft lockup|rcu_sched detected' | /usr/bin/tail -n 100 || true ;;
+  *) echo "usage: task043-memguard load | limit <e2> <e3> | show | unload | kmsg" >&2; exit 2 ;;
+esac

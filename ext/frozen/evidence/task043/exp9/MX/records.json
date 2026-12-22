@@ -1,0 +1,1502 @@
+[
+ {
+  "actuator_p99_9_ms": 12.418,
+  "block": 1,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 1.921522156556962,
+  "condition": "BWRTREG",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.7386338596936436,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.642,
+  "block": 1,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": null,
+  "condition": "C0",
+  "missed_period_rate": 0.0001949317738791423,
+  "rmse_m": 0.8193322454020966,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.69,
+  "block": 1,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 1.9274440073846155,
+  "condition": "BWREG",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.8181750865285559,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 20.531,
+  "block": 1,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 3.249295044923077,
+  "condition": "BW",
+  "missed_period_rate": 0.00195160031225605,
+  "rmse_m": 0.8074303987401015,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.288,
+  "block": 1,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 3.2776872566153847,
+  "condition": "BWRT",
+  "missed_period_rate": 0.0001949317738791423,
+  "rmse_m": 0.7921808454212689,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 20.507,
+  "block": 2,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 3.2331631064615385,
+  "condition": "BW",
+  "missed_period_rate": 0.0015618898867629833,
+  "rmse_m": 0.8021134448033151,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.357,
+  "block": 2,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 3.2960776664615383,
+  "condition": "BWRT",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.8024043046528533,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.548,
+  "block": 2,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": null,
+  "condition": "C0",
+  "missed_period_rate": 0.0001949317738791423,
+  "rmse_m": 0.7036768201206214,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.23,
+  "block": 2,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 1.934380740923077,
+  "condition": "BWREG",
+  "missed_period_rate": 0.00019496977968414895,
+  "rmse_m": 0.8346667628398053,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 11.912,
+  "block": 2,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 1.9430919876923078,
+  "condition": "BWRTREG",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.675914298610393,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 11.964,
+  "block": 3,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 1.9253468553846154,
+  "condition": "BWREG",
+  "missed_period_rate": 0.0003897875657766517,
+  "rmse_m": 0.7434710563677656,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.284,
+  "block": 3,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 1.930670395076923,
+  "condition": "BWRTREG",
+  "missed_period_rate": 0.00019496977968414895,
+  "rmse_m": 0.7667427429762166,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 11.921,
+  "block": 3,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 3.319021775392405,
+  "condition": "BWRT",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.7786726438743665,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.508,
+  "block": 3,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": null,
+  "condition": "C0",
+  "missed_period_rate": 0.0001949317738791423,
+  "rmse_m": 0.7911312568677481,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 13.988,
+  "block": 3,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 3.3073700233846157,
+  "condition": "BW",
+  "missed_period_rate": 0.0007798791187365958,
+  "rmse_m": 0.7852254249345536,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.484,
+  "block": 4,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": null,
+  "condition": "C0",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.822136627650775,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 21.161,
+  "block": 4,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 3.2349376196923076,
+  "condition": "BW",
+  "missed_period_rate": 0.002147179387077884,
+  "rmse_m": 0.8008575334317393,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.12,
+  "block": 4,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 1.1831163667692308,
+  "condition": "BWRTREG",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.8045363040499591,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.217,
+  "block": 4,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 3.276813273113924,
+  "condition": "BWRT",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.8185368268739294,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.607,
+  "block": 4,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 1.928895881846154,
+  "condition": "BWREG",
+  "missed_period_rate": 0.0001949317738791423,
+  "rmse_m": 0.8552864243315297,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.089,
+  "block": 5,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 3.3004332898461537,
+  "condition": "BWRT",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.658175673646724,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.154,
+  "block": 5,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 1.9234334849620254,
+  "condition": "BWREG",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.8209645391792885,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 16.34,
+  "block": 5,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 3.331604687392405,
+  "condition": "BW",
+  "missed_period_rate": 0.0021446675765256387,
+  "rmse_m": 0.7767417292239069,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.224,
+  "block": 5,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 1.9360163969620254,
+  "condition": "BWRTREG",
+  "missed_period_rate": 0.0001949317738791423,
+  "rmse_m": 0.7808619589781287,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.469,
+  "block": 5,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": null,
+  "condition": "C0",
+  "missed_period_rate": 0.0003897875657766517,
+  "rmse_m": 0.7817643176240333,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.033,
+  "block": 6,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 1.9304416891139242,
+  "condition": "BWREG",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.7726175291235253,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 11.917,
+  "block": 6,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 3.3280189046153845,
+  "condition": "BWRT",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.7788647053483609,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.862,
+  "block": 6,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 1.931799630769231,
+  "condition": "BWRTREG",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.8352966724577099,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 15.301,
+  "block": 6,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 3.3509262572307694,
+  "condition": "BW",
+  "missed_period_rate": 0.0011698186781048938,
+  "rmse_m": 0.8287900632345724,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.236,
+  "block": 6,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": null,
+  "condition": "C0",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.829972098030413,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.313,
+  "block": 7,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": null,
+  "condition": "C0",
+  "missed_period_rate": 0.0001949317738791423,
+  "rmse_m": 0.8315117353399725,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.527,
+  "block": 7,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 1.934380740923077,
+  "condition": "BWRTREG",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.8598916787265151,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 16.139,
+  "block": 7,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 3.3418923716923077,
+  "condition": "BW",
+  "missed_period_rate": 0.001949317738791423,
+  "rmse_m": 0.8172891825071662,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.548,
+  "block": 7,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 1.819843977846154,
+  "condition": "BWREG",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.8235179400957822,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.098,
+  "block": 7,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 3.3630252110769234,
+  "condition": "BWRT",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.8167788288773056,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.522,
+  "block": 8,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 3.3918115321518987,
+  "condition": "BWRT",
+  "missed_period_rate": 0.00019496977968414895,
+  "rmse_m": 0.8738347707206424,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 16.685,
+  "block": 8,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 3.388191035076923,
+  "condition": "BW",
+  "missed_period_rate": 0.0013650546021840874,
+  "rmse_m": 0.8373022005310174,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.015,
+  "block": 8,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 1.9313156726153848,
+  "condition": "BWREG",
+  "missed_period_rate": 0.0001949317738791423,
+  "rmse_m": 0.8264880597254578,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.166,
+  "block": 8,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": null,
+  "condition": "C0",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.838532262518258,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.202,
+  "block": 8,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 1.9356712960000002,
+  "condition": "BWRTREG",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.8374272872611859,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.204,
+  "block": 9,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 1.9361756743291139,
+  "condition": "BWRTREG",
+  "missed_period_rate": 0.0001949317738791423,
+  "rmse_m": 0.8830488116505184,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.719,
+  "block": 9,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 1.9332515052307693,
+  "condition": "BWREG",
+  "missed_period_rate": 0.0001949317738791423,
+  "rmse_m": 0.8558185564687132,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.926,
+  "block": 9,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": null,
+  "condition": "C0",
+  "missed_period_rate": 0.0001949317738791423,
+  "rmse_m": 0.8459298904136276,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.21,
+  "block": 9,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 3.3183397415384617,
+  "condition": "BWRT",
+  "missed_period_rate": 0.0001949317738791423,
+  "rmse_m": 0.832524539362808,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 16.394,
+  "block": 9,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 3.3186623803076927,
+  "condition": "BW",
+  "missed_period_rate": 0.0019504583577140628,
+  "rmse_m": 0.8440026424174689,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 17.677,
+  "block": 10,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 3.3652122118481014,
+  "condition": "BW",
+  "missed_period_rate": 0.002730641700799688,
+  "rmse_m": 0.8502354903049784,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.15,
+  "block": 10,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": null,
+  "condition": "C0",
+  "missed_period_rate": 0.00019496977968414895,
+  "rmse_m": 0.8345911390912373,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.306,
+  "block": 10,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 3.2955937083076923,
+  "condition": "BWRT",
+  "missed_period_rate": 0.0001949317738791423,
+  "rmse_m": 0.8374018692150056,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.134,
+  "block": 10,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 1.7201485981538462,
+  "condition": "BWRTREG",
+  "missed_period_rate": 0.0001949317738791423,
+  "rmse_m": 0.8384764062193215,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.435,
+  "block": 10,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 1.914215817846154,
+  "condition": "BWREG",
+  "missed_period_rate": 0.0001949317738791423,
+  "rmse_m": 0.874327341806105,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.279,
+  "block": 11,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 1.9350260184615384,
+  "condition": "BWRTREG",
+  "missed_period_rate": 0.0001949317738791423,
+  "rmse_m": 0.8342690761179993,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.067,
+  "block": 11,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": null,
+  "condition": "C0",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.836904348741653,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.438,
+  "block": 11,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 1.7915518250126583,
+  "condition": "BWREG",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.8463585801496305,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 14.44,
+  "block": 11,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 3.387061799384615,
+  "condition": "BW",
+  "missed_period_rate": 0.0005847953216374269,
+  "rmse_m": 0.8487742911052221,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.492,
+  "block": 11,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 3.3259217526153844,
+  "condition": "BWRT",
+  "missed_period_rate": 0.0001949317738791423,
+  "rmse_m": 0.8488195136153879,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 19.265,
+  "block": 12,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 3.3627025723076924,
+  "condition": "BW",
+  "missed_period_rate": 0.0015606710885680843,
+  "rmse_m": 0.8360969549045377,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.232,
+  "block": 12,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 3.3520554929230766,
+  "condition": "BWRT",
+  "missed_period_rate": 0.0001949317738791423,
+  "rmse_m": 0.8374462496947668,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.177,
+  "block": 12,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": null,
+  "condition": "C0",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.8635998211971454,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.165,
+  "block": 12,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 1.9305090756923078,
+  "condition": "BWREG",
+  "missed_period_rate": 0.0003897875657766517,
+  "rmse_m": 0.8437991967331736,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.076,
+  "block": 12,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 1.9280892849230769,
+  "condition": "BWRTREG",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.646688718877326,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.018,
+  "block": 13,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 1.923114930227848,
+  "condition": "BWREG",
+  "missed_period_rate": 0.00019496977968414895,
+  "rmse_m": 0.7763044721671739,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 11.963,
+  "block": 13,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 1.9388976836923075,
+  "condition": "BWRTREG",
+  "missed_period_rate": 0.0001949317738791423,
+  "rmse_m": 0.7686450814653937,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.171,
+  "block": 13,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 3.380931662769231,
+  "condition": "BWRT",
+  "missed_period_rate": 0.00019485580670303975,
+  "rmse_m": 0.8099544519774956,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.332,
+  "block": 13,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": null,
+  "condition": "C0",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.8471676748518148,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 18.71,
+  "block": 13,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 3.345118759384615,
+  "condition": "BW",
+  "missed_period_rate": 0.001755754974639095,
+  "rmse_m": 0.8247851294526124,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 11.993,
+  "block": 14,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": null,
+  "condition": "C0",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.8381085290942937,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 16.172,
+  "block": 14,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 3.3453025409620256,
+  "condition": "BW",
+  "missed_period_rate": 0.0013650546021840874,
+  "rmse_m": 0.8391937806655413,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.03,
+  "block": 14,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 1.927282688,
+  "condition": "BWRTREG",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.8365773137612179,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.367,
+  "block": 14,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 3.341479884151899,
+  "condition": "BWRT",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.867079104127687,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.056,
+  "block": 14,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 1.917380945012658,
+  "condition": "BWREG",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.8390993387013416,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.648,
+  "block": 15,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 3.358346948923077,
+  "condition": "BWRT",
+  "missed_period_rate": 0.0001949317738791423,
+  "rmse_m": 0.8424766413673239,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 11.983,
+  "block": 15,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 1.9245402584615383,
+  "condition": "BWREG",
+  "missed_period_rate": 0.0003897875657766517,
+  "rmse_m": 0.8172666019724447,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 15.641,
+  "block": 15,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 3.373027012923077,
+  "condition": "BW",
+  "missed_period_rate": 0.001170046801872075,
+  "rmse_m": 0.8139660361856745,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.538,
+  "block": 15,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 1.657556676923077,
+  "condition": "BWRTREG",
+  "missed_period_rate": 0.0001949317738791423,
+  "rmse_m": 0.8736095689234356,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.329,
+  "block": 15,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": null,
+  "condition": "C0",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.8377487716216973,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.535,
+  "block": 16,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 1.9311543532307693,
+  "condition": "BWREG",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.825470870670156,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.778,
+  "block": 16,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 3.343391212556962,
+  "condition": "BWRT",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.8477363290581262,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.453,
+  "block": 16,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 1.933574144,
+  "condition": "BWRTREG",
+  "missed_period_rate": 0.0001949317738791423,
+  "rmse_m": 0.8640831280919201,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 14.777,
+  "block": 16,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 3.367442094987342,
+  "condition": "BW",
+  "missed_period_rate": 0.0009750390015600624,
+  "rmse_m": 0.8580220428238218,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.477,
+  "block": 16,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": null,
+  "condition": "C0",
+  "missed_period_rate": 0.0003897875657766517,
+  "rmse_m": 0.8376496741361983,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.463,
+  "block": 17,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": null,
+  "condition": "C0",
+  "missed_period_rate": 0.0001949317738791423,
+  "rmse_m": 0.8730435827367612,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.739,
+  "block": 17,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 1.9348646990769232,
+  "condition": "BWRTREG",
+  "missed_period_rate": 0.0003899395593682979,
+  "rmse_m": 0.8570877202305133,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 20.768,
+  "block": 17,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 3.3403649425822786,
+  "condition": "BW",
+  "missed_period_rate": 0.0013655872024970737,
+  "rmse_m": 0.8471432947399608,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.776,
+  "block": 17,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 1.937768448,
+  "condition": "BWREG",
+  "missed_period_rate": 0.0003899395593682979,
+  "rmse_m": 0.88774744636198,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.474,
+  "block": 17,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 3.3410857747692306,
+  "condition": "BWRT",
+  "missed_period_rate": 0.0001949317738791423,
+  "rmse_m": 0.8742617176960265,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.288,
+  "block": 18,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 3.3547979224615387,
+  "condition": "BWRT",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.8510932709583486,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 16.658,
+  "block": 18,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 3.3728656935384613,
+  "condition": "BW",
+  "missed_period_rate": 0.0013647884577890426,
+  "rmse_m": 0.8859700996084439,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.116,
+  "block": 18,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 1.9361552541538463,
+  "condition": "BWREG",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.8489119439906437,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.884,
+  "block": 18,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": null,
+  "condition": "C0",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.8795978140276627,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.453,
+  "block": 18,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 1.9206685932307694,
+  "condition": "BWRTREG",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.8443593044408387,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.23,
+  "block": 19,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 1.8647221926233766,
+  "condition": "BWRTREG",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.8526276055380871,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.95,
+  "block": 19,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 1.926459754936709,
+  "condition": "BWREG",
+  "missed_period_rate": 0.0003897875657766517,
+  "rmse_m": 0.8508185538768156,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.374,
+  "block": 19,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": null,
+  "condition": "C0",
+  "missed_period_rate": 0.0001949317738791423,
+  "rmse_m": 0.852126675716727,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.573,
+  "block": 19,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 3.3275349464615385,
+  "condition": "BWRT",
+  "missed_period_rate": 0.0001949317738791423,
+  "rmse_m": 0.850520496848894,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 19.842,
+  "block": 19,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 3.355281880615385,
+  "condition": "BW",
+  "missed_period_rate": 0.0021455041934854693,
+  "rmse_m": 0.835370827926135,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 16.4,
+  "block": 20,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 3.383051276962025,
+  "condition": "BW",
+  "missed_period_rate": 0.0013647884577890426,
+  "rmse_m": 0.8576588139123524,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.762,
+  "block": 20,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": null,
+  "condition": "C0",
+  "missed_period_rate": 0.0001949317738791423,
+  "rmse_m": 0.8833625416162281,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.456,
+  "block": 20,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 3.3535073673846156,
+  "condition": "BWRT",
+  "missed_period_rate": 0.0003899395593682979,
+  "rmse_m": 0.8487649035305018,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.545,
+  "block": 20,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 1.9237336615384613,
+  "condition": "BWRTREG",
+  "missed_period_rate": 0.0001949317738791423,
+  "rmse_m": 0.8582434478132432,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.811,
+  "block": 20,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 1.9169582473846154,
+  "condition": "BWREG",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.8284290212869836,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.548,
+  "block": 21,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 1.9384137255384615,
+  "condition": "BWRTREG",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.8779051451990656,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.69,
+  "block": 21,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": null,
+  "condition": "C0",
+  "missed_period_rate": 0.0001949317738791423,
+  "rmse_m": 0.8760808123196568,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.695,
+  "block": 21,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 1.9379277253670886,
+  "condition": "BWREG",
+  "missed_period_rate": 0.0001949317738791423,
+  "rmse_m": 0.8704660680784895,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 16.878,
+  "block": 21,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 3.355927158153846,
+  "condition": "BW",
+  "missed_period_rate": 0.0017550702028081124,
+  "rmse_m": 0.8781045066181088,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.348,
+  "block": 21,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 3.3642565476455695,
+  "condition": "BWRT",
+  "missed_period_rate": 0.0003899395593682979,
+  "rmse_m": 0.9012422118460515,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 16.122,
+  "block": 22,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 3.3542220735189874,
+  "condition": "BW",
+  "missed_period_rate": 0.001170046801872075,
+  "rmse_m": 0.8541542584670201,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.292,
+  "block": 22,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 3.3514102153846155,
+  "condition": "BWRT",
+  "missed_period_rate": 0.00019496977968414895,
+  "rmse_m": 0.874279801470314,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.651,
+  "block": 22,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": null,
+  "condition": "C0",
+  "missed_period_rate": 0.0001949317738791423,
+  "rmse_m": 0.9017398438495906,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.61,
+  "block": 22,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 1.933574144,
+  "condition": "BWREG",
+  "missed_period_rate": 0.00019496977968414895,
+  "rmse_m": 0.875977790739363,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.705,
+  "block": 22,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 1.9338967827692308,
+  "condition": "BWRTREG",
+  "missed_period_rate": 0.0001949317738791423,
+  "rmse_m": 0.8579804065813705,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.521,
+  "block": 23,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 1.9193780381538461,
+  "condition": "BWREG",
+  "missed_period_rate": 0.0003898635477582846,
+  "rmse_m": 0.8897462188137046,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.946,
+  "block": 23,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 1.9388976836923075,
+  "condition": "BWRTREG",
+  "missed_period_rate": 0.00078064012490242,
+  "rmse_m": 0.8950501018985931,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.944,
+  "block": 23,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 3.3476998695384617,
+  "condition": "BWRT",
+  "missed_period_rate": 0.0001950078003120125,
+  "rmse_m": 0.905990147652856,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.345,
+  "block": 23,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": null,
+  "condition": "C0",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.9007134426910319,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 20.889,
+  "block": 23,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 3.3564111163076924,
+  "condition": "BW",
+  "missed_period_rate": 0.002145922746781116,
+  "rmse_m": 0.8756058917352282,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 12.207,
+  "block": 24,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": null,
+  "condition": "C0",
+  "missed_period_rate": 0.00019496977968414895,
+  "rmse_m": 0.8747463721079034,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 17.774,
+  "block": 24,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 3.356733755076923,
+  "condition": "BW",
+  "missed_period_rate": 0.0011702750146284377,
+  "rmse_m": 0.7955831554592984,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 10.903,
+  "block": 24,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 0.9462668378734178,
+  "condition": "BWRTREG",
+  "missed_period_rate": 0.00019496977968414895,
+  "rmse_m": 0.677564797864022,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 11.268,
+  "block": 24,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 3.346576759898734,
+  "condition": "BWRT",
+  "missed_period_rate": 0.0001949317738791423,
+  "rmse_m": 0.6836677305574556,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 11.54,
+  "block": 24,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 1.934105068556962,
+  "condition": "BWREG",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.6803898449093172,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 11.327,
+  "block": 25,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 3.379387897518987,
+  "condition": "BWRT",
+  "missed_period_rate": 0.0001949317738791423,
+  "rmse_m": 0.6796340751781003,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 11.275,
+  "block": 25,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 1.9337865138227848,
+  "condition": "BWREG",
+  "missed_period_rate": 0.00019496977968414895,
+  "rmse_m": 0.6785712881399766,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 14.943,
+  "block": 25,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 3.3599560587341775,
+  "condition": "BW",
+  "missed_period_rate": 0.0009754194303550526,
+  "rmse_m": 0.6839515809559595,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 11.165,
+  "block": 25,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 1.927256141772152,
+  "condition": "BWRTREG",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.6693318244449495,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 11.54,
+  "block": 25,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": null,
+  "condition": "C0",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.6727840646945348,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 11.81,
+  "block": 26,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 1.9267783096708861,
+  "condition": "BWREG",
+  "missed_period_rate": 0.0003899395593682979,
+  "rmse_m": 0.6781431521086713,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 11.314,
+  "block": 26,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 3.3762023501772154,
+  "condition": "BWRT",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.6856026182808225,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 11.41,
+  "block": 26,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 1.931715908050633,
+  "condition": "BWRTREG",
+  "missed_period_rate": 0.0001949317738791423,
+  "rmse_m": 0.6706584088024421,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 18.781,
+  "block": 26,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 3.3919708095189876,
+  "condition": "BW",
+  "missed_period_rate": 0.0011705033164260631,
+  "rmse_m": 0.6757542546858751,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 11.7,
+  "block": 26,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": null,
+  "condition": "C0",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.6730847932903935,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 11.653,
+  "block": 27,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": null,
+  "condition": "C0",
+  "missed_period_rate": 0.00019496977968414895,
+  "rmse_m": 0.6843096826773178,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 11.474,
+  "block": 27,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 1.7894812192405065,
+  "condition": "BWRTREG",
+  "missed_period_rate": 0.0001949317738791423,
+  "rmse_m": 0.684618438413326,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 14.182,
+  "block": 27,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 3.385121882734177,
+  "condition": "BW",
+  "missed_period_rate": 0.0009752291788570314,
+  "rmse_m": 0.6792917863847122,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 11.2,
+  "block": 27,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 1.9315566306835443,
+  "condition": "BWREG",
+  "missed_period_rate": 0.0001949317738791423,
+  "rmse_m": 0.6740038979145166,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 11.269,
+  "block": 27,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 3.354859182987342,
+  "condition": "BWRT",
+  "missed_period_rate": 0.0001950078003120125,
+  "rmse_m": 0.6874400940706942,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 11.111,
+  "block": 28,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 3.16292995564557,
+  "condition": "BWRT",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.6764642138687915,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 19.127,
+  "block": 28,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 3.2279151214177215,
+  "condition": "BW",
+  "missed_period_rate": 0.001755754974639095,
+  "rmse_m": 0.6751040404699551,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 11.388,
+  "block": 28,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 1.9243891491645568,
+  "condition": "BWREG",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.6764344570389893,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 11.227,
+  "block": 28,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": null,
+  "condition": "C0",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.6762656730381856,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 11.491,
+  "block": 28,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 1.9321937401518987,
+  "condition": "BWRTREG",
+  "missed_period_rate": 0.0001949317738791423,
+  "rmse_m": 0.6727931187637161,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 11.099,
+  "block": 29,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 1.929167470177215,
+  "condition": "BWRTREG",
+  "missed_period_rate": 0.0001949317738791423,
+  "rmse_m": 0.6723198778800751,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 11.311,
+  "block": 29,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 1.941909659544304,
+  "condition": "BWREG",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.6835983884668457,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 11.154,
+  "block": 29,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": null,
+  "condition": "C0",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.6795955580980455,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 11.406,
+  "block": 29,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 3.2164471509873414,
+  "condition": "BWRT",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.674719221722911,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 15.11,
+  "block": 29,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 3.316951169620253,
+  "condition": "BW",
+  "missed_period_rate": 0.0015594541910331384,
+  "rmse_m": 0.6789213055433155,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 16.302,
+  "block": 30,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 3.251169617012658,
+  "condition": "BW",
+  "missed_period_rate": 0.0017547280171573405,
+  "rmse_m": 0.6765675833370284,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 11.395,
+  "block": 30,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": null,
+  "condition": "C0",
+  "missed_period_rate": 0.0001949317738791423,
+  "rmse_m": 0.6778115896808514,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 11.199,
+  "block": 30,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 3.2957672797974684,
+  "condition": "BWRT",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.6804971345766964,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 11.094,
+  "block": 30,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 1.9288489154430382,
+  "condition": "BWRTREG",
+  "missed_period_rate": 0.00019489378288832586,
+  "rmse_m": 0.6796086897306535,
+  "tracking": "COMPLETE"
+ },
+ {
+  "actuator_p99_9_ms": 11.181,
+  "block": 30,
+  "cmdline_base_sha256": "7410c1bbf2acff05d4f2d82f211f55a0baab4ecd810049ff14dbb8f6f059f9bb",
+  "co_stream_GBps": 1.933308681721519,
+  "condition": "BWREG",
+  "missed_period_rate": 0.0001949317738791423,
+  "rmse_m": 0.6752659918355761,
+  "tracking": "COMPLETE"
+ }
+]

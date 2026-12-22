@@ -1,0 +1,70 @@
+{
+ "spec_version": "apps-spec-1",
+ "status": "FROZEN 2026-11-30 with design mb-5",
+ "tools_root": "/home/user1/task041-tools",
+ "tools": {
+  "ffmpeg": {
+   "path": "ffmpeg/ffmpeg",
+   "sha256": "6bb182d0d75d23028db82e9e4f723ca69b853d055698486e6984ddb2c06fb8ce",
+   "version": "7.0.2-static (johnvansickle.com arm64)",
+   "archive_sha256": "f4149bb2b0784e30e99bdda85471c9b5930d3402014e934a5098b41d0f7201b1"
+  },
+  "python_venv": {
+   "path": "venv/bin/python3",
+   "base_interpreter": "/usr/bin/python3.10",
+   "packages": {
+    "numpy": "1.26.4",
+    "opencv-python-headless": "4.10.0.84"
+   },
+   "wheel_sha256": {
+    "numpy": "d209d8969599b27ad20994c8e41936ee0964e6da07478d6c35016bc386b66ad4",
+    "opencv-python-headless": "46071015ff9ab40fccd8a163da0ee14ce9846349f06c6c8c0f2870856ffa45db"
+   }
+  }
+ },
+ "workloads": {
+  "vid": {
+   "meaning": "video encoding: x264 'veryfast', 2 threads, a deterministic 1280x720 30 fps testsrc2 source paced in real time (-re), output discarded",
+   "nominal_fps": 30.0,
+   "argv_tail": [
+    "-hide_banner",
+    "-nostdin",
+    "-loglevel",
+    "error",
+    "-benchmark",
+    "-re",
+    "-f",
+    "lavfi",
+    "-i",
+    "testsrc2=size=1280x720:rate=30",
+    "-c:v",
+    "libx264",
+    "-preset",
+    "veryfast",
+    "-threads",
+    "2",
+    "-stats_period",
+    "1",
+    "-f",
+    "null",
+    "-"
+   ]
+  },
+  "img": {
+   "meaning": "image processing: 2 worker processes, 640x360 frames at 15 fps, Gaussian blur + ORB (500 features) + Hamming matching to the previous frame, deterministic seeded input",
+   "nominal_fps": 15.0,
+   "script": "img_workload.py",
+   "workers": 2,
+   "script_sha256": "7ce2901a2e777d1c0b1eaa38d0093d693989d148b5371af14abddb9afb9dc503",
+   "check_frames": 30,
+   "check_sha256": "a00edd3bcaf2d96b55573e0ea15983d72b609529f3bc0ea386e90088f1c98c81",
+   "check_note": "SHA-256 over keypoint counts and ORB descriptors of the first 30 frames; identical for both workers in 3 independent runs on the Pi (2026-11-30)"
+  }
+ },
+ "gates": {
+  "min_fps_fraction_unregulated": 0.98,
+  "note": "an unregulated realistic workload must keep up with its nominal rate over the 20-300 s window (it is a real-time task, not a stress load); a regulated one may fall behind, which is its measured cost"
+ },
+ "stage_dir": "/home/user1/px4-build/task041-stage",
+ "run_root": "/home/user1/px4-build/task028-runs"
+}

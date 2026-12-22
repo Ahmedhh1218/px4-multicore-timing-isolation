@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this repository, please cite the article and this reproduction package."
-title: "Timing isolation of core-pinned PX4 under memory-intensive co-runners: reproduction package"
-version: 1.0.0
+title: "Memory interference and its mitigation for core-pinned PX4 on two embedded SoCs: reproduction package"
+version: 2.0.0
 type: software
 license: [MIT, CC-BY-4.0]
 repository-code: "https://github.com/Ahmedhh1218/px4-multicore-timing-isolation"

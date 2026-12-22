@@ -1,0 +1,6709 @@
+{
+  "alpha": 0.05,
+  "chosen_blocks": 14,
+  "decision": "14 blocks: the smallest n in 14-20 with power >= 0.8 for the correct direction label at a true ratio of 1.20 under both failure models (Experiment 4 noise)",
+  "e80_log": 0.424,
+  "failure_models": {
+    "none": [
+      0.0,
+      0.0
+    ],
+    "stress": [
+      0.1,
+      0.05
+    ]
+  },
+  "mismatch_ms_per_s": 6.0,
+  "models": {
+    "exp4_noise_x2|failures_none": {
+      "n14": {
+        "ratio_0.833": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.8433071845327003,
+              0.8865116885457407
+            ],
+            "k": 866,
+            "n": 1000,
+            "rate": 0.866
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.8433071845327003,
+              0.8865116885457407
+            ],
+            "k": 866,
+            "n": 1000,
+            "rate": 0.866
+          },
+          "labels": {
+            "fragmented_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.8433071845327003,
+                0.8865116885457407
+              ],
+              "k": 866,
+              "n": 1000,
+              "rate": 0.866
+            },
+            "not_determined_mismatch": {
+              "ci95_clopper_pearson": [
+                0.11348831145425936,
+                0.15669281546729968
+              ],
+              "k": 134,
+              "n": 1000,
+              "rate": 0.134
+            }
+          }
+        },
+        "ratio_1.000": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.021988849605642458,
+              0.04487590283500925
+            ],
+            "k": 32,
+            "n": 1000,
+            "rate": 0.032
+          },
+          "correct_direction": null,
+          "labels": {
+            "equivalent_within_10pct": {
+              "ci95_clopper_pearson": [
+                0.737462334568646,
+                0.7909676419553784
+              ],
+              "k": 765,
+              "n": 1000,
+              "rate": 0.765
+            },
+            "fragmented_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.0010909079877259868,
+                0.010209664683929864
+              ],
+              "k": 4,
+              "n": 1000,
+              "rate": 0.004
+            },
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.018684686195537592,
+                0.04021488737384332
+              ],
+              "k": 28,
+              "n": 1000,
+              "rate": 0.028
+            },
+            "not_determined": {
+              "ci95_clopper_pearson": [
+                0.1528782896164314,
+                0.20104651271780777
+              ],
+              "k": 176,
+              "n": 1000,
+              "rate": 0.176
+            },
+            "not_determined_mismatch": {
+              "ci95_clopper_pearson": [
+                0.0178669059252497,
+                0.03904174680597011
+              ],
+              "k": 27,
+              "n": 1000,
+              "rate": 0.027
+            }
+          }
+        },
+        "ratio_1.100": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.7364267951335761,
+              0.7900091612313842
+            ],
+            "k": 764,
+            "n": 1000,
+            "rate": 0.764
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.7364267951335761,
+              0.7900091612313842
+            ],
+            "k": 764,
+            "n": 1000,
+            "rate": 0.764
+          },
+          "labels": {
+            "equivalent_within_10pct": {
+              "ci95_clopper_pearson": [
+                0.039949252360019394,
+                0.06875518328996327
+              ],
+              "k": 53,
+              "n": 1000,
+              "rate": 0.053
+            },
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.7364267951335761,
+                0.7900091612313842
+              ],
+              "k": 764,
+              "n": 1000,
+              "rate": 0.764
+            },
+            "not_determined": {
+              "ci95_clopper_pearson": [
+                0.15949583433089548,
+                0.20838662454413243
+              ],
+              "k": 183,
+              "n": 1000,
+              "rate": 0.183
+            }
+          }
+        },
+        "ratio_1.200": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.9963179161031344,
+                1.0
+              ],
+              "k": 1000,
+              "n": 1000,
+              "rate": 1.0
+            }
+          }
+        },
+        "ratio_1.400": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.9963179161031344,
+                1.0
+              ],
+              "k": 1000,
+              "n": 1000,
+              "rate": 1.0
+            }
+          }
+        }
+      },
+      "n15": {
+        "ratio_0.833": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.8411813690859782,
+              0.8846498223761183
+            ],
+            "k": 864,
+            "n": 1000,
+            "rate": 0.864
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.8411813690859782,
+              0.8846498223761183
+            ],
+            "k": 864,
+            "n": 1000,
+            "rate": 0.864
+          },
+          "labels": {
+            "fragmented_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.8411813690859782,
+                0.8846498223761183
+              ],
+              "k": 864,
+              "n": 1000,
+              "rate": 0.864
+            },
+            "not_determined_mismatch": {
+              "ci95_clopper_pearson": [
+                0.11535017762388161,
+                0.15881863091402176
+              ],
+              "k": 136,
+              "n": 1000,
+              "rate": 0.136
+            }
+          }
+        },
+        "ratio_1.000": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.018684686195537592,
+              0.04021488737384332
+            ],
+            "k": 28,
+            "n": 1000,
+            "rate": 0.028
+          },
+          "correct_direction": null,
+          "labels": {
+            "equivalent_within_10pct": {
+              "ci95_clopper_pearson": [
+                0.7738406271786296,
+                0.8243794251691579
+              ],
+              "k": 800,
+              "n": 1000,
+              "rate": 0.8
+            },
+            "fragmented_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.003459976165329281,
+                0.015702049176074706
+              ],
+              "k": 8,
+              "n": 1000,
+              "rate": 0.008
+            },
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.012258267972406311,
+                0.03072003268260909
+              ],
+              "k": 20,
+              "n": 1000,
+              "rate": 0.02
+            },
+            "not_determined": {
+              "ci95_clopper_pearson": [
+                0.12842481111617282,
+                0.17365812856703594
+              ],
+              "k": 150,
+              "n": 1000,
+              "rate": 0.15
+            },
+            "not_determined_mismatch": {
+              "ci95_clopper_pearson": [
+                0.013837414172073903,
+                0.03311966451498777
+              ],
+              "k": 22,
+              "n": 1000,
+              "rate": 0.022
+            }
+          }
+        },
+        "ratio_1.100": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.7853322572510837,
+              0.8348215135328765
+            ],
+            "k": 811,
+            "n": 1000,
+            "rate": 0.811
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.7853322572510837,
+              0.8348215135328765
+            ],
+            "k": 811,
+            "n": 1000,
+            "rate": 0.811
+          },
+          "labels": {
+            "equivalent_within_10pct": {
+              "ci95_clopper_pearson": [
+                0.032149497010871386,
+                0.05862041920633093
+              ],
+              "k": 44,
+              "n": 1000,
+              "rate": 0.044
+            },
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.7853322572510837,
+                0.8348215135328765
+              ],
+              "k": 811,
+              "n": 1000,
+              "rate": 0.811
+            },
+            "not_determined": {
+              "ci95_clopper_pearson": [
+                0.12374721727175503,
+                0.1683663220919312
+              ],
+              "k": 145,
+              "n": 1000,
+              "rate": 0.145
+            }
+          }
+        },
+        "ratio_1.200": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.9963179161031344,
+                1.0
+              ],
+              "k": 1000,
+              "n": 1000,
+              "rate": 1.0
+            }
+          }
+        },
+        "ratio_1.400": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.9963179161031344,
+                1.0
+              ],
+              "k": 1000,
+              "n": 1000,
+              "rate": 1.0
+            }
+          }
+        }
+      },
+      "n16": {
+        "ratio_0.833": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.846498829599843,
+              0.8893015389687802
+            ],
+            "k": 869,
+            "n": 1000,
+            "rate": 0.869
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.846498829599843,
+              0.8893015389687802
+            ],
+            "k": 869,
+            "n": 1000,
+            "rate": 0.869
+          },
+          "labels": {
+            "fragmented_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.846498829599843,
+                0.8893015389687802
+              ],
+              "k": 869,
+              "n": 1000,
+              "rate": 0.869
+            },
+            "not_determined_mismatch": {
+              "ci95_clopper_pearson": [
+                0.11069846103121977,
+                0.15350117040015693
+              ],
+              "k": 131,
+              "n": 1000,
+              "rate": 0.131
+            }
+          }
+        },
+        "ratio_1.000": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.01624253569688222,
+              0.036684823051923054
+            ],
+            "k": 25,
+            "n": 1000,
+            "rate": 0.025
+          },
+          "correct_direction": null,
+          "labels": {
+            "equivalent_within_10pct": {
+              "ci95_clopper_pearson": [
+                0.7895186222266537,
+                0.8386110018212143
+              ],
+              "k": 815,
+              "n": 1000,
+              "rate": 0.815
+            },
+            "fragmented_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.0010909079877259868,
+                0.010209664683929864
+              ],
+              "k": 4,
+              "n": 1000,
+              "rate": 0.004
+            },
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.013045192290387642,
+                0.031922335180415484
+              ],
+              "k": 21,
+              "n": 1000,
+              "rate": 0.021
+            },
+            "not_determined": {
+              "ci95_clopper_pearson": [
+                0.11907849738135573,
+                0.16306571520095464
+              ],
+              "k": 140,
+              "n": 1000,
+              "rate": 0.14
+            },
+            "not_determined_mismatch": {
+              "ci95_clopper_pearson": [
+                0.012258267972406311,
+                0.03072003268260909
+              ],
+              "k": 20,
+              "n": 1000,
+              "rate": 0.02
+            }
+          }
+        },
+        "ratio_1.100": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.829515920120911,
+              0.8743827888664886
+            ],
+            "k": 853,
+            "n": 1000,
+            "rate": 0.853
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.829515920120911,
+              0.8743827888664886
+            ],
+            "k": 853,
+            "n": 1000,
+            "rate": 0.853
+          },
+          "labels": {
+            "equivalent_within_10pct": {
+              "ci95_clopper_pearson": [
+                0.026182708843737357,
+                0.0506411230599248
+              ],
+              "k": 37,
+              "n": 1000,
+              "rate": 0.037
+            },
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.829515920120911,
+                0.8743827888664886
+              ],
+              "k": 853,
+              "n": 1000,
+              "rate": 0.853
+            },
+            "not_determined": {
+              "ci95_clopper_pearson": [
+                0.09127777445946611,
+                0.13105246363748774
+              ],
+              "k": 110,
+              "n": 1000,
+              "rate": 0.11
+            }
+          }
+        },
+        "ratio_1.200": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.9963179161031344,
+                1.0
+              ],
+              "k": 1000,
+              "n": 1000,
+              "rate": 1.0
+            }
+          }
+        },
+        "ratio_1.400": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.9963179161031344,
+                1.0
+              ],
+              "k": 1000,
+              "n": 1000,
+              "rate": 1.0
+            }
+          }
+        }
+      },
+      "n17": {
+        "ratio_0.833": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.8454345533915462,
+              0.8883719870272047
+            ],
+            "k": 868,
+            "n": 1000,
+            "rate": 0.868
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.8454345533915462,
+              0.8883719870272047
+            ],
+            "k": 868,
+            "n": 1000,
+            "rate": 0.868
+          },
+          "labels": {
+            "fragmented_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.8454345533915462,
+                0.8883719870272047
+              ],
+              "k": 868,
+              "n": 1000,
+              "rate": 0.868
+            },
+            "not_determined_mismatch": {
+              "ci95_clopper_pearson": [
+                0.1116280129727954,
+                0.1545654466084539
+              ],
+              "k": 132,
+              "n": 1000,
+              "rate": 0.132
+            }
+          }
+        },
+        "ratio_1.000": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.014634582325176726,
+              0.034312337612854404
+            ],
+            "k": 23,
+            "n": 1000,
+            "rate": 0.023
+          },
+          "correct_direction": null,
+          "labels": {
+            "equivalent_within_10pct": {
+              "ci95_clopper_pearson": [
+                0.8337528434032782,
+                0.8781213571241084
+              ],
+              "k": 857,
+              "n": 1000,
+              "rate": 0.857
+            },
+            "fragmented_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.002204982485151386,
+                0.013013423270974489
+              ],
+              "k": 6,
+              "n": 1000,
+              "rate": 0.006
+            },
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.00993351259271652,
+                0.027079496864851393
+              ],
+              "k": 17,
+              "n": 1000,
+              "rate": 0.017
+            },
+            "not_determined": {
+              "ci95_clopper_pearson": [
+                0.08393546004048685,
+                0.12244515106555803
+              ],
+              "k": 102,
+              "n": 1000,
+              "rate": 0.102
+            },
+            "not_determined_mismatch": {
+              "ci95_clopper_pearson": [
+                0.010701947929414757,
+                0.02829904124901922
+              ],
+              "k": 18,
+              "n": 1000,
+              "rate": 0.018
+            }
+          }
+        },
+        "ratio_1.100": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.8189474466392856,
+              0.8650123407930692
+            ],
+            "k": 843,
+            "n": 1000,
+            "rate": 0.843
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.8189474466392856,
+              0.8650123407930692
+            ],
+            "k": 843,
+            "n": 1000,
+            "rate": 0.843
+          },
+          "labels": {
+            "equivalent_within_10pct": {
+              "ci95_clopper_pearson": [
+                0.03387149854767785,
+                0.06088355271374263
+              ],
+              "k": 46,
+              "n": 1000,
+              "rate": 0.046
+            },
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.8189474466392856,
+                0.8650123407930692
+              ],
+              "k": 843,
+              "n": 1000,
+              "rate": 0.843
+            },
+            "not_determined": {
+              "ci95_clopper_pearson": [
+                0.09219790720419102,
+                0.13212606175869218
+              ],
+              "k": 111,
+              "n": 1000,
+              "rate": 0.111
+            }
+          }
+        },
+        "ratio_1.200": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.9963179161031344,
+                1.0
+              ],
+              "k": 1000,
+              "n": 1000,
+              "rate": 1.0
+            }
+          }
+        },
+        "ratio_1.400": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.9963179161031344,
+                1.0
+              ],
+              "k": 1000,
+              "n": 1000,
+              "rate": 1.0
+            }
+          }
+        }
+      },
+      "n18": {
+        "ratio_0.833": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.8635844321371671,
+              0.9041166200267363
+            ],
+            "k": 885,
+            "n": 1000,
+            "rate": 0.885
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.8635844321371671,
+              0.9041166200267363
+            ],
+            "k": 885,
+            "n": 1000,
+            "rate": 0.885
+          },
+          "labels": {
+            "fragmented_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.8635844321371671,
+                0.9041166200267363
+              ],
+              "k": 885,
+              "n": 1000,
+              "rate": 0.885
+            },
+            "not_determined_mismatch": {
+              "ci95_clopper_pearson": [
+                0.09588337997326374,
+                0.13641556786283288
+              ],
+              "k": 115,
+              "n": 1000,
+              "rate": 0.115
+            }
+          }
+        },
+        "ratio_1.000": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.013045192290387642,
+              0.031922335180415484
+            ],
+            "k": 21,
+            "n": 1000,
+            "rate": 0.021
+          },
+          "correct_direction": null,
+          "labels": {
+            "equivalent_within_10pct": {
+              "ci95_clopper_pearson": [
+                0.8678739382413079,
+                0.907802092795809
+              ],
+              "k": 889,
+              "n": 1000,
+              "rate": 0.889
+            },
+            "fragmented_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.00024230111687723,
+                0.007205838911457485
+              ],
+              "k": 2,
+              "n": 1000,
+              "rate": 0.002
+            },
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.01147703699310093,
+                0.029512401625097773
+              ],
+              "k": 19,
+              "n": 1000,
+              "rate": 0.019
+            },
+            "not_determined": {
+              "ci95_clopper_pearson": [
+                0.05765362522793255,
+                0.09091417539450125
+              ],
+              "k": 73,
+              "n": 1000,
+              "rate": 0.073
+            },
+            "not_determined_mismatch": {
+              "ci95_clopper_pearson": [
+                0.00993351259271652,
+                0.027079496864851393
+              ],
+              "k": 17,
+              "n": 1000,
+              "rate": 0.017
+            }
+          }
+        },
+        "ratio_1.100": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.8646560869283921,
+              0.9050387180267165
+            ],
+            "k": 886,
+            "n": 1000,
+            "rate": 0.886
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.8646560869283921,
+              0.9050387180267165
+            ],
+            "k": 886,
+            "n": 1000,
+            "rate": 0.886
+          },
+          "labels": {
+            "equivalent_within_10pct": {
+              "ci95_clopper_pearson": [
+                0.025338914929837697,
+                0.049492911718012345
+              ],
+              "k": 36,
+              "n": 1000,
+              "rate": 0.036
+            },
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.8646560869283921,
+                0.9050387180267165
+              ],
+              "k": 886,
+              "n": 1000,
+              "rate": 0.886
+            },
+            "not_determined": {
+              "ci95_clopper_pearson": [
+                0.06214121313271409,
+                0.09639363340258295
+              ],
+              "k": 78,
+              "n": 1000,
+              "rate": 0.078
+            }
+          }
+        },
+        "ratio_1.200": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.9963179161031344,
+                1.0
+              ],
+              "k": 1000,
+              "n": 1000,
+              "rate": 1.0
+            }
+          }
+        },
+        "ratio_1.400": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.9963179161031344,
+                1.0
+              ],
+              "k": 1000,
+              "n": 1000,
+              "rate": 1.0
+            }
+          }
+        }
+      },
+      "n19": {
+        "ratio_0.833": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.8710962391200021,
+              0.9105609670175998
+            ],
+            "k": 892,
+            "n": 1000,
+            "rate": 0.892
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.8710962391200021,
+              0.9105609670175998
+            ],
+            "k": 892,
+            "n": 1000,
+            "rate": 0.892
+          },
+          "labels": {
+            "fragmented_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.8710962391200021,
+                0.9105609670175998
+              ],
+              "k": 892,
+              "n": 1000,
+              "rate": 0.892
+            },
+            "not_determined_mismatch": {
+              "ci95_clopper_pearson": [
+                0.08943903298240025,
+                0.12890376087999794
+              ],
+              "k": 108,
+              "n": 1000,
+              "rate": 0.108
+            }
+          }
+        },
+        "ratio_1.000": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.013045192290387642,
+              0.031922335180415484
+            ],
+            "k": 21,
+            "n": 1000,
+            "rate": 0.021
+          },
+          "correct_direction": null,
+          "labels": {
+            "equivalent_within_10pct": {
+              "ci95_clopper_pearson": [
+                0.8710962391200021,
+                0.9105609670175998
+              ],
+              "k": 892,
+              "n": 1000,
+              "rate": 0.892
+            },
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.013045192290387642,
+                0.031922335180415484
+              ],
+              "k": 21,
+              "n": 1000,
+              "rate": 0.021
+            },
+            "not_determined": {
+              "ci95_clopper_pearson": [
+                0.048746927556580555,
+                0.07988804187335447
+              ],
+              "k": 63,
+              "n": 1000,
+              "rate": 0.063
+            },
+            "not_determined_mismatch": {
+              "ci95_clopper_pearson": [
+                0.015436383233508433,
+                0.03550063853135915
+              ],
+              "k": 24,
+              "n": 1000,
+              "rate": 0.024
+            }
+          }
+        },
+        "ratio_1.100": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.8851151555955481,
+              0.9224597929183449
+            ],
+            "k": 905,
+            "n": 1000,
+            "rate": 0.905
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.8851151555955481,
+              0.9224597929183449
+            ],
+            "k": 905,
+            "n": 1000,
+            "rate": 0.905
+          },
+          "labels": {
+            "equivalent_within_10pct": {
+              "ci95_clopper_pearson": [
+                0.021158171970208584,
+                0.04371508500623894
+              ],
+              "k": 31,
+              "n": 1000,
+              "rate": 0.031
+            },
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.8851151555955481,
+                0.9224597929183449
+              ],
+              "k": 905,
+              "n": 1000,
+              "rate": 0.905
+            },
+            "not_determined": {
+              "ci95_clopper_pearson": [
+                0.04963308929184901,
+                0.08099507436705106
+              ],
+              "k": 64,
+              "n": 1000,
+              "rate": 0.064
+            }
+          }
+        },
+        "ratio_1.200": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.9963179161031344,
+                1.0
+              ],
+              "k": 1000,
+              "n": 1000,
+              "rate": 1.0
+            }
+          }
+        },
+        "ratio_1.400": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.9963179161031344,
+                1.0
+              ],
+              "k": 1000,
+              "n": 1000,
+              "rate": 1.0
+            }
+          }
+        }
+      },
+      "n20": {
+        "ratio_0.833": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.8872805822988441,
+              0.9242815973931353
+            ],
+            "k": 907,
+            "n": 1000,
+            "rate": 0.907
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.8872805822988441,
+              0.9242815973931353
+            ],
+            "k": 907,
+            "n": 1000,
+            "rate": 0.907
+          },
+          "labels": {
+            "fragmented_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.8872805822988441,
+                0.9242815973931353
+              ],
+              "k": 907,
+              "n": 1000,
+              "rate": 0.907
+            },
+            "not_determined_mismatch": {
+              "ci95_clopper_pearson": [
+                0.07571840260686474,
+                0.11271941770115596
+              ],
+              "k": 93,
+              "n": 1000,
+              "rate": 0.093
+            }
+          }
+        },
+        "ratio_1.000": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.012258267972406311,
+              0.03072003268260909
+            ],
+            "k": 20,
+            "n": 1000,
+            "rate": 0.02
+          },
+          "correct_direction": null,
+          "labels": {
+            "equivalent_within_10pct": {
+              "ci95_clopper_pearson": [
+                0.9025129050930989,
+                0.93695879719054
+              ],
+              "k": 921,
+              "n": 1000,
+              "rate": 0.921
+            },
+            "fragmented_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.00024230111687723,
+                0.007205838911457485
+              ],
+              "k": 2,
+              "n": 1000,
+              "rate": 0.002
+            },
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.010701947929414757,
+                0.02829904124901922
+              ],
+              "k": 18,
+              "n": 1000,
+              "rate": 0.018
+            },
+            "not_determined": {
+              "ci95_clopper_pearson": [
+                0.03560026534288324,
+                0.06314011540150927
+              ],
+              "k": 48,
+              "n": 1000,
+              "rate": 0.048
+            },
+            "not_determined_mismatch": {
+              "ci95_clopper_pearson": [
+                0.0055035941923135545,
+                0.01959662822201652
+              ],
+              "k": 11,
+              "n": 1000,
+              "rate": 0.011
+            }
+          }
+        },
+        "ratio_1.100": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.8959680142216226,
+              0.9315427212290099
+            ],
+            "k": 915,
+            "n": 1000,
+            "rate": 0.915
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.8959680142216226,
+              0.9315427212290099
+            ],
+            "k": 915,
+            "n": 1000,
+            "rate": 0.915
+          },
+          "labels": {
+            "equivalent_within_10pct": {
+              "ci95_clopper_pearson": [
+                0.02449752789475873,
+                0.04834238161422172
+              ],
+              "k": 35,
+              "n": 1000,
+              "rate": 0.035
+            },
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.8959680142216226,
+                0.9315427212290099
+              ],
+              "k": 915,
+              "n": 1000,
+              "rate": 0.915
+            },
+            "not_determined": {
+              "ci95_clopper_pearson": [
+                0.03733539760466181,
+                0.06539048791549368
+              ],
+              "k": 50,
+              "n": 1000,
+              "rate": 0.05
+            }
+          }
+        },
+        "ratio_1.200": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.9963179161031344,
+                1.0
+              ],
+              "k": 1000,
+              "n": 1000,
+              "rate": 1.0
+            }
+          }
+        },
+        "ratio_1.400": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.9963179161031344,
+                1.0
+              ],
+              "k": 1000,
+              "n": 1000,
+              "rate": 1.0
+            }
+          }
+        }
+      }
+    },
+    "exp4_noise_x2|failures_stress": {
+      "n14": {
+        "ratio_0.833": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.6378497983147291,
+              0.6971572548097915
+            ],
+            "k": 668,
+            "n": 1000,
+            "rate": 0.668
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.6378497983147291,
+              0.6971572548097915
+            ],
+            "k": 668,
+            "n": 1000,
+            "rate": 0.668
+          },
+          "labels": {
+            "fragmented_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.08119112894696873,
+                0.11920848268620649
+              ],
+              "k": 99,
+              "n": 1000,
+              "rate": 0.099
+            },
+            "fragmented_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.5376412404403914,
+                0.5999513775754166
+              ],
+              "k": 569,
+              "n": 1000,
+              "rate": 0.569
+            },
+            "not_determined_mismatch": {
+              "ci95_clopper_pearson": [
+                0.008419049750034324,
+                0.02461970009704112
+              ],
+              "k": 15,
+              "n": 1000,
+              "rate": 0.015
+            },
+            "not_determined_with_failures": {
+              "ci95_clopper_pearson": [
+                0.2882348567258518,
+                0.3468470305589001
+              ],
+              "k": 317,
+              "n": 1000,
+              "rate": 0.317
+            }
+          }
+        },
+        "ratio_1.000": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.006939617502851492,
+              0.02212780363677852
+            ],
+            "k": 13,
+            "n": 1000,
+            "rate": 0.013
+          },
+          "correct_direction": null,
+          "labels": {
+            "equivalent_within_10pct": {
+              "ci95_clopper_pearson": [
+                0.06484353970849493,
+                0.09967169896848732
+              ],
+              "k": 81,
+              "n": 1000,
+              "rate": 0.081
+            },
+            "fragmented_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                2.531748749129382e-05,
+                0.0055589242798266825
+              ],
+              "k": 1,
+              "n": 1000,
+              "rate": 0.001
+            },
+            "fragmented_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.0006190999316496031,
+                0.008742023238478336
+              ],
+              "k": 3,
+              "n": 1000,
+              "rate": 0.003
+            },
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.0006190999316496031,
+                0.008742023238478336
+              ],
+              "k": 3,
+              "n": 1000,
+              "rate": 0.003
+            },
+            "long_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.002204982485151386,
+                0.013013423270974489
+              ],
+              "k": 6,
+              "n": 1000,
+              "rate": 0.006
+            },
+            "not_determined": {
+              "ci95_clopper_pearson": [
+                0.00993351259271652,
+                0.027079496864851393
+              ],
+              "k": 17,
+              "n": 1000,
+              "rate": 0.017
+            },
+            "not_determined_mismatch": {
+              "ci95_clopper_pearson": [
+                0.0028188587596205687,
+                0.014369194978918587
+              ],
+              "k": 7,
+              "n": 1000,
+              "rate": 0.007
+            },
+            "not_determined_with_failures": {
+              "ci95_clopper_pearson": [
+                0.8603722794655597,
+                0.9013474836051032
+              ],
+              "k": 882,
+              "n": 1000,
+              "rate": 0.882
+            }
+          }
+        },
+        "ratio_1.100": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.37340773891989965,
+              0.4351591616512661
+            ],
+            "k": 404,
+            "n": 1000,
+            "rate": 0.404
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.37340773891989965,
+              0.4351591616512661
+            ],
+            "k": 404,
+            "n": 1000,
+            "rate": 0.404
+          },
+          "labels": {
+            "equivalent_within_10pct": {
+              "ci95_clopper_pearson": [
+                0.0016254195175627322,
+                0.011629470559812172
+              ],
+              "k": 5,
+              "n": 1000,
+              "rate": 0.005
+            },
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.07208246453975992,
+                0.10838100006000245
+              ],
+              "k": 89,
+              "n": 1000,
+              "rate": 0.089
+            },
+            "long_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.28628972113239703,
+                0.344804031083204
+              ],
+              "k": 315,
+              "n": 1000,
+              "rate": 0.315
+            },
+            "not_determined": {
+              "ci95_clopper_pearson": [
+                0.013837414172073903,
+                0.03311966451498777
+              ],
+              "k": 22,
+              "n": 1000,
+              "rate": 0.022
+            },
+            "not_determined_with_failures": {
+              "ci95_clopper_pearson": [
+                0.5376412404403914,
+                0.5999513775754166
+              ],
+              "k": 569,
+              "n": 1000,
+              "rate": 0.569
+            }
+          }
+        },
+        "ratio_1.200": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.8422440844487806,
+              0.8855809495734868
+            ],
+            "k": 865,
+            "n": 1000,
+            "rate": 0.865
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.8422440844487806,
+              0.8855809495734868
+            ],
+            "k": 865,
+            "n": 1000,
+            "rate": 0.865
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.08393546004048685,
+                0.12244515106555803
+              ],
+              "k": 102,
+              "n": 1000,
+              "rate": 0.102
+            },
+            "long_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.7353914569945759,
+                0.7890504783468735
+              ],
+              "k": 763,
+              "n": 1000,
+              "rate": 0.763
+            },
+            "not_determined_with_failures": {
+              "ci95_clopper_pearson": [
+                0.11441905042651307,
+                0.15775591555121932
+              ],
+              "k": 135,
+              "n": 1000,
+              "rate": 0.135
+            }
+          }
+        },
+        "ratio_1.400": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9656876623871455,
+              0.9853654176748232
+            ],
+            "k": 977,
+            "n": 1000,
+            "rate": 0.977
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9656876623871455,
+              0.9853654176748232
+            ],
+            "k": 977,
+            "n": 1000,
+            "rate": 0.977
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.09127777445946611,
+                0.13105246363748774
+              ],
+              "k": 110,
+              "n": 1000,
+              "rate": 0.11
+            },
+            "long_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.8443706729528715,
+                0.8874420356131527
+              ],
+              "k": 867,
+              "n": 1000,
+              "rate": 0.867
+            },
+            "not_determined_with_failures": {
+              "ci95_clopper_pearson": [
+                0.014634582325176726,
+                0.034312337612854404
+              ],
+              "k": 23,
+              "n": 1000,
+              "rate": 0.023
+            }
+          }
+        }
+      },
+      "n15": {
+        "ratio_0.833": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.765501474871813,
+              0.8167666804261164
+            ],
+            "k": 792,
+            "n": 1000,
+            "rate": 0.792
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.765501474871813,
+              0.8167666804261164
+            ],
+            "k": 792,
+            "n": 1000,
+            "rate": 0.792
+          },
+          "labels": {
+            "fragmented_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.07480844517785551,
+                0.11163577251831963
+              ],
+              "k": 92,
+              "n": 1000,
+              "rate": 0.092
+            },
+            "fragmented_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.6705383213026339,
+                0.7282788878708555
+              ],
+              "k": 700,
+              "n": 1000,
+              "rate": 0.7
+            },
+            "not_determined_mismatch": {
+              "ci95_clopper_pearson": [
+                0.0055035941923135545,
+                0.01959662822201652
+              ],
+              "k": 11,
+              "n": 1000,
+              "rate": 0.011
+            },
+            "not_determined_with_failures": {
+              "ci95_clopper_pearson": [
+                0.17276975053566496,
+                0.2230282570753898
+              ],
+              "k": 197,
+              "n": 1000,
+              "rate": 0.197
+            }
+          }
+        },
+        "ratio_1.000": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.021158171970208584,
+              0.04371508500623894
+            ],
+            "k": 31,
+            "n": 1000,
+            "rate": 0.031
+          },
+          "correct_direction": null,
+          "labels": {
+            "equivalent_within_10pct": {
+              "ci95_clopper_pearson": [
+                0.07662899292737785,
+                0.1138024387189745
+              ],
+              "k": 94,
+              "n": 1000,
+              "rate": 0.094
+            },
+            "fragmented_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.0041233956603424216,
+                0.01701578306989454
+              ],
+              "k": 9,
+              "n": 1000,
+              "rate": 0.009
+            },
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.00024230111687723,
+                0.007205838911457485
+              ],
+              "k": 2,
+              "n": 1000,
+              "rate": 0.002
+            },
+            "long_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.012258267972406311,
+                0.03072003268260909
+              ],
+              "k": 20,
+              "n": 1000,
+              "rate": 0.02
+            },
+            "not_determined": {
+              "ci95_clopper_pearson": [
+                0.00993351259271652,
+                0.027079496864851393
+              ],
+              "k": 17,
+              "n": 1000,
+              "rate": 0.017
+            },
+            "not_determined_mismatch": {
+              "ci95_clopper_pearson": [
+                2.531748749129382e-05,
+                0.0055589242798266825
+              ],
+              "k": 1,
+              "n": 1000,
+              "rate": 0.001
+            },
+            "not_determined_with_failures": {
+              "ci95_clopper_pearson": [
+                0.8337528434032782,
+                0.8781213571241084
+              ],
+              "k": 857,
+              "n": 1000,
+              "rate": 0.857
+            }
+          }
+        },
+        "ratio_1.100": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.5095322565003759,
+              0.572225707180464
+            ],
+            "k": 541,
+            "n": 1000,
+            "rate": 0.541
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.5095322565003759,
+              0.572225707180464
+            ],
+            "k": 541,
+            "n": 1000,
+            "rate": 0.541
+          },
+          "labels": {
+            "equivalent_within_10pct": {
+              "ci95_clopper_pearson": [
+                0.0010909079877259868,
+                0.010209664683929864
+              ],
+              "k": 4,
+              "n": 1000,
+              "rate": 0.004
+            },
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.06214121313271409,
+                0.09639363340258295
+              ],
+              "k": 78,
+              "n": 1000,
+              "rate": 0.078
+            },
+            "long_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.4317431365526462,
+                0.49447528364059623
+              ],
+              "k": 463,
+              "n": 1000,
+              "rate": 0.463
+            },
+            "not_determined": {
+              "ci95_clopper_pearson": [
+                0.00993351259271652,
+                0.027079496864851393
+              ],
+              "k": 17,
+              "n": 1000,
+              "rate": 0.017
+            },
+            "not_determined_with_failures": {
+              "ci95_clopper_pearson": [
+                0.40697076456581105,
+                0.4693952746559017
+              ],
+              "k": 438,
+              "n": 1000,
+              "rate": 0.438
+            }
+          }
+        },
+        "ratio_1.200": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9245509269157592,
+              0.9547866455972034
+            ],
+            "k": 941,
+            "n": 1000,
+            "rate": 0.941
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9245509269157592,
+              0.9547866455972034
+            ],
+            "k": 941,
+            "n": 1000,
+            "rate": 0.941
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.08393546004048685,
+                0.12244515106555803
+              ],
+              "k": 102,
+              "n": 1000,
+              "rate": 0.102
+            },
+            "long_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.8147291413174371,
+                0.8612550075726406
+              ],
+              "k": 839,
+              "n": 1000,
+              "rate": 0.839
+            },
+            "not_determined_with_failures": {
+              "ci95_clopper_pearson": [
+                0.04521335440279656,
+                0.07544907308424081
+              ],
+              "k": 59,
+              "n": 1000,
+              "rate": 0.059
+            }
+          }
+        },
+        "ratio_1.400": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9869865767290256,
+              0.9977950175148487
+            ],
+            "k": 994,
+            "n": 1000,
+            "rate": 0.994
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9869865767290256,
+              0.9977950175148487
+            ],
+            "k": 994,
+            "n": 1000,
+            "rate": 0.994
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.07754020708165504,
+                0.11488484440445196
+              ],
+              "k": 95,
+              "n": 1000,
+              "rate": 0.095
+            },
+            "long_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.8786331764880315,
+                0.9169798860881977
+              ],
+              "k": 899,
+              "n": 1000,
+              "rate": 0.899
+            },
+            "not_determined_with_failures": {
+              "ci95_clopper_pearson": [
+                0.002204982485151386,
+                0.013013423270974489
+              ],
+              "k": 6,
+              "n": 1000,
+              "rate": 0.006
+            }
+          }
+        }
+      },
+      "n16": {
+        "ratio_0.833": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.7561375247466815,
+              0.8081846551453902
+            ],
+            "k": 783,
+            "n": 1000,
+            "rate": 0.783
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.7561375247466815,
+              0.8081846551453902
+            ],
+            "k": 783,
+            "n": 1000,
+            "rate": 0.783
+          },
+          "labels": {
+            "fragmented_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.07208246453975992,
+                0.10838100006000245
+              ],
+              "k": 89,
+              "n": 1000,
+              "rate": 0.089
+            },
+            "fragmented_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.6643971343161432,
+                0.7224557016271425
+              ],
+              "k": 694,
+              "n": 1000,
+              "rate": 0.694
+            },
+            "not_determined_mismatch": {
+              "ci95_clopper_pearson": [
+                0.00993351259271652,
+                0.027079496864851393
+              ],
+              "k": 17,
+              "n": 1000,
+              "rate": 0.017
+            },
+            "not_determined_with_failures": {
+              "ci95_clopper_pearson": [
+                0.1756205748308422,
+                0.2261593728213705
+              ],
+              "k": 200,
+              "n": 1000,
+              "rate": 0.2
+            }
+          }
+        },
+        "ratio_1.000": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.021988849605642458,
+              0.04487590283500925
+            ],
+            "k": 32,
+            "n": 1000,
+            "rate": 0.032
+          },
+          "correct_direction": null,
+          "labels": {
+            "equivalent_within_10pct": {
+              "ci95_clopper_pearson": [
+                0.03820523677468618,
+                0.06651346159493482
+              ],
+              "k": 51,
+              "n": 1000,
+              "rate": 0.051
+            },
+            "fragmented_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.004805510691049342,
+                0.01831324305511245
+              ],
+              "k": 10,
+              "n": 1000,
+              "rate": 0.01
+            },
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                2.531748749129382e-05,
+                0.0055589242798266825
+              ],
+              "k": 1,
+              "n": 1000,
+              "rate": 0.001
+            },
+            "long_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.013045192290387642,
+                0.031922335180415484
+              ],
+              "k": 21,
+              "n": 1000,
+              "rate": 0.021
+            },
+            "not_determined": {
+              "ci95_clopper_pearson": [
+                0.0028188587596205687,
+                0.014369194978918587
+              ],
+              "k": 7,
+              "n": 1000,
+              "rate": 0.007
+            },
+            "not_determined_mismatch": {
+              "ci95_clopper_pearson": [
+                0.0006190999316496031,
+                0.008742023238478336
+              ],
+              "k": 3,
+              "n": 1000,
+              "rate": 0.003
+            },
+            "not_determined_with_failures": {
+              "ci95_clopper_pearson": [
+                0.8872805822988441,
+                0.9242815973931353
+              ],
+              "k": 907,
+              "n": 1000,
+              "rate": 0.907
+            }
+          }
+        },
+        "ratio_1.100": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.5045231430718744,
+              0.5672643406260593
+            ],
+            "k": 536,
+            "n": 1000,
+            "rate": 0.536
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.5045231430718744,
+              0.5672643406260593
+            ],
+            "k": 536,
+            "n": 1000,
+            "rate": 0.536
+          },
+          "labels": {
+            "equivalent_within_10pct": {
+              "ci95_clopper_pearson": [
+                0.0006190999316496031,
+                0.008742023238478336
+              ],
+              "k": 3,
+              "n": 1000,
+              "rate": 0.003
+            },
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.041698795079535944,
+                0.07099151554205746
+              ],
+              "k": 55,
+              "n": 1000,
+              "rate": 0.055
+            },
+            "long_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.4496275781166065,
+                0.5124845789334569
+              ],
+              "k": 481,
+              "n": 1000,
+              "rate": 0.481
+            },
+            "not_determined": {
+              "ci95_clopper_pearson": [
+                0.0041233956603424216,
+                0.01701578306989454
+              ],
+              "k": 9,
+              "n": 1000,
+              "rate": 0.009
+            },
+            "not_determined_with_failures": {
+              "ci95_clopper_pearson": [
+                0.42083362887655584,
+                0.48344973805900915
+              ],
+              "k": 452,
+              "n": 1000,
+              "rate": 0.452
+            }
+          }
+        },
+        "ratio_1.200": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9234395095960652,
+              0.9539049645775157
+            ],
+            "k": 940,
+            "n": 1000,
+            "rate": 0.94
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9234395095960652,
+              0.9539049645775157
+            ],
+            "k": 940,
+            "n": 1000,
+            "rate": 0.94
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.054079335793256245,
+                0.08651510934571155
+              ],
+              "k": 69,
+              "n": 1000,
+              "rate": 0.069
+            },
+            "long_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.8486285846850437,
+                0.8911594287937652
+              ],
+              "k": 871,
+              "n": 1000,
+              "rate": 0.871
+            },
+            "not_determined_with_failures": {
+              "ci95_clopper_pearson": [
+                0.04609503542248433,
+                0.07656049040393481
+              ],
+              "k": 60,
+              "n": 1000,
+              "rate": 0.06
+            }
+          }
+        },
+        "ratio_1.400": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9856308050210814,
+              0.9971811412403795
+            ],
+            "k": 993,
+            "n": 1000,
+            "rate": 0.993
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9856308050210814,
+              0.9971811412403795
+            ],
+            "k": 993,
+            "n": 1000,
+            "rate": 0.993
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.06304120280945996,
+                0.09748709490690116
+              ],
+              "k": 79,
+              "n": 1000,
+              "rate": 0.079
+            },
+            "long_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.8948797315656734,
+                0.9306374694275863
+              ],
+              "k": 914,
+              "n": 1000,
+              "rate": 0.914
+            },
+            "not_determined_with_failures": {
+              "ci95_clopper_pearson": [
+                0.0028188587596205687,
+                0.014369194978918587
+              ],
+              "k": 7,
+              "n": 1000,
+              "rate": 0.007
+            }
+          }
+        }
+      },
+      "n17": {
+        "ratio_0.833": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.872171355882932,
+              0.9114795633574837
+            ],
+            "k": 893,
+            "n": 1000,
+            "rate": 0.893
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.872171355882932,
+              0.9114795633574837
+            ],
+            "k": 893,
+            "n": 1000,
+            "rate": 0.893
+          },
+          "labels": {
+            "fragmented_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.048746927556580555,
+                0.07988804187335447
+              ],
+              "k": 63,
+              "n": 1000,
+              "rate": 0.063
+            },
+            "fragmented_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.8052558549287963,
+                0.8527829776475315
+              ],
+              "k": 830,
+              "n": 1000,
+              "rate": 0.83
+            },
+            "not_determined_mismatch": {
+              "ci95_clopper_pearson": [
+                0.007674501565020753,
+                0.02337815601031451
+              ],
+              "k": 14,
+              "n": 1000,
+              "rate": 0.014
+            },
+            "not_determined_with_failures": {
+              "ci95_clopper_pearson": [
+                0.07571840260686474,
+                0.11271941770115596
+              ],
+              "k": 93,
+              "n": 1000,
+              "rate": 0.093
+            }
+          }
+        },
+        "ratio_1.000": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.039949252360019394,
+              0.06875518328996327
+            ],
+            "k": 53,
+            "n": 1000,
+            "rate": 0.053
+          },
+          "correct_direction": null,
+          "labels": {
+            "equivalent_within_10pct": {
+              "ci95_clopper_pearson": [
+                0.05140856601891847,
+                0.08320605046140278
+              ],
+              "k": 66,
+              "n": 1000,
+              "rate": 0.066
+            },
+            "fragmented_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.0055035941923135545,
+                0.01959662822201652
+              ],
+              "k": 11,
+              "n": 1000,
+              "rate": 0.011
+            },
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.00024230111687723,
+                0.007205838911457485
+              ],
+              "k": 2,
+              "n": 1000,
+              "rate": 0.002
+            },
+            "long_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.028727625285890734,
+                0.05407269681936849
+              ],
+              "k": 40,
+              "n": 1000,
+              "rate": 0.04
+            },
+            "not_determined": {
+              "ci95_clopper_pearson": [
+                0.0055035941923135545,
+                0.01959662822201652
+              ],
+              "k": 11,
+              "n": 1000,
+              "rate": 0.011
+            },
+            "not_determined_mismatch": {
+              "ci95_clopper_pearson": [
+                2.531748749129382e-05,
+                0.0055589242798266825
+              ],
+              "k": 1,
+              "n": 1000,
+              "rate": 0.001
+            },
+            "not_determined_with_failures": {
+              "ci95_clopper_pearson": [
+                0.846498829599843,
+                0.8893015389687802
+              ],
+              "k": 869,
+              "n": 1000,
+              "rate": 0.869
+            }
+          }
+        },
+        "ratio_1.100": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.6449870685625703,
+              0.7039784889386835
+            ],
+            "k": 675,
+            "n": 1000,
+            "rate": 0.675
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.6449870685625703,
+              0.7039784889386835
+            ],
+            "k": 675,
+            "n": 1000,
+            "rate": 0.675
+          },
+          "labels": {
+            "equivalent_within_10pct": {
+              "ci95_clopper_pearson": [
+                0.0006190999316496031,
+                0.008742023238478336
+              ],
+              "k": 3,
+              "n": 1000,
+              "rate": 0.003
+            },
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.04609503542248433,
+                0.07656049040393481
+              ],
+              "k": 60,
+              "n": 1000,
+              "rate": 0.06
+            },
+            "long_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.5840382835964082,
+                0.6452824969822681
+              ],
+              "k": 615,
+              "n": 1000,
+              "rate": 0.615
+            },
+            "not_determined": {
+              "ci95_clopper_pearson": [
+                0.006215525559595203,
+                0.02086767959103636
+              ],
+              "k": 12,
+              "n": 1000,
+              "rate": 0.012
+            },
+            "not_determined_with_failures": {
+              "ci95_clopper_pearson": [
+                0.2814295903630807,
+                0.3396938310373202
+              ],
+              "k": 310,
+              "n": 1000,
+              "rate": 0.31
+            }
+          }
+        },
+        "ratio_1.200": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9574485975299709,
+              0.9796695143168903
+            ],
+            "k": 970,
+            "n": 1000,
+            "rate": 0.97
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9574485975299709,
+              0.9796695143168903
+            ],
+            "k": 970,
+            "n": 1000,
+            "rate": 0.97
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.04963308929184901,
+                0.08099507436705106
+              ],
+              "k": 64,
+              "n": 1000,
+              "rate": 0.064
+            },
+            "long_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.8861975612810256,
+                0.9233710070726222
+              ],
+              "k": 906,
+              "n": 1000,
+              "rate": 0.906
+            },
+            "not_determined_with_failures": {
+              "ci95_clopper_pearson": [
+                0.020330485683109634,
+                0.04255140247002903
+              ],
+              "k": 30,
+              "n": 1000,
+              "rate": 0.03
+            }
+          }
+        },
+        "ratio_1.400": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9927941610885425,
+              0.9997576988831227
+            ],
+            "k": 998,
+            "n": 1000,
+            "rate": 0.998
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9927941610885425,
+              0.9997576988831227
+            ],
+            "k": 998,
+            "n": 1000,
+            "rate": 0.998
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.03560026534288324,
+                0.06314011540150927
+              ],
+              "k": 48,
+              "n": 1000,
+              "rate": 0.048
+            },
+            "long_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.9346095120845064,
+                0.9626646023953382
+              ],
+              "k": 950,
+              "n": 1000,
+              "rate": 0.95
+            },
+            "not_determined_with_failures": {
+              "ci95_clopper_pearson": [
+                0.00024230111687723,
+                0.007205838911457485
+              ],
+              "k": 2,
+              "n": 1000,
+              "rate": 0.002
+            }
+          }
+        }
+      },
+      "n18": {
+        "ratio_0.833": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.8401190348945826,
+              0.8837183105663189
+            ],
+            "k": 863,
+            "n": 1000,
+            "rate": 0.863
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.8401190348945826,
+              0.8837183105663189
+            ],
+            "k": 863,
+            "n": 1000,
+            "rate": 0.863
+          },
+          "labels": {
+            "fragmented_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.041698795079535944,
+                0.07099151554205746
+              ],
+              "k": 55,
+              "n": 1000,
+              "rate": 0.055
+            },
+            "fragmented_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.7821951822437156,
+                0.8319766825284645
+              ],
+              "k": 808,
+              "n": 1000,
+              "rate": 0.808
+            },
+            "not_determined_mismatch": {
+              "ci95_clopper_pearson": [
+                0.0041233956603424216,
+                0.01701578306989454
+              ],
+              "k": 9,
+              "n": 1000,
+              "rate": 0.009
+            },
+            "not_determined_with_failures": {
+              "ci95_clopper_pearson": [
+                0.10791224133119764,
+                0.15030592857487085
+              ],
+              "k": 128,
+              "n": 1000,
+              "rate": 0.128
+            }
+          }
+        },
+        "ratio_1.000": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.021988849605642458,
+              0.04487590283500925
+            ],
+            "k": 32,
+            "n": 1000,
+            "rate": 0.032
+          },
+          "correct_direction": null,
+          "labels": {
+            "equivalent_within_10pct": {
+              "ci95_clopper_pearson": [
+                0.048746927556580555,
+                0.07988804187335447
+              ],
+              "k": 63,
+              "n": 1000,
+              "rate": 0.063
+            },
+            "fragmented_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.004805510691049342,
+                0.01831324305511245
+              ],
+              "k": 10,
+              "n": 1000,
+              "rate": 0.01
+            },
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                2.531748749129382e-05,
+                0.0055589242798266825
+              ],
+              "k": 1,
+              "n": 1000,
+              "rate": 0.001
+            },
+            "long_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.013045192290387642,
+                0.031922335180415484
+              ],
+              "k": 21,
+              "n": 1000,
+              "rate": 0.021
+            },
+            "not_determined": {
+              "ci95_clopper_pearson": [
+                0.0006190999316496031,
+                0.008742023238478336
+              ],
+              "k": 3,
+              "n": 1000,
+              "rate": 0.003
+            },
+            "not_determined_mismatch": {
+              "ci95_clopper_pearson": [
+                2.531748749129382e-05,
+                0.0055589242798266825
+              ],
+              "k": 1,
+              "n": 1000,
+              "rate": 0.001
+            },
+            "not_determined_with_failures": {
+              "ci95_clopper_pearson": [
+                0.8807915173137935,
+                0.9188088710530313
+              ],
+              "k": 901,
+              "n": 1000,
+              "rate": 0.901
+            }
+          }
+        },
+        "ratio_1.100": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.6235968736506603,
+              0.6834931233720001
+            ],
+            "k": 654,
+            "n": 1000,
+            "rate": 0.654
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.6235968736506603,
+              0.6834931233720001
+            ],
+            "k": 654,
+            "n": 1000,
+            "rate": 0.654
+          },
+          "labels": {
+            "equivalent_within_10pct": {
+              "ci95_clopper_pearson": [
+                2.531748749129382e-05,
+                0.0055589242798266825
+              ],
+              "k": 1,
+              "n": 1000,
+              "rate": 0.001
+            },
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.05140856601891847,
+                0.08320605046140278
+              ],
+              "k": 66,
+              "n": 1000,
+              "rate": 0.066
+            },
+            "long_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.5567718885375104,
+                0.6187084856913778
+              ],
+              "k": 588,
+              "n": 1000,
+              "rate": 0.588
+            },
+            "not_determined": {
+              "ci95_clopper_pearson": [
+                0.0006190999316496031,
+                0.008742023238478336
+              ],
+              "k": 3,
+              "n": 1000,
+              "rate": 0.003
+            },
+            "not_determined_with_failures": {
+              "ci95_clopper_pearson": [
+                0.3125999284046649,
+                0.3723337667365757
+              ],
+              "k": 342,
+              "n": 1000,
+              "rate": 0.342
+            }
+          }
+        },
+        "ratio_1.200": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9597851126261567,
+              0.9813153138044624
+            ],
+            "k": 972,
+            "n": 1000,
+            "rate": 0.972
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9597851126261567,
+              0.9813153138044624
+            ],
+            "k": 972,
+            "n": 1000,
+            "rate": 0.972
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.032149497010871386,
+                0.05862041920633093
+              ],
+              "k": 44,
+              "n": 1000,
+              "rate": 0.044
+            },
+            "long_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.9101842508246492,
+                0.9432413124454382
+              ],
+              "k": 928,
+              "n": 1000,
+              "rate": 0.928
+            },
+            "not_determined_with_failures": {
+              "ci95_clopper_pearson": [
+                0.018684686195537592,
+                0.04021488737384332
+              ],
+              "k": 28,
+              "n": 1000,
+              "rate": 0.028
+            }
+          }
+        },
+        "ratio_1.400": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.03646705917204779,
+                0.0642660531401697
+              ],
+              "k": 49,
+              "n": 1000,
+              "rate": 0.049
+            },
+            "long_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.9357339468598302,
+                0.9635329408279523
+              ],
+              "k": 951,
+              "n": 1000,
+              "rate": 0.951
+            }
+          }
+        }
+      },
+      "n19": {
+        "ratio_0.833": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.8518262835289732,
+              0.8939431677375203
+            ],
+            "k": 874,
+            "n": 1000,
+            "rate": 0.874
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.8518262835289732,
+              0.8939431677375203
+            ],
+            "k": 874,
+            "n": 1000,
+            "rate": 0.874
+          },
+          "labels": {
+            "fragmented_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.03129117045609259,
+                0.05748625796197232
+              ],
+              "k": 43,
+              "n": 1000,
+              "rate": 0.043
+            },
+            "fragmented_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.8063072536435565,
+                0.8537255113063815
+              ],
+              "k": 831,
+              "n": 1000,
+              "rate": 0.831
+            },
+            "not_determined_mismatch": {
+              "ci95_clopper_pearson": [
+                0.0010909079877259868,
+                0.010209664683929864
+              ],
+              "k": 4,
+              "n": 1000,
+              "rate": 0.004
+            },
+            "not_determined_with_failures": {
+              "ci95_clopper_pearson": [
+                0.10235113744007668,
+                0.14390421942741666
+              ],
+              "k": 122,
+              "n": 1000,
+              "rate": 0.122
+            }
+          }
+        },
+        "ratio_1.000": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.00993351259271652,
+              0.027079496864851393
+            ],
+            "k": 17,
+            "n": 1000,
+            "rate": 0.017
+          },
+          "correct_direction": null,
+          "labels": {
+            "equivalent_within_10pct": {
+              "ci95_clopper_pearson": [
+                0.027028815982983956,
+                0.05178710362196409
+              ],
+              "k": 38,
+              "n": 1000,
+              "rate": 0.038
+            },
+            "fragmented_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.0016254195175627322,
+                0.011629470559812172
+              ],
+              "k": 5,
+              "n": 1000,
+              "rate": 0.005
+            },
+            "long_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.006215525559595203,
+                0.02086767959103636
+              ],
+              "k": 12,
+              "n": 1000,
+              "rate": 0.012
+            },
+            "not_determined": {
+              "ci95_clopper_pearson": [
+                0.0006190999316496031,
+                0.008742023238478336
+              ],
+              "k": 3,
+              "n": 1000,
+              "rate": 0.003
+            },
+            "not_determined_mismatch": {
+              "ci95_clopper_pearson": [
+                0.00024230111687723,
+                0.007205838911457485
+              ],
+              "k": 2,
+              "n": 1000,
+              "rate": 0.002
+            },
+            "not_determined_with_failures": {
+              "ci95_clopper_pearson": [
+                0.9234395095960652,
+                0.9539049645775157
+              ],
+              "k": 940,
+              "n": 1000,
+              "rate": 0.94
+            }
+          }
+        },
+        "ratio_1.100": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.5628228195496401,
+              0.6246220994620264
+            ],
+            "k": 594,
+            "n": 1000,
+            "rate": 0.594
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.5628228195496401,
+              0.6246220994620264
+            ],
+            "k": 594,
+            "n": 1000,
+            "rate": 0.594
+          },
+          "labels": {
+            "equivalent_within_10pct": {
+              "ci95_clopper_pearson": [
+                0.00024230111687723,
+                0.007205838911457485
+              ],
+              "k": 2,
+              "n": 1000,
+              "rate": 0.002
+            },
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.025338914929837697,
+                0.049492911718012345
+              ],
+              "k": 36,
+              "n": 1000,
+              "rate": 0.036
+            },
+            "long_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.5265866448912515,
+                0.5890709382229895
+              ],
+              "k": 558,
+              "n": 1000,
+              "rate": 0.558
+            },
+            "not_determined": {
+              "ci95_clopper_pearson": [
+                0.0006190999316496031,
+                0.008742023238478336
+              ],
+              "k": 3,
+              "n": 1000,
+              "rate": 0.003
+            },
+            "not_determined_with_failures": {
+              "ci95_clopper_pearson": [
+                0.37045347850941457,
+                0.4321311525913313
+              ],
+              "k": 401,
+              "n": 1000,
+              "rate": 0.401
+            }
+          }
+        },
+        "ratio_1.200": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9574485975299709,
+              0.9796695143168903
+            ],
+            "k": 970,
+            "n": 1000,
+            "rate": 0.97
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9574485975299709,
+              0.9796695143168903
+            ],
+            "k": 970,
+            "n": 1000,
+            "rate": 0.97
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.03646705917204779,
+                0.0642660531401697
+              ],
+              "k": 49,
+              "n": 1000,
+              "rate": 0.049
+            },
+            "long_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.9025129050930989,
+                0.93695879719054
+              ],
+              "k": 921,
+              "n": 1000,
+              "rate": 0.921
+            },
+            "not_determined_with_failures": {
+              "ci95_clopper_pearson": [
+                0.020330485683109634,
+                0.04255140247002903
+              ],
+              "k": 30,
+              "n": 1000,
+              "rate": 0.03
+            }
+          }
+        },
+        "ratio_1.400": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9944410757201734,
+              0.9999746825125087
+            ],
+            "k": 999,
+            "n": 1000,
+            "rate": 0.999
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9944410757201734,
+              0.9999746825125087
+            ],
+            "k": 999,
+            "n": 1000,
+            "rate": 0.999
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.039949252360019394,
+                0.06875518328996327
+              ],
+              "k": 53,
+              "n": 1000,
+              "rate": 0.053
+            },
+            "long_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.9301259944229328,
+                0.9591766488743694
+              ],
+              "k": 946,
+              "n": 1000,
+              "rate": 0.946
+            },
+            "not_determined_with_failures": {
+              "ci95_clopper_pearson": [
+                2.531748749129382e-05,
+                0.0055589242798266825
+              ],
+              "k": 1,
+              "n": 1000,
+              "rate": 0.001
+            }
+          }
+        }
+      },
+      "n20": {
+        "ratio_0.833": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9112835591132127,
+              0.9441353517501025
+            ],
+            "k": 929,
+            "n": 1000,
+            "rate": 0.929
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9112835591132127,
+              0.9441353517501025
+            ],
+            "k": 929,
+            "n": 1000,
+            "rate": 0.929
+          },
+          "labels": {
+            "fragmented_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.023658648107596714,
+                0.0471894386157074
+              ],
+              "k": 34,
+              "n": 1000,
+              "rate": 0.034
+            },
+            "fragmented_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.8743231515446639,
+                0.91331517517546
+              ],
+              "k": 895,
+              "n": 1000,
+              "rate": 0.895
+            },
+            "not_determined_mismatch": {
+              "ci95_clopper_pearson": [
+                0.0006190999316496031,
+                0.008742023238478336
+              ],
+              "k": 3,
+              "n": 1000,
+              "rate": 0.003
+            },
+            "not_determined_with_failures": {
+              "ci95_clopper_pearson": [
+                0.05318809976040201,
+                0.08541305019143103
+              ],
+              "k": 68,
+              "n": 1000,
+              "rate": 0.068
+            }
+          }
+        },
+        "ratio_1.000": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.03300962543114877,
+              0.059752832693407754
+            ],
+            "k": 45,
+            "n": 1000,
+            "rate": 0.045
+          },
+          "correct_direction": null,
+          "labels": {
+            "equivalent_within_10pct": {
+              "ci95_clopper_pearson": [
+                0.03646705917204779,
+                0.0642660531401697
+              ],
+              "k": 49,
+              "n": 1000,
+              "rate": 0.049
+            },
+            "fragmented_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.007674501565020753,
+                0.02337815601031451
+              ],
+              "k": 14,
+              "n": 1000,
+              "rate": 0.014
+            },
+            "long_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.021158171970208584,
+                0.04371508500623894
+              ],
+              "k": 31,
+              "n": 1000,
+              "rate": 0.031
+            },
+            "not_determined": {
+              "ci95_clopper_pearson": [
+                2.531748749129382e-05,
+                0.0055589242798266825
+              ],
+              "k": 1,
+              "n": 1000,
+              "rate": 0.001
+            },
+            "not_determined_with_failures": {
+              "ci95_clopper_pearson": [
+                0.8851151555955481,
+                0.9224597929183449
+              ],
+              "k": 905,
+              "n": 1000,
+              "rate": 0.905
+            }
+          }
+        },
+        "ratio_1.100": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.6500896181471334,
+              0.7088462891186513
+            ],
+            "k": 680,
+            "n": 1000,
+            "rate": 0.68
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.6500896181471334,
+              0.7088462891186513
+            ],
+            "k": 680,
+            "n": 1000,
+            "rate": 0.68
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.025338914929837697,
+                0.049492911718012345
+              ],
+              "k": 36,
+              "n": 1000,
+              "rate": 0.036
+            },
+            "long_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.6134334741710825,
+                0.6737157335517636
+              ],
+              "k": 644,
+              "n": 1000,
+              "rate": 0.644
+            },
+            "not_determined": {
+              "ci95_clopper_pearson": [
+                0.00024230111687723,
+                0.007205838911457485
+              ],
+              "k": 2,
+              "n": 1000,
+              "rate": 0.002
+            },
+            "not_determined_with_failures": {
+              "ci95_clopper_pearson": [
+                0.28920765506392876,
+                0.3478683003282047
+              ],
+              "k": 318,
+              "n": 1000,
+              "rate": 0.318
+            }
+          }
+        },
+        "ratio_1.200": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9741467509186266,
+              0.9908276807307779
+            ],
+            "k": 984,
+            "n": 1000,
+            "rate": 0.984
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9741467509186266,
+              0.9908276807307779
+            ],
+            "k": 984,
+            "n": 1000,
+            "rate": 0.984
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.029580168534036166,
+                0.055212459315299334
+              ],
+              "k": 41,
+              "n": 1000,
+              "rate": 0.041
+            },
+            "long_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.9267772705393378,
+                0.9565464180630414
+              ],
+              "k": 943,
+              "n": 1000,
+              "rate": 0.943
+            },
+            "not_determined_with_failures": {
+              "ci95_clopper_pearson": [
+                0.009172319269222073,
+                0.025853249081373486
+              ],
+              "k": 16,
+              "n": 1000,
+              "rate": 0.016
+            }
+          }
+        },
+        "ratio_1.400": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.030434706263139988,
+                0.056350291575744726
+              ],
+              "k": 42,
+              "n": 1000,
+              "rate": 0.042
+            },
+            "long_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.9436497084242552,
+                0.96956529373686
+              ],
+              "k": 958,
+              "n": 1000,
+              "rate": 0.958
+            }
+          }
+        }
+      }
+    },
+    "exp4_noise|failures_none": {
+      "n14": {
+        "ratio_0.833": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9668803354850122,
+              0.9861625858279262
+            ],
+            "k": 978,
+            "n": 1000,
+            "rate": 0.978
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9668803354850122,
+              0.9861625858279262
+            ],
+            "k": 978,
+            "n": 1000,
+            "rate": 0.978
+          },
+          "labels": {
+            "fragmented_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.9668803354850122,
+                0.9861625858279262
+              ],
+              "k": 978,
+              "n": 1000,
+              "rate": 0.978
+            },
+            "not_determined_mismatch": {
+              "ci95_clopper_pearson": [
+                0.013837414172073903,
+                0.03311966451498777
+              ],
+              "k": 22,
+              "n": 1000,
+              "rate": 0.022
+            }
+          }
+        },
+        "ratio_1.000": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.0178669059252497,
+              0.03904174680597011
+            ],
+            "k": 27,
+            "n": 1000,
+            "rate": 0.027
+          },
+          "correct_direction": null,
+          "labels": {
+            "equivalent_within_10pct": {
+              "ci95_clopper_pearson": [
+                0.9323649859494927,
+                0.9609234650560194
+              ],
+              "k": 948,
+              "n": 1000,
+              "rate": 0.948
+            },
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.0178669059252497,
+                0.03904174680597011
+              ],
+              "k": 27,
+              "n": 1000,
+              "rate": 0.027
+            },
+            "not_determined_mismatch": {
+              "ci95_clopper_pearson": [
+                0.01624253569688222,
+                0.036684823051923054
+              ],
+              "k": 25,
+              "n": 1000,
+              "rate": 0.025
+            }
+          }
+        },
+        "ratio_1.100": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.9963179161031344,
+                1.0
+              ],
+              "k": 1000,
+              "n": 1000,
+              "rate": 1.0
+            }
+          }
+        },
+        "ratio_1.200": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.9963179161031344,
+                1.0
+              ],
+              "k": 1000,
+              "n": 1000,
+              "rate": 1.0
+            }
+          }
+        },
+        "ratio_1.400": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.9963179161031344,
+                1.0
+              ],
+              "k": 1000,
+              "n": 1000,
+              "rate": 1.0
+            }
+          }
+        }
+      },
+      "n15": {
+        "ratio_0.833": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9717009587509808,
+              0.9892980520705852
+            ],
+            "k": 982,
+            "n": 1000,
+            "rate": 0.982
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9717009587509808,
+              0.9892980520705852
+            ],
+            "k": 982,
+            "n": 1000,
+            "rate": 0.982
+          },
+          "labels": {
+            "fragmented_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.9717009587509808,
+                0.9892980520705852
+              ],
+              "k": 982,
+              "n": 1000,
+              "rate": 0.982
+            },
+            "not_determined_mismatch": {
+              "ci95_clopper_pearson": [
+                0.010701947929414757,
+                0.02829904124901922
+              ],
+              "k": 18,
+              "n": 1000,
+              "rate": 0.018
+            }
+          }
+        },
+        "ratio_1.000": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.00993351259271652,
+              0.027079496864851393
+            ],
+            "k": 17,
+            "n": 1000,
+            "rate": 0.017
+          },
+          "correct_direction": null,
+          "labels": {
+            "equivalent_within_10pct": {
+              "ci95_clopper_pearson": [
+                0.9447875406847008,
+                0.9704198314659638
+              ],
+              "k": 959,
+              "n": 1000,
+              "rate": 0.959
+            },
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.00993351259271652,
+                0.027079496864851393
+              ],
+              "k": 17,
+              "n": 1000,
+              "rate": 0.017
+            },
+            "not_determined_mismatch": {
+              "ci95_clopper_pearson": [
+                0.015436383233508433,
+                0.03550063853135915
+              ],
+              "k": 24,
+              "n": 1000,
+              "rate": 0.024
+            }
+          }
+        },
+        "ratio_1.100": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9944410757201734,
+              0.9999746825125087
+            ],
+            "k": 999,
+            "n": 1000,
+            "rate": 0.999
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9944410757201734,
+              0.9999746825125087
+            ],
+            "k": 999,
+            "n": 1000,
+            "rate": 0.999
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.9944410757201734,
+                0.9999746825125087
+              ],
+              "k": 999,
+              "n": 1000,
+              "rate": 0.999
+            },
+            "not_determined": {
+              "ci95_clopper_pearson": [
+                2.531748749129382e-05,
+                0.0055589242798266825
+              ],
+              "k": 1,
+              "n": 1000,
+              "rate": 0.001
+            }
+          }
+        },
+        "ratio_1.200": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.9963179161031344,
+                1.0
+              ],
+              "k": 1000,
+              "n": 1000,
+              "rate": 1.0
+            }
+          }
+        },
+        "ratio_1.400": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.9963179161031344,
+                1.0
+              ],
+              "k": 1000,
+              "n": 1000,
+              "rate": 1.0
+            }
+          }
+        }
+      },
+      "n16": {
+        "ratio_0.833": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9766218439896854,
+              0.9923254984349792
+            ],
+            "k": 986,
+            "n": 1000,
+            "rate": 0.986
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9766218439896854,
+              0.9923254984349792
+            ],
+            "k": 986,
+            "n": 1000,
+            "rate": 0.986
+          },
+          "labels": {
+            "fragmented_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.9766218439896854,
+                0.9923254984349792
+              ],
+              "k": 986,
+              "n": 1000,
+              "rate": 0.986
+            },
+            "not_determined_mismatch": {
+              "ci95_clopper_pearson": [
+                0.007674501565020753,
+                0.02337815601031451
+              ],
+              "k": 14,
+              "n": 1000,
+              "rate": 0.014
+            }
+          }
+        },
+        "ratio_1.000": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.01147703699310093,
+              0.029512401625097773
+            ],
+            "k": 19,
+            "n": 1000,
+            "rate": 0.019
+          },
+          "correct_direction": null,
+          "labels": {
+            "equivalent_within_10pct": {
+              "ci95_clopper_pearson": [
+                0.9447875406847008,
+                0.9704198314659638
+              ],
+              "k": 959,
+              "n": 1000,
+              "rate": 0.959
+            },
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.01147703699310093,
+                0.029512401625097773
+              ],
+              "k": 19,
+              "n": 1000,
+              "rate": 0.019
+            },
+            "not_determined_mismatch": {
+              "ci95_clopper_pearson": [
+                0.013837414172073903,
+                0.03311966451498777
+              ],
+              "k": 22,
+              "n": 1000,
+              "rate": 0.022
+            }
+          }
+        },
+        "ratio_1.100": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.9963179161031344,
+                1.0
+              ],
+              "k": 1000,
+              "n": 1000,
+              "rate": 1.0
+            }
+          }
+        },
+        "ratio_1.200": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.9963179161031344,
+                1.0
+              ],
+              "k": 1000,
+              "n": 1000,
+              "rate": 1.0
+            }
+          }
+        },
+        "ratio_1.400": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.9963179161031344,
+                1.0
+              ],
+              "k": 1000,
+              "n": 1000,
+              "rate": 1.0
+            }
+          }
+        }
+      },
+      "n17": {
+        "ratio_0.833": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9791323204089635,
+              0.9937844744404047
+            ],
+            "k": 988,
+            "n": 1000,
+            "rate": 0.988
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9791323204089635,
+              0.9937844744404047
+            ],
+            "k": 988,
+            "n": 1000,
+            "rate": 0.988
+          },
+          "labels": {
+            "fragmented_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.9791323204089635,
+                0.9937844744404047
+              ],
+              "k": 988,
+              "n": 1000,
+              "rate": 0.988
+            },
+            "not_determined_mismatch": {
+              "ci95_clopper_pearson": [
+                0.006215525559595203,
+                0.02086767959103636
+              ],
+              "k": 12,
+              "n": 1000,
+              "rate": 0.012
+            }
+          }
+        },
+        "ratio_1.000": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.013837414172073903,
+              0.03311966451498777
+            ],
+            "k": 22,
+            "n": 1000,
+            "rate": 0.022
+          },
+          "correct_direction": null,
+          "labels": {
+            "equivalent_within_10pct": {
+              "ci95_clopper_pearson": [
+                0.9391164472862574,
+                0.966128501452322
+              ],
+              "k": 954,
+              "n": 1000,
+              "rate": 0.954
+            },
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.013837414172073903,
+                0.03311966451498777
+              ],
+              "k": 22,
+              "n": 1000,
+              "rate": 0.022
+            },
+            "not_determined_mismatch": {
+              "ci95_clopper_pearson": [
+                0.015436383233508433,
+                0.03550063853135915
+              ],
+              "k": 24,
+              "n": 1000,
+              "rate": 0.024
+            }
+          }
+        },
+        "ratio_1.100": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9944410757201734,
+              0.9999746825125087
+            ],
+            "k": 999,
+            "n": 1000,
+            "rate": 0.999
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9944410757201734,
+              0.9999746825125087
+            ],
+            "k": 999,
+            "n": 1000,
+            "rate": 0.999
+          },
+          "labels": {
+            "equivalent_within_10pct": {
+              "ci95_clopper_pearson": [
+                2.531748749129382e-05,
+                0.0055589242798266825
+              ],
+              "k": 1,
+              "n": 1000,
+              "rate": 0.001
+            },
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.9944410757201734,
+                0.9999746825125087
+              ],
+              "k": 999,
+              "n": 1000,
+              "rate": 0.999
+            }
+          }
+        },
+        "ratio_1.200": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.9963179161031344,
+                1.0
+              ],
+              "k": 1000,
+              "n": 1000,
+              "rate": 1.0
+            }
+          }
+        },
+        "ratio_1.400": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.9963179161031344,
+                1.0
+              ],
+              "k": 1000,
+              "n": 1000,
+              "rate": 1.0
+            }
+          }
+        }
+      },
+      "n18": {
+        "ratio_0.833": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9883705294401879,
+              0.9983745804824373
+            ],
+            "k": 995,
+            "n": 1000,
+            "rate": 0.995
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9883705294401879,
+              0.9983745804824373
+            ],
+            "k": 995,
+            "n": 1000,
+            "rate": 0.995
+          },
+          "labels": {
+            "fragmented_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.9883705294401879,
+                0.9983745804824373
+              ],
+              "k": 995,
+              "n": 1000,
+              "rate": 0.995
+            },
+            "not_determined_mismatch": {
+              "ci95_clopper_pearson": [
+                0.0016254195175627322,
+                0.011629470559812172
+              ],
+              "k": 5,
+              "n": 1000,
+              "rate": 0.005
+            }
+          }
+        },
+        "ratio_1.000": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.007674501565020753,
+              0.02337815601031451
+            ],
+            "k": 14,
+            "n": 1000,
+            "rate": 0.014
+          },
+          "correct_direction": null,
+          "labels": {
+            "equivalent_within_10pct": {
+              "ci95_clopper_pearson": [
+                0.9447875406847008,
+                0.9704198314659638
+              ],
+              "k": 959,
+              "n": 1000,
+              "rate": 0.959
+            },
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.007674501565020753,
+                0.02337815601031451
+              ],
+              "k": 14,
+              "n": 1000,
+              "rate": 0.014
+            },
+            "not_determined_mismatch": {
+              "ci95_clopper_pearson": [
+                0.0178669059252497,
+                0.03904174680597011
+              ],
+              "k": 27,
+              "n": 1000,
+              "rate": 0.027
+            }
+          }
+        },
+        "ratio_1.100": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.9963179161031344,
+                1.0
+              ],
+              "k": 1000,
+              "n": 1000,
+              "rate": 1.0
+            }
+          }
+        },
+        "ratio_1.200": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.9963179161031344,
+                1.0
+              ],
+              "k": 1000,
+              "n": 1000,
+              "rate": 1.0
+            }
+          }
+        },
+        "ratio_1.400": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.9963179161031344,
+                1.0
+              ],
+              "k": 1000,
+              "n": 1000,
+              "rate": 1.0
+            }
+          }
+        }
+      },
+      "n19": {
+        "ratio_0.833": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9869865767290256,
+              0.9977950175148487
+            ],
+            "k": 994,
+            "n": 1000,
+            "rate": 0.994
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9869865767290256,
+              0.9977950175148487
+            ],
+            "k": 994,
+            "n": 1000,
+            "rate": 0.994
+          },
+          "labels": {
+            "fragmented_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.9869865767290256,
+                0.9977950175148487
+              ],
+              "k": 994,
+              "n": 1000,
+              "rate": 0.994
+            },
+            "not_determined_mismatch": {
+              "ci95_clopper_pearson": [
+                0.002204982485151386,
+                0.013013423270974489
+              ],
+              "k": 6,
+              "n": 1000,
+              "rate": 0.006
+            }
+          }
+        },
+        "ratio_1.000": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.0178669059252497,
+              0.03904174680597011
+            ],
+            "k": 27,
+            "n": 1000,
+            "rate": 0.027
+          },
+          "correct_direction": null,
+          "labels": {
+            "equivalent_within_10pct": {
+              "ci95_clopper_pearson": [
+                0.9379873693066949,
+                0.9652649377332041
+              ],
+              "k": 953,
+              "n": 1000,
+              "rate": 0.953
+            },
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.0178669059252497,
+                0.03904174680597011
+              ],
+              "k": 27,
+              "n": 1000,
+              "rate": 0.027
+            },
+            "not_determined_mismatch": {
+              "ci95_clopper_pearson": [
+                0.012258267972406311,
+                0.03072003268260909
+              ],
+              "k": 20,
+              "n": 1000,
+              "rate": 0.02
+            }
+          }
+        },
+        "ratio_1.100": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.9963179161031344,
+                1.0
+              ],
+              "k": 1000,
+              "n": 1000,
+              "rate": 1.0
+            }
+          }
+        },
+        "ratio_1.200": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.9963179161031344,
+                1.0
+              ],
+              "k": 1000,
+              "n": 1000,
+              "rate": 1.0
+            }
+          }
+        },
+        "ratio_1.400": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.9963179161031344,
+                1.0
+              ],
+              "k": 1000,
+              "n": 1000,
+              "rate": 1.0
+            }
+          }
+        }
+      },
+      "n20": {
+        "ratio_0.833": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9912579767615217,
+              0.9993809000683505
+            ],
+            "k": 997,
+            "n": 1000,
+            "rate": 0.997
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9912579767615217,
+              0.9993809000683505
+            ],
+            "k": 997,
+            "n": 1000,
+            "rate": 0.997
+          },
+          "labels": {
+            "fragmented_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.9912579767615217,
+                0.9993809000683505
+              ],
+              "k": 997,
+              "n": 1000,
+              "rate": 0.997
+            },
+            "not_determined_mismatch": {
+              "ci95_clopper_pearson": [
+                0.0006190999316496031,
+                0.008742023238478336
+              ],
+              "k": 3,
+              "n": 1000,
+              "rate": 0.003
+            }
+          }
+        },
+        "ratio_1.000": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.021988849605642458,
+              0.04487590283500925
+            ],
+            "k": 32,
+            "n": 1000,
+            "rate": 0.032
+          },
+          "correct_direction": null,
+          "labels": {
+            "equivalent_within_10pct": {
+              "ci95_clopper_pearson": [
+                0.9301259944229328,
+                0.9591766488743694
+              ],
+              "k": 946,
+              "n": 1000,
+              "rate": 0.946
+            },
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.021988849605642458,
+                0.04487590283500925
+              ],
+              "k": 32,
+              "n": 1000,
+              "rate": 0.032
+            },
+            "not_determined_mismatch": {
+              "ci95_clopper_pearson": [
+                0.013837414172073903,
+                0.03311966451498777
+              ],
+              "k": 22,
+              "n": 1000,
+              "rate": 0.022
+            }
+          }
+        },
+        "ratio_1.100": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.9963179161031344,
+                1.0
+              ],
+              "k": 1000,
+              "n": 1000,
+              "rate": 1.0
+            }
+          }
+        },
+        "ratio_1.200": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.9963179161031344,
+                1.0
+              ],
+              "k": 1000,
+              "n": 1000,
+              "rate": 1.0
+            }
+          }
+        },
+        "ratio_1.400": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.9963179161031344,
+                1.0
+              ],
+              "k": 1000,
+              "n": 1000,
+              "rate": 1.0
+            }
+          }
+        }
+      }
+    },
+    "exp4_noise|failures_stress": {
+      "n14": {
+        "ratio_0.833": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.8273995464191748,
+              0.8725113995516869
+            ],
+            "k": 851,
+            "n": 1000,
+            "rate": 0.851
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.8273995464191748,
+              0.8725113995516869
+            ],
+            "k": 851,
+            "n": 1000,
+            "rate": 0.851
+          },
+          "labels": {
+            "fragmented_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.09219790720419102,
+                0.13212606175869218
+              ],
+              "k": 111,
+              "n": 1000,
+              "rate": 0.111
+            },
+            "fragmented_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.7116323400836535,
+                0.766946893382749
+              ],
+              "k": 740,
+              "n": 1000,
+              "rate": 0.74
+            },
+            "not_determined_mismatch": {
+              "ci95_clopper_pearson": [
+                2.531748749129382e-05,
+                0.0055589242798266825
+              ],
+              "k": 1,
+              "n": 1000,
+              "rate": 0.001
+            },
+            "not_determined_with_failures": {
+              "ci95_clopper_pearson": [
+                0.12655273282842233,
+                0.17154243829517662
+              ],
+              "k": 148,
+              "n": 1000,
+              "rate": 0.148
+            }
+          }
+        },
+        "ratio_1.000": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.010701947929414757,
+              0.02829904124901922
+            ],
+            "k": 18,
+            "n": 1000,
+            "rate": 0.018
+          },
+          "correct_direction": null,
+          "labels": {
+            "equivalent_within_10pct": {
+              "ci95_clopper_pearson": [
+                0.08943903298240025,
+                0.12890376087999794
+              ],
+              "k": 108,
+              "n": 1000,
+              "rate": 0.108
+            },
+            "fragmented_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.00024230111687723,
+                0.007205838911457485
+              ],
+              "k": 2,
+              "n": 1000,
+              "rate": 0.002
+            },
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.00024230111687723,
+                0.007205838911457485
+              ],
+              "k": 2,
+              "n": 1000,
+              "rate": 0.002
+            },
+            "long_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.007674501565020753,
+                0.02337815601031451
+              ],
+              "k": 14,
+              "n": 1000,
+              "rate": 0.014
+            },
+            "not_determined_mismatch": {
+              "ci95_clopper_pearson": [
+                0.00024230111687723,
+                0.007205838911457485
+              ],
+              "k": 2,
+              "n": 1000,
+              "rate": 0.002
+            },
+            "not_determined_with_failures": {
+              "ci95_clopper_pearson": [
+                0.8496940714251291,
+                0.8920877586688023
+              ],
+              "k": 872,
+              "n": 1000,
+              "rate": 0.872
+            }
+          }
+        },
+        "ratio_1.100": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.8496940714251291,
+              0.8920877586688023
+            ],
+            "k": 872,
+            "n": 1000,
+            "rate": 0.872
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.8496940714251291,
+              0.8920877586688023
+            ],
+            "k": 872,
+            "n": 1000,
+            "rate": 0.872
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.09680595526975849,
+                0.13748675054956377
+              ],
+              "k": 116,
+              "n": 1000,
+              "rate": 0.116
+            },
+            "long_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.7281496540139829,
+                0.7823341107384538
+              ],
+              "k": 756,
+              "n": 1000,
+              "rate": 0.756
+            },
+            "not_determined_with_failures": {
+              "ci95_clopper_pearson": [
+                0.10791224133119764,
+                0.15030592857487085
+              ],
+              "k": 128,
+              "n": 1000,
+              "rate": 0.128
+            }
+          }
+        },
+        "ratio_1.200": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9704875983749022,
+              0.988522963006899
+            ],
+            "k": 981,
+            "n": 1000,
+            "rate": 0.981
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9704875983749022,
+              0.988522963006899
+            ],
+            "k": 981,
+            "n": 1000,
+            "rate": 0.981
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.11907849738135573,
+                0.16306571520095464
+              ],
+              "k": 140,
+              "n": 1000,
+              "rate": 0.14
+            },
+            "long_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.8168376651825233,
+                0.8631343076614679
+              ],
+              "k": 841,
+              "n": 1000,
+              "rate": 0.841
+            },
+            "not_determined_with_failures": {
+              "ci95_clopper_pearson": [
+                0.01147703699310093,
+                0.029512401625097773
+              ],
+              "k": 19,
+              "n": 1000,
+              "rate": 0.019
+            }
+          }
+        },
+        "ratio_1.400": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9729205031351487,
+              0.9900664874072835
+            ],
+            "k": 983,
+            "n": 1000,
+            "rate": 0.983
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9729205031351487,
+              0.9900664874072835
+            ],
+            "k": 983,
+            "n": 1000,
+            "rate": 0.983
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.09219790720419102,
+                0.13212606175869218
+              ],
+              "k": 111,
+              "n": 1000,
+              "rate": 0.111
+            },
+            "long_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.8496940714251291,
+                0.8920877586688023
+              ],
+              "k": 872,
+              "n": 1000,
+              "rate": 0.872
+            },
+            "not_determined_with_failures": {
+              "ci95_clopper_pearson": [
+                0.00993351259271652,
+                0.027079496864851393
+              ],
+              "k": 17,
+              "n": 1000,
+              "rate": 0.017
+            }
+          }
+        }
+      },
+      "n15": {
+        "ratio_0.833": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9201119581266455,
+              0.9512530724434194
+            ],
+            "k": 937,
+            "n": 1000,
+            "rate": 0.937
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9201119581266455,
+              0.9512530724434194
+            ],
+            "k": 937,
+            "n": 1000,
+            "rate": 0.937
+          },
+          "labels": {
+            "fragmented_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.08027750545100504,
+                0.11812845443123604
+              ],
+              "k": 98,
+              "n": 1000,
+              "rate": 0.098
+            },
+            "fragmented_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.8147291413174371,
+                0.8612550075726406
+              ],
+              "k": 839,
+              "n": 1000,
+              "rate": 0.839
+            },
+            "not_determined_mismatch": {
+              "ci95_clopper_pearson": [
+                0.0006190999316496031,
+                0.008742023238478336
+              ],
+              "k": 3,
+              "n": 1000,
+              "rate": 0.003
+            },
+            "not_determined_with_failures": {
+              "ci95_clopper_pearson": [
+                0.04609503542248433,
+                0.07656049040393481
+              ],
+              "k": 60,
+              "n": 1000,
+              "rate": 0.06
+            }
+          }
+        },
+        "ratio_1.000": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.0170527863456294,
+              0.03786512247892143
+            ],
+            "k": 26,
+            "n": 1000,
+            "rate": 0.026
+          },
+          "correct_direction": null,
+          "labels": {
+            "equivalent_within_10pct": {
+              "ci95_clopper_pearson": [
+                0.07936447182936385,
+                0.11704784398028706
+              ],
+              "k": 97,
+              "n": 1000,
+              "rate": 0.097
+            },
+            "fragmented_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.0006190999316496031,
+                0.008742023238478336
+              ],
+              "k": 3,
+              "n": 1000,
+              "rate": 0.003
+            },
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.00024230111687723,
+                0.007205838911457485
+              ],
+              "k": 2,
+              "n": 1000,
+              "rate": 0.002
+            },
+            "long_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.013045192290387642,
+                0.031922335180415484
+              ],
+              "k": 21,
+              "n": 1000,
+              "rate": 0.021
+            },
+            "not_determined_mismatch": {
+              "ci95_clopper_pearson": [
+                0.0006190999316496031,
+                0.008742023238478336
+              ],
+              "k": 3,
+              "n": 1000,
+              "rate": 0.003
+            },
+            "not_determined_with_failures": {
+              "ci95_clopper_pearson": [
+                0.8518262835289732,
+                0.8939431677375203
+              ],
+              "k": 874,
+              "n": 1000,
+              "rate": 0.874
+            }
+          }
+        },
+        "ratio_1.100": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9447875406847008,
+              0.9704198314659638
+            ],
+            "k": 959,
+            "n": 1000,
+            "rate": 0.959
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9447875406847008,
+              0.9704198314659638
+            ],
+            "k": 959,
+            "n": 1000,
+            "rate": 0.959
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.0675527419705832,
+                0.10294299899173504
+              ],
+              "k": 84,
+              "n": 1000,
+              "rate": 0.084
+            },
+            "long_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.8528930172212288,
+                0.8948702384454075
+              ],
+              "k": 875,
+              "n": 1000,
+              "rate": 0.875
+            },
+            "not_determined_with_failures": {
+              "ci95_clopper_pearson": [
+                0.029580168534036166,
+                0.055212459315299334
+              ],
+              "k": 41,
+              "n": 1000,
+              "rate": 0.041
+            }
+          }
+        },
+        "ratio_1.200": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9883705294401879,
+              0.9983745804824373
+            ],
+            "k": 995,
+            "n": 1000,
+            "rate": 0.995
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9883705294401879,
+              0.9983745804824373
+            ],
+            "k": 995,
+            "n": 1000,
+            "rate": 0.995
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.08119112894696873,
+                0.11920848268620649
+              ],
+              "k": 99,
+              "n": 1000,
+              "rate": 0.099
+            },
+            "long_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.8753998434301016,
+                0.9142321773743625
+              ],
+              "k": 896,
+              "n": 1000,
+              "rate": 0.896
+            },
+            "not_determined_with_failures": {
+              "ci95_clopper_pearson": [
+                0.0016254195175627322,
+                0.011629470559812172
+              ],
+              "k": 5,
+              "n": 1000,
+              "rate": 0.005
+            }
+          }
+        },
+        "ratio_1.400": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9842979508239253,
+              0.9965400238346707
+            ],
+            "k": 992,
+            "n": 1000,
+            "rate": 0.992
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9842979508239253,
+              0.9965400238346707
+            ],
+            "k": 992,
+            "n": 1000,
+            "rate": 0.992
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.07662899292737785,
+                0.1138024387189745
+              ],
+              "k": 94,
+              "n": 1000,
+              "rate": 0.094
+            },
+            "long_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.877554848934442,
+                0.9160645399595131
+              ],
+              "k": 898,
+              "n": 1000,
+              "rate": 0.898
+            },
+            "not_determined_with_failures": {
+              "ci95_clopper_pearson": [
+                0.003459976165329281,
+                0.015702049176074706
+              ],
+              "k": 8,
+              "n": 1000,
+              "rate": 0.008
+            }
+          }
+        }
+      },
+      "n16": {
+        "ratio_0.833": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9101842508246492,
+              0.9432413124454382
+            ],
+            "k": 928,
+            "n": 1000,
+            "rate": 0.928
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9101842508246492,
+              0.9432413124454382
+            ],
+            "k": 928,
+            "n": 1000,
+            "rate": 0.928
+          },
+          "labels": {
+            "fragmented_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.05854944426065262,
+                0.09201173601424911
+              ],
+              "k": 74,
+              "n": 1000,
+              "rate": 0.074
+            },
+            "fragmented_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.8305746245461458,
+                0.8753179617106233
+              ],
+              "k": 854,
+              "n": 1000,
+              "rate": 0.854
+            },
+            "not_determined_mismatch": {
+              "ci95_clopper_pearson": [
+                0.0016254195175627322,
+                0.011629470559812172
+              ],
+              "k": 5,
+              "n": 1000,
+              "rate": 0.005
+            },
+            "not_determined_with_failures": {
+              "ci95_clopper_pearson": [
+                0.052297836400045206,
+                0.08431003710244139
+              ],
+              "k": 67,
+              "n": 1000,
+              "rate": 0.067
+            }
+          }
+        },
+        "ratio_1.000": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.0170527863456294,
+              0.03786512247892143
+            ],
+            "k": 26,
+            "n": 1000,
+            "rate": 0.026
+          },
+          "correct_direction": null,
+          "labels": {
+            "equivalent_within_10pct": {
+              "ci95_clopper_pearson": [
+                0.06484353970849493,
+                0.09967169896848732
+              ],
+              "k": 81,
+              "n": 1000,
+              "rate": 0.081
+            },
+            "fragmented_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.0006190999316496031,
+                0.008742023238478336
+              ],
+              "k": 3,
+              "n": 1000,
+              "rate": 0.003
+            },
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.0010909079877259868,
+                0.010209664683929864
+              ],
+              "k": 4,
+              "n": 1000,
+              "rate": 0.004
+            },
+            "long_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.01147703699310093,
+                0.029512401625097773
+              ],
+              "k": 19,
+              "n": 1000,
+              "rate": 0.019
+            },
+            "not_determined_with_failures": {
+              "ci95_clopper_pearson": [
+                0.872171355882932,
+                0.9114795633574837
+              ],
+              "k": 893,
+              "n": 1000,
+              "rate": 0.893
+            }
+          }
+        },
+        "ratio_1.100": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9516576183857783,
+              0.9755024721052412
+            ],
+            "k": 965,
+            "n": 1000,
+            "rate": 0.965
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9516576183857783,
+              0.9755024721052412
+            ],
+            "k": 965,
+            "n": 1000,
+            "rate": 0.965
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.06664893180887893,
+                0.10185329675537563
+              ],
+              "k": 83,
+              "n": 1000,
+              "rate": 0.083
+            },
+            "long_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.8603722794655597,
+                0.9013474836051032
+              ],
+              "k": 882,
+              "n": 1000,
+              "rate": 0.882
+            },
+            "not_determined_with_failures": {
+              "ci95_clopper_pearson": [
+                0.02449752789475873,
+                0.04834238161422172
+              ],
+              "k": 35,
+              "n": 1000,
+              "rate": 0.035
+            }
+          }
+        },
+        "ratio_1.200": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9869865767290256,
+              0.9977950175148487
+            ],
+            "k": 994,
+            "n": 1000,
+            "rate": 0.994
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9869865767290256,
+              0.9977950175148487
+            ],
+            "k": 994,
+            "n": 1000,
+            "rate": 0.994
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.05675868755456176,
+                0.08981574917535079
+              ],
+              "k": 72,
+              "n": 1000,
+              "rate": 0.072
+            },
+            "long_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.903606366597417,
+                0.9378587868672859
+              ],
+              "k": 922,
+              "n": 1000,
+              "rate": 0.922
+            },
+            "not_determined_with_failures": {
+              "ci95_clopper_pearson": [
+                0.002204982485151386,
+                0.013013423270974489
+              ],
+              "k": 6,
+              "n": 1000,
+              "rate": 0.006
+            }
+          }
+        },
+        "ratio_1.400": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9912579767615217,
+              0.9993809000683505
+            ],
+            "k": 997,
+            "n": 1000,
+            "rate": 0.997
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9912579767615217,
+              0.9993809000683505
+            ],
+            "k": 997,
+            "n": 1000,
+            "rate": 0.997
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.06936253057241365,
+                0.10512026843432659
+              ],
+              "k": 86,
+              "n": 1000,
+              "rate": 0.086
+            },
+            "long_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.8916189999399975,
+                0.92791753546024
+              ],
+              "k": 911,
+              "n": 1000,
+              "rate": 0.911
+            },
+            "not_determined_with_failures": {
+              "ci95_clopper_pearson": [
+                0.0006190999316496031,
+                0.008742023238478336
+              ],
+              "k": 3,
+              "n": 1000,
+              "rate": 0.003
+            }
+          }
+        }
+      },
+      "n17": {
+        "ratio_0.833": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9668803354850122,
+              0.9861625858279262
+            ],
+            "k": 978,
+            "n": 1000,
+            "rate": 0.978
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9668803354850122,
+              0.9861625858279262
+            ],
+            "k": 978,
+            "n": 1000,
+            "rate": 0.978
+          },
+          "labels": {
+            "fragmented_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.04609503542248433,
+                0.07656049040393481
+              ],
+              "k": 60,
+              "n": 1000,
+              "rate": 0.06
+            },
+            "fragmented_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.8992371325846886,
+                0.9342541397281681
+              ],
+              "k": 918,
+              "n": 1000,
+              "rate": 0.918
+            },
+            "not_determined_mismatch": {
+              "ci95_clopper_pearson": [
+                0.00024230111687723,
+                0.007205838911457485
+              ],
+              "k": 2,
+              "n": 1000,
+              "rate": 0.002
+            },
+            "not_determined_with_failures": {
+              "ci95_clopper_pearson": [
+                0.012258267972406311,
+                0.03072003268260909
+              ],
+              "k": 20,
+              "n": 1000,
+              "rate": 0.02
+            }
+          }
+        },
+        "ratio_1.000": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.026182708843737357,
+              0.0506411230599248
+            ],
+            "k": 37,
+            "n": 1000,
+            "rate": 0.037
+          },
+          "correct_direction": null,
+          "labels": {
+            "equivalent_within_10pct": {
+              "ci95_clopper_pearson": [
+                0.05318809976040201,
+                0.08541305019143103
+              ],
+              "k": 68,
+              "n": 1000,
+              "rate": 0.068
+            },
+            "fragmented_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.006215525559595203,
+                0.02086767959103636
+              ],
+              "k": 12,
+              "n": 1000,
+              "rate": 0.012
+            },
+            "long_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.01624253569688222,
+                0.036684823051923054
+              ],
+              "k": 25,
+              "n": 1000,
+              "rate": 0.025
+            },
+            "not_determined_mismatch": {
+              "ci95_clopper_pearson": [
+                2.531748749129382e-05,
+                0.0055589242798266825
+              ],
+              "k": 1,
+              "n": 1000,
+              "rate": 0.001
+            },
+            "not_determined_with_failures": {
+              "ci95_clopper_pearson": [
+                0.8732469912184375,
+                0.9123976349307878
+              ],
+              "k": 894,
+              "n": 1000,
+              "rate": 0.894
+            }
+          }
+        },
+        "ratio_1.100": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9692799673173909,
+              0.9877417320275936
+            ],
+            "k": 980,
+            "n": 1000,
+            "rate": 0.98
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9692799673173909,
+              0.9877417320275936
+            ],
+            "k": 980,
+            "n": 1000,
+            "rate": 0.98
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.04609503542248433,
+                0.07656049040393481
+              ],
+              "k": 60,
+              "n": 1000,
+              "rate": 0.06
+            },
+            "long_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.9014202209520978,
+                0.9360580171533266
+              ],
+              "k": 920,
+              "n": 1000,
+              "rate": 0.92
+            },
+            "not_determined_with_failures": {
+              "ci95_clopper_pearson": [
+                0.012258267972406311,
+                0.03072003268260909
+              ],
+              "k": 20,
+              "n": 1000,
+              "rate": 0.02
+            }
+          }
+        },
+        "ratio_1.200": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9944410757201734,
+              0.9999746825125087
+            ],
+            "k": 999,
+            "n": 1000,
+            "rate": 0.999
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9944410757201734,
+              0.9999746825125087
+            ],
+            "k": 999,
+            "n": 1000,
+            "rate": 0.999
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.054079335793256245,
+                0.08651510934571155
+              ],
+              "k": 69,
+              "n": 1000,
+              "rate": 0.069
+            },
+            "long_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.9123837665107153,
+                0.94502847508083
+              ],
+              "k": 930,
+              "n": 1000,
+              "rate": 0.93
+            },
+            "not_determined_with_failures": {
+              "ci95_clopper_pearson": [
+                2.531748749129382e-05,
+                0.0055589242798266825
+              ],
+              "k": 1,
+              "n": 1000,
+              "rate": 0.001
+            }
+          }
+        },
+        "ratio_1.400": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9944410757201734,
+              0.9999746825125087
+            ],
+            "k": 999,
+            "n": 1000,
+            "rate": 0.999
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9944410757201734,
+              0.9999746825125087
+            ],
+            "k": 999,
+            "n": 1000,
+            "rate": 0.999
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.04433286025282074,
+                0.0743364953823516
+              ],
+              "k": 58,
+              "n": 1000,
+              "rate": 0.058
+            },
+            "long_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.9245509269157592,
+                0.9547866455972034
+              ],
+              "k": 941,
+              "n": 1000,
+              "rate": 0.941
+            },
+            "not_determined_with_failures": {
+              "ci95_clopper_pearson": [
+                2.531748749129382e-05,
+                0.0055589242798266825
+              ],
+              "k": 1,
+              "n": 1000,
+              "rate": 0.001
+            }
+          }
+        }
+      },
+      "n18": {
+        "ratio_0.833": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9586152808835982,
+              0.9804940626756153
+            ],
+            "k": 971,
+            "n": 1000,
+            "rate": 0.971
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9586152808835982,
+              0.9804940626756153
+            ],
+            "k": 971,
+            "n": 1000,
+            "rate": 0.971
+          },
+          "labels": {
+            "fragmented_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.04433286025282074,
+                0.0743364953823516
+              ],
+              "k": 58,
+              "n": 1000,
+              "rate": 0.058
+            },
+            "fragmented_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.8937921420429789,
+                0.9297315139286213
+              ],
+              "k": 913,
+              "n": 1000,
+              "rate": 0.913
+            },
+            "not_determined_with_failures": {
+              "ci95_clopper_pearson": [
+                0.019505937324384603,
+                0.0413847191164019
+              ],
+              "k": 29,
+              "n": 1000,
+              "rate": 0.029
+            }
+          }
+        },
+        "ratio_1.000": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.021158171970208584,
+              0.04371508500623894
+            ],
+            "k": 31,
+            "n": 1000,
+            "rate": 0.031
+          },
+          "correct_direction": null,
+          "labels": {
+            "equivalent_within_10pct": {
+              "ci95_clopper_pearson": [
+                0.054971524919169956,
+                0.08761623348928466
+              ],
+              "k": 70,
+              "n": 1000,
+              "rate": 0.07
+            },
+            "fragmented_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.0016254195175627322,
+                0.011629470559812172
+              ],
+              "k": 5,
+              "n": 1000,
+              "rate": 0.005
+            },
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.00024230111687723,
+                0.007205838911457485
+              ],
+              "k": 2,
+              "n": 1000,
+              "rate": 0.002
+            },
+            "long_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.015436383233508433,
+                0.03550063853135915
+              ],
+              "k": 24,
+              "n": 1000,
+              "rate": 0.024
+            },
+            "not_determined_mismatch": {
+              "ci95_clopper_pearson": [
+                2.531748749129382e-05,
+                0.0055589242798266825
+              ],
+              "k": 1,
+              "n": 1000,
+              "rate": 0.001
+            },
+            "not_determined_with_failures": {
+              "ci95_clopper_pearson": [
+                0.877554848934442,
+                0.9160645399595131
+              ],
+              "k": 898,
+              "n": 1000,
+              "rate": 0.898
+            }
+          }
+        },
+        "ratio_1.100": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9680776648195846,
+              0.9869548077096124
+            ],
+            "k": 979,
+            "n": 1000,
+            "rate": 0.979
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9680776648195846,
+              0.9869548077096124
+            ],
+            "k": 979,
+            "n": 1000,
+            "rate": 0.979
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.048746927556580555,
+                0.07988804187335447
+              ],
+              "k": 63,
+              "n": 1000,
+              "rate": 0.063
+            },
+            "long_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.897057001008265,
+                0.9324472580294167
+              ],
+              "k": 916,
+              "n": 1000,
+              "rate": 0.916
+            },
+            "not_determined_with_failures": {
+              "ci95_clopper_pearson": [
+                0.013045192290387642,
+                0.031922335180415484
+              ],
+              "k": 21,
+              "n": 1000,
+              "rate": 0.021
+            }
+          }
+        },
+        "ratio_1.200": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.04697787554108018,
+                0.07767077404912354
+              ],
+              "k": 61,
+              "n": 1000,
+              "rate": 0.061
+            },
+            "long_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.9223292259508764,
+                0.9530221244589199
+              ],
+              "k": 939,
+              "n": 1000,
+              "rate": 0.939
+            }
+          }
+        },
+        "ratio_1.400": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.05854944426065262,
+                0.09201173601424911
+              ],
+              "k": 74,
+              "n": 1000,
+              "rate": 0.074
+            },
+            "long_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.9079882639857508,
+                0.9414505557393473
+              ],
+              "k": 926,
+              "n": 1000,
+              "rate": 0.926
+            }
+          }
+        }
+      },
+      "n19": {
+        "ratio_0.833": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9704875983749022,
+              0.988522963006899
+            ],
+            "k": 981,
+            "n": 1000,
+            "rate": 0.981
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9704875983749022,
+              0.988522963006899
+            ],
+            "k": 981,
+            "n": 1000,
+            "rate": 0.981
+          },
+          "labels": {
+            "fragmented_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.03473506226679596,
+                0.06201263069330515
+              ],
+              "k": 47,
+              "n": 1000,
+              "rate": 0.047
+            },
+            "fragmented_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.9167939495385973,
+                0.9485914339810815
+              ],
+              "k": 934,
+              "n": 1000,
+              "rate": 0.934
+            },
+            "not_determined_with_failures": {
+              "ci95_clopper_pearson": [
+                0.01147703699310093,
+                0.029512401625097773
+              ],
+              "k": 19,
+              "n": 1000,
+              "rate": 0.019
+            }
+          }
+        },
+        "ratio_1.000": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.014634582325176726,
+              0.034312337612854404
+            ],
+            "k": 23,
+            "n": 1000,
+            "rate": 0.023
+          },
+          "correct_direction": null,
+          "labels": {
+            "equivalent_within_10pct": {
+              "ci95_clopper_pearson": [
+                0.03129117045609259,
+                0.05748625796197232
+              ],
+              "k": 43,
+              "n": 1000,
+              "rate": 0.043
+            },
+            "fragmented_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.002204982485151386,
+                0.013013423270974489
+              ],
+              "k": 6,
+              "n": 1000,
+              "rate": 0.006
+            },
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                2.531748749129382e-05,
+                0.0055589242798266825
+              ],
+              "k": 1,
+              "n": 1000,
+              "rate": 0.001
+            },
+            "long_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.009172319269222073,
+                0.025853249081373486
+              ],
+              "k": 16,
+              "n": 1000,
+              "rate": 0.016
+            },
+            "not_determined_with_failures": {
+              "ci95_clopper_pearson": [
+                0.9167939495385973,
+                0.9485914339810815
+              ],
+              "k": 934,
+              "n": 1000,
+              "rate": 0.934
+            }
+          }
+        },
+        "ratio_1.100": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9609582531940299,
+              0.9821330940747504
+            ],
+            "k": 973,
+            "n": 1000,
+            "rate": 0.973
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9609582531940299,
+              0.9821330940747504
+            ],
+            "k": 973,
+            "n": 1000,
+            "rate": 0.973
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.03646705917204779,
+                0.0642660531401697
+              ],
+              "k": 49,
+              "n": 1000,
+              "rate": 0.049
+            },
+            "long_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.9057956763550978,
+                0.9396563388200982
+              ],
+              "k": 924,
+              "n": 1000,
+              "rate": 0.924
+            },
+            "not_determined_with_failures": {
+              "ci95_clopper_pearson": [
+                0.0178669059252497,
+                0.03904174680597011
+              ],
+              "k": 27,
+              "n": 1000,
+              "rate": 0.027
+            }
+          }
+        },
+        "ratio_1.200": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9944410757201734,
+              0.9999746825125087
+            ],
+            "k": 999,
+            "n": 1000,
+            "rate": 0.999
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9944410757201734,
+              0.9999746825125087
+            ],
+            "k": 999,
+            "n": 1000,
+            "rate": 0.999
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.03820523677468618,
+                0.06651346159493482
+              ],
+              "k": 51,
+              "n": 1000,
+              "rate": 0.051
+            },
+            "long_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.9323649859494927,
+                0.9609234650560194
+              ],
+              "k": 948,
+              "n": 1000,
+              "rate": 0.948
+            },
+            "not_determined_with_failures": {
+              "ci95_clopper_pearson": [
+                2.531748749129382e-05,
+                0.0055589242798266825
+              ],
+              "k": 1,
+              "n": 1000,
+              "rate": 0.001
+            }
+          }
+        },
+        "ratio_1.400": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.0390765349439805,
+                0.06763501405050726
+              ],
+              "k": 52,
+              "n": 1000,
+              "rate": 0.052
+            },
+            "long_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.9323649859494927,
+                0.9609234650560194
+              ],
+              "k": 948,
+              "n": 1000,
+              "rate": 0.948
+            }
+          }
+        }
+      },
+      "n20": {
+        "ratio_0.833": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9791323204089635,
+              0.9937844744404047
+            ],
+            "k": 988,
+            "n": 1000,
+            "rate": 0.988
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9791323204089635,
+              0.9937844744404047
+            ],
+            "k": 988,
+            "n": 1000,
+            "rate": 0.988
+          },
+          "labels": {
+            "fragmented_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.027028815982983956,
+                0.05178710362196409
+              ],
+              "k": 38,
+              "n": 1000,
+              "rate": 0.038
+            },
+            "fragmented_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.9346095120845064,
+                0.9626646023953382
+              ],
+              "k": 950,
+              "n": 1000,
+              "rate": 0.95
+            },
+            "not_determined_with_failures": {
+              "ci95_clopper_pearson": [
+                0.006215525559595203,
+                0.02086767959103636
+              ],
+              "k": 12,
+              "n": 1000,
+              "rate": 0.012
+            }
+          }
+        },
+        "ratio_1.000": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.032149497010871386,
+              0.05862041920633093
+            ],
+            "k": 44,
+            "n": 1000,
+            "rate": 0.044
+          },
+          "correct_direction": null,
+          "labels": {
+            "equivalent_within_10pct": {
+              "ci95_clopper_pearson": [
+                0.02787714879533637,
+                0.05293093578544511
+              ],
+              "k": 39,
+              "n": 1000,
+              "rate": 0.039
+            },
+            "fragmented_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.0028188587596205687,
+                0.014369194978918587
+              ],
+              "k": 7,
+              "n": 1000,
+              "rate": 0.007
+            },
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.0006190999316496031,
+                0.008742023238478336
+              ],
+              "k": 3,
+              "n": 1000,
+              "rate": 0.003
+            },
+            "long_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.023658648107596714,
+                0.0471894386157074
+              ],
+              "k": 34,
+              "n": 1000,
+              "rate": 0.034
+            },
+            "not_determined_mismatch": {
+              "ci95_clopper_pearson": [
+                0.00024230111687723,
+                0.007205838911457485
+              ],
+              "k": 2,
+              "n": 1000,
+              "rate": 0.002
+            },
+            "not_determined_with_failures": {
+              "ci95_clopper_pearson": [
+                0.8959680142216226,
+                0.9315427212290099
+              ],
+              "k": 915,
+              "n": 1000,
+              "rate": 0.915
+            }
+          }
+        },
+        "ratio_1.100": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9869865767290256,
+              0.9977950175148487
+            ],
+            "k": 994,
+            "n": 1000,
+            "rate": 0.994
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9869865767290256,
+              0.9977950175148487
+            ],
+            "k": 994,
+            "n": 1000,
+            "rate": 0.994
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.029580168534036166,
+                0.055212459315299334
+              ],
+              "k": 41,
+              "n": 1000,
+              "rate": 0.041
+            },
+            "long_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.9379873693066949,
+                0.9652649377332041
+              ],
+              "k": 953,
+              "n": 1000,
+              "rate": 0.953
+            },
+            "not_determined_with_failures": {
+              "ci95_clopper_pearson": [
+                0.002204982485151386,
+                0.013013423270974489
+              ],
+              "k": 6,
+              "n": 1000,
+              "rate": 0.006
+            }
+          }
+        },
+        "ratio_1.200": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.027028815982983956,
+                0.05178710362196409
+              ],
+              "k": 38,
+              "n": 1000,
+              "rate": 0.038
+            },
+            "long_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.9482128963780359,
+                0.9729711840170161
+              ],
+              "k": 962,
+              "n": 1000,
+              "rate": 0.962
+            }
+          }
+        },
+        "ratio_1.400": {
+          "any_direction_label": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "correct_direction": {
+            "ci95_clopper_pearson": [
+              0.9963179161031344,
+              1.0
+            ],
+            "k": 1000,
+            "n": 1000,
+            "rate": 1.0
+          },
+          "labels": {
+            "long_commanded_pauses_worse": {
+              "ci95_clopper_pearson": [
+                0.030434706263139988,
+                0.056350291575744726
+              ],
+              "k": 42,
+              "n": 1000,
+              "rate": 0.042
+            },
+            "long_commanded_pauses_worse_with_failures": {
+              "ci95_clopper_pearson": [
+                0.9436497084242552,
+                0.96956529373686
+              ],
+              "k": 958,
+              "n": 1000,
+              "rate": 0.958
+            }
+          }
+        }
+      }
+    }
+  },
+  "noise": {
+    "blocks": 14,
+    "paired_var": {
+      "P20-C0": 0.001811778439878968,
+      "P80-C0": 0.004503470723461521,
+      "P80-P20": 0.003328299674221264
+    },
+    "per_run_var": {
+      "C0": 0.0014934747445596126,
+      "P20": 0.00031830369531935616,
+      "P80": 0.003009995978901908
+    },
+    "source_files_sha256": {
+      "mx-b01-C0-a1_attempt_result.json": "2826155e87bea5689ce1fc08adc93d4ec8699a17ee22b6fb64d806c831cb274c",
+      "mx-b01-P20-a1_attempt_result.json": "9bfca660030230cb62dbcee06963e60f638ad4621bc6de172ac6177a79f8e9ee",
+      "mx-b01-P80-a1_attempt_result.json": "e2f6dc25084aba938352f6f44556fb1f75b4ebede60fbd1a2832c7fea10dc215",
+      "mx-b02-C0-a1_attempt_result.json": "41ecdcb3987c9d97dbdb566cd620ac4123afdeec5cebc18effe12b3e523dbdc6",
+      "mx-b02-P20-a1_attempt_result.json": "86ef3e7311a3b21a961fd0e2875594a4efba52e2ece6dc1e09a51bf7d962e359",
+      "mx-b02-P80-a1_attempt_result.json": "f7aa0ade502e356abfe937fef7e7b80a8f3e8d13c5484c62dba9808f4247d236",
+      "mx-b03-C0-a1_attempt_result.json": "34fb249915ea54afe7c4207d446caa7f7c5f5e901da4ee599d01c62f34b88c67",
+      "mx-b03-P20-a1_attempt_result.json": "98bad8477a54426af79bebd8a3926b9064c6ee52b14361d809de572f2f6dd79b",
+      "mx-b03-P80-a1_attempt_result.json": "40fcf9db0c309fadd42205381c5756bc84a139e2eaf46602892598871ab17e1d",
+      "mx-b04-C0-a1_attempt_result.json": "4616ea92e30833a91b1463611c68548f2a7a67914573626a164b6a832e5ad115",
+      "mx-b04-P20-a1_attempt_result.json": "5ae121e65c166bddb0a77b75e81f8574d9ca8f22dbe2a53eafd6687d85532d9f",
+      "mx-b04-P80-a1_attempt_result.json": "91bfcef9d9416c30132e08b0976f0968830a14400fc44ce295b8dcf7761b9182",
+      "mx-b05-C0-a1_attempt_result.json": "d84f9de4435a1670d978c6b86a6260779d3f06b2d3c416505526bcd5e6954289",
+      "mx-b05-P20-a1_attempt_result.json": "644c48d8ce0a02aa77bfb8d2bf689b9247851f6510afcc6cd384ac1f47d10d71",
+      "mx-b05-P80-a1_attempt_result.json": "cf42b330cb6014e7e9cd2283aa5d544563fb6c424034361abc8f9af27f11b8ff",
+      "mx-b06-C0-a1_attempt_result.json": "718f76895774856c9142134b16bfea3d101e54fb95e07b2792db28d2203277a1",
+      "mx-b06-P20-a1_attempt_result.json": "9d2b008746b4cf523f44626b0025fff92bdaf5687912afbe41e743cce6575a68",
+      "mx-b06-P80-a1_attempt_result.json": "536a4d7f4aa56fe00c3ab1f87268da3cc4b10469dafbe571438b0e653a8c491f",
+      "mx-b07-C0-a1_attempt_result.json": "744fcff0dc06d3e50cf5392329bb7f70e216517ba36a2a03c2bf370f74dd046a",
+      "mx-b07-P20-a1_attempt_result.json": "2e2bd135c25ffe206e28ca19b24d33816f6b6575df35a81f9c2f35ad6eae342f",
+      "mx-b07-P80-a1_attempt_result.json": "8e09e396920d10640830cd3a1bb3a2d72f2e45c778ae0625b1622f8441fa6533",
+      "mx-b08-C0-a1_attempt_result.json": "88c310b040b4ac308c473a94b43c30fc7d36610a60c8f6e92f6620bb6a3de761",
+      "mx-b08-P20-a1_attempt_result.json": "36b8b1fe9437c97c5403e0342500db672c92350a0cb0c2395fb092f1ca9bf090",
+      "mx-b08-P80-a1_attempt_result.json": "d0de88bb7fc02fdb27b10b96dbd360bcab90d70941277b91ca1e998498643052",
+      "mx-b09-C0-a1_attempt_result.json": "371aeef9417d6853239d0c937c27aaa101bd2ff63da3c92167b6e85822ebd7e6",
+      "mx-b09-P20-a1_attempt_result.json": "ba101df25e29b8779356eab40aca089cd6df0bad6edfb985221df3c3b5334e33",
+      "mx-b09-P80-a1_attempt_result.json": "9b6ef2f9a4be220cd8b902d59b6ef6e964684041da03ea4b1492d13a57eab70b",
+      "mx-b10-C0-a1_attempt_result.json": "44c5d57da5ac38159eb05c0c3da08a9ce65d4c551bc6863a0eee3fdf8fb60636",
+      "mx-b10-P20-a1_attempt_result.json": "7faacfd8ff6348e3d00ee7b688fd6c5191065fd78a5ecbf7a1792dd937d8ffd1",
+      "mx-b10-P80-a1_attempt_result.json": "7be7189c1ae775dc878936834c1623afd70b07df846d98ca381f395697bbfc5c",
+      "mx-b11-C0-a1_attempt_result.json": "fa985430a2413dcfa5836031457e7ab634c903dc3653f818692a9976177138a8",
+      "mx-b11-P20-a1_attempt_result.json": "36418486270c184252f5ec0a8853ae5073765ae4e99b5c86cc032e8a6f4f61ec",
+      "mx-b11-P80-a1_attempt_result.json": "a7406a3976ea824c302d7866d5cac1adad195d180b98db54f4443f6500afeb6c",
+      "mx-b12-C0-a1_attempt_result.json": "9c070c7ed02bedeaad311e4d3e438b31e457587d97e61bee0169e93aa9976d24",
+      "mx-b12-P20-a1_attempt_result.json": "77a35256991c12b591b449e7278bc297792f70c0ebad4a33a75c14b23f71cf00",
+      "mx-b12-P80-a1_attempt_result.json": "4cc857e6b01a81c1f5fecc98d148a779f4145404fbefe82dc59aea70d9cf72ed",
+      "mx-b13-C0-a1_attempt_result.json": "e73b2746b6181f68c30711139cad75eb1acfb7258117ebbca957f5a06f8e24fa",
+      "mx-b13-P20-a1_attempt_result.json": "0fbc2db5f1d1ba503e44a4b4a0dcae0707cfa7c2ddd27d1c25e53f9b68c7d05b",
+      "mx-b13-P80-a1_attempt_result.json": "86b7ce57716a178a031a65ef494859d4c4f49de5aeb752d36f1a1b06ead43c02",
+      "mx-b14-C0-a1_attempt_result.json": "e8c85266cbfd654f71cfbab6965977f79dbd5d6e3ad1d7ac2a31909a196cb8ec",
+      "mx-b14-P20-a1_attempt_result.json": "3067ad7c4d1d8665b42814cd0053b2c4267dff28dc4b7e0996848385d4fc6f0b",
+      "mx-b14-P80-a1_attempt_result.json": "a5ecee088ba00c073919fa28cfd1094bbdfd6c43083ad4e9dcf79caab2ed627b"
+    }
+  },
+  "p20x4_variance_inflation": 1.5,
+  "p70_effect": "E80 / 2 (assumption; ladder slope only)",
+  "pipeline": "analysis3.decide (exact signed-rank / exact two-sided sign test on failures; HL direction; mismatch rule; 90 % block-bootstrap equivalence CI, 10000 resamples)",
+  "sims": 1000,
+  "source": "evidence/task042/MX accepted attempt results (Experiment 4, 14 blocks)"
+}

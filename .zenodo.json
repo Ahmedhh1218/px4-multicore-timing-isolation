@@ -1,16 +1,45 @@
 {
-  "title": "Timing isolation of core-pinned PX4 under memory-intensive co-runners: reproduction package",
+  "title": "Memory interference and its mitigation for core-pinned PX4 on two embedded SoCs: reproduction package",
   "upload_type": "software",
-  "description": "<p>Code, frozen protocols, raw run logs and analysis outputs for the article <em>Assessing Timing Isolation in Multicore Flight Control Software: Core-Pinned PX4 under Memory-Intensive Co-runners</em>. PX4 v1.17.0 runs on a Raspberry Pi 4B pinned to two cores beside a synthetic co-runner on the other two; the package contains a disarmed experiment (45 runs) and a closed-loop experiment with a simulated quadrotor (16 runs). <code>reproduce.py</code> regenerates every analysis output, figure and table of the article from the raw logs and compares them byte for byte with the frozen results.</p><p>Licences: original code MIT; original data, figures, tables and documentation CC BY 4.0; third-party PX4 and NuttX material keeps its own terms.</p>",
+  "description": "<p>Code, frozen protocols, raw run logs and analysis outputs for the article <em>Memory Interference and Its Mitigation for Core-Pinned PX4 on Two Embedded SoCs: Bandwidth Regulation, CPU Quotas, Real-Time Priority and Control Relevance</em>. PX4 v1.17.0 runs pinned to two cores of a Raspberry Pi 4B, and of an NXP i.MX 8M Plus for the replications, beside co-runners on the other two, with mitigations (a MemGuard-style bandwidth regulator, the MemGuard kernel module, cgroup CPU quotas, real-time priority) and closed-loop runs against a simulated quadrotor. <code>reproduce.py</code> regenerates every analysis output from the raw logs and compares it byte for byte with the frozen results; version 2.0.0 adds Experiments 3-10 and replications R1-R4, whose raw logs are archived as separate .tar.xz files listed in <code>ext/RAW_ARCHIVES.tsv</code>.</p><p>Licences: original code MIT; original data, figures, tables and documentation CC BY 4.0; third-party PX4 and NuttX material keeps its own terms.</p>",
   "creators": [
-    {"name": "Hassabou, Ahmed Hisham", "affiliation": "Ain Shams University; Garraio LLC", "orcid": "0009-0004-0420-0752"},
-    {"name": "Awad, Mohammed Ibrahim", "affiliation": "Ain Shams University", "orcid": "0000-0002-0367-0187"},
-    {"name": "Hammad, Sherif Ali", "affiliation": "Ain Shams University; Garraio LLC", "orcid": "0009-0000-8942-4245"},
-    {"name": "Emad, Diaa", "affiliation": "Ain Shams University", "orcid": "0000-0001-5578-4293"}
+    {
+      "name": "Hassabou, Ahmed Hisham",
+      "affiliation": "Ain Shams University; Garraio LLC",
+      "orcid": "0009-0004-0420-0752"
+    },
+    {
+      "name": "Awad, Mohammed Ibrahim",
+      "affiliation": "Ain Shams University",
+      "orcid": "0000-0002-0367-0187"
+    },
+    {
+      "name": "Hammad, Sherif Ali",
+      "affiliation": "Ain Shams University; Garraio LLC",
+      "orcid": "0009-0000-8942-4245"
+    },
+    {
+      "name": "Emad, Diaa",
+      "affiliation": "Ain Shams University",
+      "orcid": "0000-0001-5578-4293"
+    }
   ],
   "license": "cc-by-4.0",
-  "keywords": ["PX4", "multicore interference", "timing isolation", "Raspberry Pi", "embedded Linux", "flight control software", "memory contention"],
+  "keywords": [
+    "PX4",
+    "multicore interference",
+    "timing isolation",
+    "Raspberry Pi",
+    "embedded Linux",
+    "flight control software",
+    "memory contention",
+    "CPU quota",
+    "bandwidth regulation",
+    "real-time priority",
+    "NXP i.MX 8M Plus",
+    "replication"
+  ],
   "notes": "This work was funded by Garraio LLC.",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "language": "eng"
 }

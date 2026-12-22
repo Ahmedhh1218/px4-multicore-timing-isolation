@@ -7,7 +7,11 @@ It changes no data and no analysis code; outputs are compared byte-for-byte with
 """
 import hashlib, os
 _MAP = {}
-with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "REDACTION_MAP.tsv")) as fh:
+for _name in ("REDACTION_MAP.tsv", "REDACTION_MAP_EXT.tsv"):
+  _p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", _name)
+  if not os.path.exists(_p):
+    continue
+  with open(_p) as fh:
     next(fh)
     for line in fh:
         path, orig, red, inner_orig, inner_red, rules = line.rstrip("\n").split("\t")

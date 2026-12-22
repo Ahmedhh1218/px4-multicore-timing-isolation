@@ -1,0 +1,131 @@
+{
+  "spec_version": "mb-spec-1",
+  "mb_id": "MB1",
+  "description": "Memory-bandwidth co-runner and CPU-demand-matched compute control. Both modes run the identical integer STREAM-triad kernel a[i]=b[i]+K*c[i] (uint32, wrapping) on T threads at 100 % duty; they differ only in working-set footprint: bw streams 3 arrays of 32 MiB per thread (far above the Pi 4B's shared 1 MiB L2), cpu keeps 3 arrays of 4 KiB per thread inside the 32 KiB L1d. CPU demand is therefore matched by construction and shared cache/DRAM pressure is the manipulated factor.",
+  "params": {
+    "ARRAY_ELEMS_BW": 8388608,
+    "ARRAY_ELEMS_CPU": 1024,
+    "UNIT_ELEMS": 1048576,
+    "MULT_K": 3,
+    "SEED": 1296216065,
+    "MAX_THREADS": 8,
+    "MAX_DURATION_S": 3600,
+    "START_DELAY_NS": 100000000,
+    "PROBE_L2_BYTES": 524288,
+    "PROBE_DRAM_BYTES": 67108864,
+    "PROBE_NODE_BYTES": 64
+  },
+  "kernel": {
+    "bytes_touched_per_element": 12,
+    "unit_elems": 1048576,
+    "note": "stream bytes are bytes touched by the kernel (3 operands x 4 B per element), a kernel-visible proxy; the Pi 4B has no unprivileged PMU (perf_event_paranoid=4), so DRAM traffic is not hardware-counted. That bw generates DRAM traffic rests on footprint design and the victim-probe calibration, not on counters."
+  },
+  "release_model": {
+    "type": "continuous saturating load",
+    "start": "allocate and page-in all memory, print MB_READY, wait for GO; T0 = GO + 100 ms",
+    "duty": "each thread runs units back to back for the whole duration (100 % duty)",
+    "logging": "in memory; per-second unit counts and thread CPU time; written only after the run"
+  },
+  "analysis_window": {
+    "warmup_s": 20,
+    "measure_s": 280,
+    "reference": "co-runner T0",
+    "note": "S1 host session starts within about 0.1 s of T0; alignment uncertainty is reported, not corrected"
+  },
+  "correctness": {
+    "selftest": {
+      "triad": [
+        {
+          "mode": "cpu",
+          "t": 0,
+          "sum64": 2126069590313,
+          "xor32": 599420455
+        },
+        {
+          "mode": "bw",
+          "t": 0,
+          "sum64": 18013157124206618,
+          "xor32": 2218027422
+        },
+        {
+          "mode": "cpu",
+          "t": 1,
+          "sum64": 2188902679444,
+          "xor32": 3847286764
+        },
+        {
+          "mode": "bw",
+          "t": 1,
+          "sum64": 18009972377175336,
+          "xor32": 604940572
+        }
+      ],
+      "chase": {
+        "l2": 4455,
+        "dram": 527040
+      }
+    },
+    "checksums": "each thread's final array a is checksummed (sum64, xor32) and recomputed independently by reference.py; the triad is idempotent so the result does not depend on how many passes ran, and zero completed units is also a failure"
+  },
+  "gates": {
+    "cpu_demand_min_fraction_per_thread": 0.95,
+    "bw_min_aggregate_GBps": {
+      "1": 2.2,
+      "2": 1.7
+    },
+    "cpu_control_min_aggregate_GBps": {
+      "1": 12.0,
+      "2": 23.5,
+      "3": 36.0
+    },
+    "footprint_max_total_bytes": 805306368,
+    "minor_faults_max": 200,
+    "note": "minimum delivered bandwidth = 60 % of the clean calibrated solo median (evidence/task034/calibration_summary.json); frozen before any flight measurement"
+  },
+  "calibration": {
+    "status": "frozen 2026-09-21",
+    "summary": "evidence/task034/calibration_summary.json",
+    "raw_sha256": "303876934b5c7f56c028c04aa40fcab693a1df4495ad9e7452b681a10e8f13d4",
+    "solo_aggregate_GBps": {
+      "bw1": 3.686,
+      "bw2": 2.807,
+      "bw3": 2.656,
+      "cpu1": 19.985,
+      "cpu2": 39.137,
+      "cpu3": 60.082
+    },
+    "victim_slowdown": {
+      "l2": {
+        "cpu_control": 0.962,
+        "bw": 31.674
+      },
+      "dram": {
+        "cpu_control": 1.018,
+        "bw": 6.706
+      }
+    }
+  },
+  "victim_probe": {
+    "kinds": {
+      "l2": {
+        "bytes": 524288,
+        "meaning": "512 KiB pointer chase: fits the shared L2 but not L1d, like a small PX4 working set"
+      },
+      "dram": {
+        "bytes": 67108864,
+        "meaning": "64 MiB pointer chase: DRAM-latency-bound"
+      }
+    },
+    "purpose": "independent evidence that the bw co-runner (and not the compute control) contends for shared cache/DRAM: the victim runs alone on core 0 while the co-runner runs on cores 2-3"
+  },
+  "build": {
+    "source": "mb1.c",
+    "compiler_flags": "-O3 -std=c11 -Wall -Wextra -Werror -pthread",
+    "note": "built natively on the target; the binary hash is recorded per run and must be identical across a matrix"
+  },
+  "claims_not_made": [
+    "hardware-counted DRAM bandwidth or cache misses",
+    "representative of any particular application's memory behaviour",
+    "a real-time or safety-certified co-runner"
+  ]
+}

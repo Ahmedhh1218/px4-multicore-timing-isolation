@@ -1,0 +1,13 @@
+{
+ "amendment": "mb-11i-a3",
+ "plan": "41.73",
+ "supersedes": "mb-11i-a2 (its records stay valid under their own pinned hash)",
+ "applies_to_design": "mb-11i",
+ "applies_to_design_sha256": "e8e12dcbfb887065c932cf2911d060f2a86bb9150995ecc6b19b40806e744a8a",
+ "why": "matrix11i stopped a second time (b12-BWGL a1, 21:09 UTC): 'logger did not establish owned storage' because the board's root filesystem was full (49 MB free; PX4: 'Not logging; SD almost full'). Per-run scratch (PX4 run directories with their ULog files) had filled the disk. The scratch was archived to the host (every file SHA-256-verified) and removed from the board (1.6 GB free).",
+ "rule": "as mb-11i-a2, with: (1) the retryable errors are 'startup deadline exceeded' and 'logger did not establish owned storage' (both raised by pi_runtime before co_runner.start()); (2) if the target record carries a co-runner MemGuard record, it must show load_attempted false and loaded false; (3) at most 1 per slot and 3 per stage (a2's records count); (4) before every mb-11i attempt the runner checks the board's free space under the run root and refuses to start (no attempt is recorded, rc 8) below min_free_mb.",
+ "errors": ["startup deadline exceeded", "logger did not establish owned storage"],
+ "max_per_slot": 1,
+ "max_per_stage": 3,
+ "min_free_mb": 1024
+}
